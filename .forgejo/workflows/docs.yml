@@ -3,8 +3,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v7
+      - uses: https://code.forgejo.org/actions/checkout@v5
+      - uses: https://github.com/astral-sh/setup-uv@v7
         with:
           enable-cache: true
       - run: uvx zensical build

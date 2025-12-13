@@ -3,9 +3,9 @@ site_name = "NC"
 site_url = "https://nclang.org"
 site_description = "A new language I'm working on"
 site_author = "noClaps"
-docs_dir = "design"
-repo_url = "https://github.com/noClaps/nc"
-repo_name = "noClaps/nc"
+docs_dir = "docs"
+repo_url = "https://codeberg.org/nclang/design"
+repo_name = "nclang/design"
 extra_javascript = [
     "javascripts/katex.js",
     "https://unpkg.com/katex@0/dist/katex.min.js",
