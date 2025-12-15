@@ -17,6 +17,7 @@ The `uint` type is a 64-bit unsigned integer. A `uint` can be declared similarly
 
 ```nc
 uint myNum = 1 // cannot be negative
+uint myNum = 1u // can also use the `u` suffix
 uint myNum = uint(1) // equivalent to the above expression
 ```
 
@@ -31,6 +32,7 @@ You can declare a `bigint` by calling the `bigint()` function to convert it from
 
 ```nc
 bigint myBigInt = 1
+bigint myBigInt = 1n // can also use the `n` suffix
 bigint myBigInt = bigint(1) // equivalent to the above expression
 ```
 
