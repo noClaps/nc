@@ -73,3 +73,41 @@ for row in board {
   }
 }
 ```
+
+Enum members can also contain values inside them. You can declare what the values are using the type. For instance:
+
+```nc
+struct Element {
+  str tagName,
+  [str]str attributes,
+  Node[] children
+}
+
+enum Node {
+  Root(Node[]),
+  Doctype,
+  Element(Element),
+  Comment(str),
+  Text(str)
+}
+```
+
+You can get these values out by pattern matching on the type:
+
+```nc
+fn render(Node node) -> str {
+  return if node {
+    Root(nodes) -> {
+      mut str out = ""
+      for node in nodes {
+        out = out <> render(node)
+      }
+      out
+    }
+    Doctype -> { "<!doctype html>" }
+    Element(el) -> { render(el) } // fn render(Element el) -> str
+    Comment(comment) -> { "<!--" <> comment <> "-->" }
+    Text(text) -> { text }
+  }
+}
+```
