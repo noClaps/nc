@@ -77,7 +77,6 @@ fn panic(str message) -> !
 There are functions to cast a value into a different type:
 
 - `bool()`
-- `complex()`
 - `decimal()`
 - `error()`
 - `int()`, `uint()`, `bigint()`
@@ -102,7 +101,7 @@ The value created with `new` will be the "zero" value of that type:
 - `array`, `map`: `[]`
 - `bool`: `false`
 - `byte`, `char`: `''`
-- `complex`, `decimal`, `int`, `uint`, `bigint`: `0`
+- `decimal`, `int`, `uint`, `bigint`: `0`
 - `enum`: The first value in the enum
 - `error`, `str`: `""`
 - `optional`: `none`
