@@ -242,3 +242,37 @@ DataStruct[] newData = data
                          |> sort(someSort)
                          |> take(10) // Take the first 10 values
 ```
+
+## Inclusion
+
+The `in` keyword acts as the inclusion operator, used for checking if a value is included in a container value. You can check for:
+
+- `Type` in array `Type[]`:
+
+    ```nc
+    int[] arr = [1, 2, 3, 4, 5]
+    assert(5 in arr)
+    ```
+
+- `Key` in map `[Key]Value`:
+
+    ```nc
+    [char]int map = ['a': 1, 'b': 2, 'c': 3]
+    assert('a' in map)
+    ```
+  
+- `char`/`str` in `str`:
+
+    ```nc
+    str string = "Hello world"
+    assert('H' in string)
+    assert("Hello" in string)
+    ```
+  
+- `int`/`uint`/`bigint` in ranges:
+
+    ```nc
+    assert(1 in 1:5) // int
+    assert(1u in 1u:5u) // uint
+    assert(1n in 1n:5n) // bigint
+    ```

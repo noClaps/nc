@@ -40,6 +40,7 @@
 - `and`: This is the boolean [AND operator](../operators#logical).
 - `or`: This is the boolean [OR operator](../operators#logical).
 - `not`: This is the boolean [NOT operator](../operators#logical).
+- `in`: This is the [inclusion operator](../operators#inclusion).
 
 ## Async
 
