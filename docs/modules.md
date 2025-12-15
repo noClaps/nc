@@ -73,6 +73,4 @@ println(randomLCG()) // 69376
 
 ## Exporting symbols
 
-As noted in the example above, symbols can be exported using the `pub` keyword.
-This includes fields of structs, variables, functions, etc. You can even export
-other modules, if you wanted to!
+As noted in the example above, symbols can be exported using the `pub` keyword. This includes fields of structs, variables, functions, etc.
