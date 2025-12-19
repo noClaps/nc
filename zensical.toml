@@ -21,6 +21,7 @@ features = [
     "navigation.sections",
     "navigation.footer",
     "navigation.top",
+    "navigation.tabs"
 ]
 
 # Palette toggle for automatic mode
