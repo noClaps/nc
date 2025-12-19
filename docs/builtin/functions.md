@@ -88,29 +88,6 @@ important for `str()`, as you need to define it in order to print the value out
 using the [`print()`](#print-and-println) and
 [`eprint()`](#eprint-and-eprintln) functions above.
 
-## `new()`
-
-This function takes in a type as an argument, and creates a value of that type.
-
-```nc
-fn new(type anyType) -> anyType
-```
-
-The value created with `new` will be the "zero" value of that type:
-
-- `array`, `map`: `[]`
-- `bool`: `false`
-- `byte`, `char`: `''`
-- `decimal`, `int`, `uint`, `bigint`: `0`
-- `enum`: The first value in the enum
-- `error`, `str`: `""`
-- `optional`: `none`
-- `struct`: A struct with the zero values of its constituent types
-- `tuple`: A tuple with the zero values of its constituent types
-
-Generally, you should define your own `new()` functions for your types and use
-those instead of relying on the built-in zero value definitions.
-
 ## `asm()`
 
 This function allows you to write inline assembly in NC. Keep in mind that while the rest of the language is memory-safe, there are no such guarantees for any assembly code you may write or import from libraries using this function.
