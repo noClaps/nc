@@ -18,7 +18,7 @@
 - `decimal`: This is a builtin type for [decimal numbers](../types/decimal).
 - `enum`: This is a keyword for defining [enums](../types/enum).
 - `error`: This is a builtin type for [errors](../types/error).
-- `int`, `uint`, `bigint`: These are builtin types for [integers](../types/int).
+- `int`, `uint`: These are builtin types for [integers](../types/int).
 - `str`: This is a builtin type for [strings](../types/string).
 - `struct`: This is a keyword for defining [structs](../types/struct).
 - `type`: This is a keyword for defining [types](../types/type).

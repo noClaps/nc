@@ -269,10 +269,9 @@ The `in` keyword acts as the inclusion operator, used for checking if a value is
     assert("Hello" in string)
     ```
   
-- `int`/`uint`/`bigint` in ranges:
+- `int`/`uint` in ranges:
 
     ```nc
     assert(1 in 1:5) // int
     assert(1u in 1u:5u) // uint
-    assert(1n in 1n:5n) // bigint
     ```

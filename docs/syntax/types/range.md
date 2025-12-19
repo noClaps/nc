@@ -48,9 +48,8 @@ When using ranges to get a slice, you cannot have negative values, and this will
 
 The type of range created depends on the types of the `<start>`, `<step>` and `<stop>` values. All three values must be of the same type.
 
-To create an `int` range, you can simply use integers for these values, e.g. `1:2:20`. To create a `uint` or `bigint` range, you can use the `u` and `n` suffixes, respectively. For example:
+To create an `int` range, you can simply use integers for these values, e.g. `1:2:20`. To create a `uint` range, you can use the `u` suffix. For example:
 
 ```nc
 uint[] unums = [1u:2u:20u]
-bigint[] bignums = [1n:2n:20n]
 ```

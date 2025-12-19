@@ -79,7 +79,7 @@ There are functions to cast a value into a different type:
 - `bool()`
 - `decimal()`
 - `error()`
-- `int()`, `uint()`, `bigint()`
+- `int()`, `uint()`
 - `str()`
 
 If you define a type of your own, you need to define these functions for that
