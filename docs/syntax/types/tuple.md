@@ -32,7 +32,7 @@ vals == (6, -2)
 You can also access individual elements of a tuple with their index:
 
 ```nc
-(int, str, decimal) vals = (1, "hi", 2.5)
+(int, str, rat) vals = (1, "hi", 2.5)
 vals[0] == 1
 vals[1] == "hi"
 vals[2] == 2.5

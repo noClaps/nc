@@ -43,11 +43,11 @@ print("This is an escaped string with an expression inside: \{5 + 2}")
 All values are converted to strings using the `str()` function when passed into a format string. If you'd like to use your own format, you can convert your value to a string yourself before passing it into the format string. For example:
 
 ```nc
-fn intToDeciamlStr(int a) -> str {
-  return str(decimal(a))
+fn intToRationalStr(int a) -> str {
+  return str(rat(a))
 }
 
-print("My number is {intToDecimalStr(10)}")
+print("My number is {intToRationalStr(10)}")
 // "My number is 10.0
 ```
 

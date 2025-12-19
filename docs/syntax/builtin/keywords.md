@@ -15,10 +15,10 @@
 - `bool`: This is a builtin type for [booleans](../types/boolean).
 - `byte`: This is a builtin type for [bytes](../types/byte).
 - `char`: This is a builtin type for [characters](../types/character).
-- `decimal`: This is a builtin type for [decimal numbers](../types/decimal).
 - `enum`: This is a keyword for defining [enums](../types/enum).
 - `error`: This is a builtin type for [errors](../types/error).
 - `int`, `uint`: These are builtin types for [integers](../types/int).
+- `rat`: This is a builtin type for [rational numbers](../types/rational).
 - `str`: This is a builtin type for [strings](../types/string).
 - `struct`: This is a keyword for defining [structs](../types/struct).
 - `type`: This is a keyword for defining [types](../types/type).

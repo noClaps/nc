@@ -77,9 +77,9 @@ fn panic(str message) -> !
 There are functions to cast a value into a different type:
 
 - `bool()`
-- `decimal()`
 - `error()`
 - `int()`, `uint()`
+- `rat()`
 - `str()`
 
 If you define a type of your own, you need to define these functions for that

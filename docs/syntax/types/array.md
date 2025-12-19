@@ -25,7 +25,7 @@ int[] nums = [1, 2, 3, 4, 5]
 nums[2] = 10 // error: mutating immutable value
 
 mut int[] nums2 = [1, 2, 3, 4, 5]
-nums[3] = 3.5 // error: `decimal` value in an `int` array
+nums[3] = 3.5 // error: `rat` value in an `int` array
 ```
 
 All arrays are dynamically sized, and would usually be called "lists" in other languages.

@@ -24,7 +24,7 @@ uint myNum = uint(1) // equivalent to the above expression
 !!! warning
     If a value exceeds the range of `int` or `uint`, the program will panic and crash.
 
-If any of the integer conversion functions are used on a decimal, then only the integer part will be returned. So, for example, `int(2.5)` will become `2`.
+If any of the integer conversion functions are used on a rational, then only the integer part will be returned. So, for example, `int(2.5)` will become `2`.
 
 ## Hexadecimal and Octal
 

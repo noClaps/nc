@@ -1,6 +1,6 @@
 # Operators
 
-All operators (except the pipe operator) will require its arguments to be of the same type. So, it will not be possible to add an `int` to a `decimal` without first converting one or the other to the respective type.
+All operators (except the pipe operator) will require its arguments to be of the same type. So, it will not be possible to add an `int` to a `rat` without first converting one or the other to the respective type.
 
 ## Logical
 
@@ -47,7 +47,7 @@ You can also use the concatenation operator between maps, provided that they are
 [str]int monthsToNum = monthsToNum1 <> monthsToNum2 <> monthsToNum3 <> monthsToNum4
 // ["jan": 1, "feb": 2, "mar": 3, "apr": 4, ... , "dec": 12]
 
-[str]decimal differentType = ["new": 13d]
+[str]rat differentType = ["new": 13d]
 monthsToNum <> differentType // error: cannot concatenate maps of different types
 ```
 
@@ -92,25 +92,25 @@ The syntax will be similar to other languages, no surprises there:
 
 ### Division
 
-The division operator can be used to create decimal numbers, and there are a number of different cases to handle for how it will behave.
+The division operator can be used to create rational numbers, and there are a number of different cases to handle for how it will behave.
 
-If the division operator is used to assign to a `decimal`, it will create a `decimal`, but only if the two arguments are literals, and not integer variables:
+If the division operator is used to assign to a `rat`, it will create a `rat`, but only if the two arguments are literals, and not integer variables:
 
 ```nc
-decimal myDec = 5/2
-assert(myDec == decimal(5, 2))
+rat myDec = 5/2
+assert(myDec == rat(5, 2))
 
-fn someFunc(decimal n) {
-  assert(n == decimal(5, 2))
+fn someFunc(rat n) {
+  assert(n == rat(5, 2))
 }
 someFunc(5/2)
 
 int a = 5
 int b = 2
-decimal myDec = a/b // error: integer value cannot be assigned to decimal
+rat myDec = a/b // error: integer value cannot be assigned to rational
 ```
 
-If the arguments to the division operator are both `decimal`s, the output will be a `decimal`. If they are both `int`s, it will be an `int`, etc.
+If the arguments to the division operator are both `rat`s, the output will be a `rat`. If they are both `int`s, it will be an `int`, etc.
 
 ```nc
 int a = 5
@@ -118,9 +118,9 @@ int b = 2
 int c = a/b
 assert(c == 2)
 
-decimal a = 5
-decimal b = 2
-decimal c = a/b
+rat a = 5
+rat b = 2
+rat c = a/b
 assert(c == 2.5)
 ```
 

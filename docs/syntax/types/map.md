@@ -1,9 +1,9 @@
 # Map
 
-Maps are similar to arrays except that you can have a custom key type, instead of it being an integer. The syntax for declaring a map is `[<key type>]<value type>`. So, for example, a map with a string key and a decimal value would be declared as:
+Maps are similar to arrays except that you can have a custom key type, instead of it being an integer. The syntax for declaring a map is `[<key type>]<value type>`. So, for example, a map with a string key and a rational value would be declared as:
 
 ```nc
-[str]decimal myMap = [
+[str]rat myMap = [
   "string1": 1d,
   "string2": 2d,
   // ...
@@ -20,7 +20,7 @@ myMap["string5"] // 5.0
 If the map is mutable, you can write to the map using the same syntax:
 
 ```nc
-mut [str]decimal myMap = [
+mut [str]rat myMap = [
   // same as above
 ]
 
