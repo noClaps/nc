@@ -1,5 +1,7 @@
 # Error handling
 
+## Throwing
+
 If a function throws an error, it must be declared in the function definition with an exclamation mark on the return type:
 
 ```nc
@@ -42,6 +44,8 @@ fn isValid(str source, str check) -> ! { // marked as throwing without return va
 }
 ```
 
+## Returning `error`
+
 Functions that throw will immediately exit out of the program if they error. If you want to handle errors differently, you must return them as values from the function, usually in a [tuple](../types/tuple), and catch them with the `catch` keyword:
 
 ```nc
@@ -59,6 +63,26 @@ int c = addError(3, 5) catch err {
 
 // `c` is of type `int` here
 ```
+
+Of course, you can also return just an `error` without a value:
+
+```nc
+fn addError(int a, int b) -> error {
+  if a < b {
+    true -> { return error("first argument cannot be less than second argument") }
+    false -> {
+      print("{a + b}")
+      return none
+    }
+  }
+}
+
+addError(3, 4) catch err {
+  eprint("{err}")
+}
+```
+
+## Returning `none`
 
 Alternatively, you can handle the error inside the function, and simply return `none`:
 
