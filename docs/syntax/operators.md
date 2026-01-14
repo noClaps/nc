@@ -26,7 +26,7 @@ not false // true
 
 ## Concatenation
 
-Because strings are arrays of characters, the concatenation operator is the same for both. This operator can only apply to arrays and strings, it will error if used with any other type.
+Because strings are arrays of characters, the concatenation operator is the same for both.
 
 ```nc
 [a, b, c] <> [d, e, f] == [a, b, c, d, e, f]
@@ -59,7 +59,7 @@ monthsToNum <> differentType // error: cannot concatenate maps of different type
 ```
 
 ```nc
-// substraction
+// subtraction
 2 - 1 == 1
 ```
 
