@@ -24,3 +24,15 @@ fn hello(int a, int b) -> str {
 str hello = hello(a, b) // pass in `int a` and `int b` from above
 print(hello)
 ```
+
+If a function returns a value, that value must be assigned to a variable, or discarded by assigning to `_`.
+
+```nc
+fn hello() -> str {
+  return "Hello, world!"
+}
+
+str hello = hello() // assigned to `hello`
+str _ = hello() // discarded
+hello() // error: return value of function not used
+```
