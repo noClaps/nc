@@ -20,7 +20,7 @@ rat pi = 3.14
 
 if pi {
   3.14 -> { print("Pi is (approximately) correct") }
-  else -> { print("Pi is probably wrong!") }
+  _ -> { print("Pi is probably wrong!") }
 }
 ```
 
@@ -37,7 +37,7 @@ bool isBirthday = true
 
 if isBirthday {
   true -> { print("Happy birthday!") }
-  else -> {}
+  _ -> {}
 }
 ```
 
@@ -57,7 +57,7 @@ if animal {
   "Cat" -> { print("Meow!") }
   "Mouse" -> { print("Squeek!") }
   checkIfAnimal("Bird") -> { print("Chirp!") } // calls checkIfAnimal(animal, "Bird")
-  else -> { print("Not a recognised pet") }
+  _ -> { print("Not a recognised pet") }
 }
 ```
 
@@ -72,7 +72,7 @@ char letter = if index {
   1 -> { 'A' }
   2 -> { 'B' }
   5 -> { 'E' }
-  else -> { 'Z' }
+  _ -> { 'Z' }
 }
 
 assert(letter == 'B')
@@ -93,7 +93,7 @@ if num {
     print("Medium number")
   }
   11:$ -> { print("Large number") }
-  else -> {
+  _ -> {
     // unreachable in this case, but since `int` can be negative, this branch
     // needs to exist
   }
@@ -121,7 +121,7 @@ if num {
     // reach here
     print("Medium number")
   }
-  else -> { print("Large number") }
+  _ -> { print("Large number") }
 }
 
 // Small number
@@ -139,7 +139,7 @@ For example, if you'd like to match on a tuple:
 if {
   person[0] == "Nathan" -> { print("Banned") }
   person[1] < 18 -> { print("Children not allowed") }
-  else -> { print("Welcome {person[0]}") }
+  _ -> { print("Welcome {person[0]}") }
 }
 
 // Welcome Alex
@@ -155,7 +155,7 @@ if {
   values.len == 5 -> { print("Length is 5") }
   values[$] == 10 -> { print("Last value is 10") }
   values[0] < 0 -> { print("First value is negative") }
-  else -> { print("All other cases") }
+  _ -> { print("All other cases") }
 }
 
 // Length is 5
@@ -176,7 +176,7 @@ if {
   p.x < 0 -> { print("x-coordinate is negative") }
   p.x >= 0 and p.y >= 0 -> { print("x- and y-coordinates are positive") }
   p.z == 5 -> { print("z-coordinate is 5") }
-  else -> { print("All other cases") }
+  _ -> { print("All other cases") }
 }
 
 // z-coordinate is 5
@@ -189,6 +189,6 @@ rat pi = 3.14
 
 if {
   pi == 3.14 -> { print("Pi is (approximately) correct") }
-  else -> { print("Pi is probably wrong!") }
+  _ -> { print("Pi is probably wrong!") }
 }
 ```
