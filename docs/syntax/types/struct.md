@@ -8,7 +8,7 @@ struct Fraction {
   int denominator,
 }
 
-Fraction myFrac = {.numerator = 10, .denominator = 31}
+Fraction myFrac = Fraction{.numerator = 10, .denominator = 31}
 ```
 
 Members of a struct can be accessed with `<struct>.<member>`.
@@ -16,7 +16,7 @@ Members of a struct can be accessed with `<struct>.<member>`.
 If your struct is mutable, you can update any of its members:
 
 ```nc
-mut Fraction myFrac = {.numerator = 1, .denominator = 10}
+mut Fraction myFrac = Fraction{.numerator = 1, .denominator = 10}
 myFrac.numerator *= 2
 
 assert(myFrac == Fraction{.numerator = 2, .denominator = 10})
@@ -65,7 +65,7 @@ struct Fraction {
   int denominator,
   
   fn new(int n, int d) -> Self {
-    return {.numerator = n, .denominator = d}
+    return Self{.numerator = n, .denominator = d}
   }
 }
 ```
@@ -95,14 +95,14 @@ struct Vector {
   }
   
   fn add1x(self) -> Self {
-    return {.x = self.x + 1, .y = self.y}
+    return Self{.x = self.x + 1, .y = self.y}
   }
   fn add1y(self) -> Self {
-    return {.x = self.x, .y = self.y + 1}
+    return Self{.x = self.x, .y = self.y + 1}
   }
 }
 
-Vector vec = {.x = 3, .y = 4}
+Vector vec = Vector{.x = 3, .y = 4}
 assert(vec.mod() == 5.0)
 
 assert(vec.add1x().add1y() == Vector{.x = 4, .y = 5})
@@ -123,8 +123,8 @@ struct Vector {
   }
 }
 
-mut Vector a = {.x = 1, .y = 2}
-Vector b = {.x = 3, .y = 4}
+mut Vector a = Vector{.x = 1, .y = 2}
+Vector b = Vector{.x = 3, .y = 4}
 
 a.add(b)
 assert(a == Vector{.x = 4, .y = 6})

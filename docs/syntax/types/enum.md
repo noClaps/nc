@@ -15,9 +15,9 @@ You can access enum members with `<enum>.<member>`. You can then use this in you
 ```nc
 fn checkStatus(Status st) -> str {
   if st {
-    Pending -> { return "pending" }
-    Complete -> { return "complete" }
-    Failed -> { return "failed" }
+    Status.Pending -> { return "pending" }
+    Status.Complete -> { return "complete" }
+    Status.Failed -> { return "failed" }
   }
 }
 
@@ -97,17 +97,17 @@ You can get these values out by pattern matching on the type:
 ```nc
 fn render(Node node) -> str {
   return if node {
-    Root(nodes) -> {
+    Node.Root(nodes) -> {
       mut str out = ""
       for node in nodes {
         out = out <> render(node)
       }
       out
     }
-    Doctype -> { "<!doctype html>" }
-    Element(el) -> { render(el) } // fn render(Element el) -> str
-    Comment(comment) -> { "<!--" <> comment <> "-->" }
-    Text(text) -> { text }
+    Node.Doctype -> { "<!doctype html>" }
+    Node.Element(el) -> { render(el) } // fn render(Element el) -> str
+    Node.Comment(comment) -> { "<!--" <> comment <> "-->" }
+    Node.Text(text) -> { text }
   }
 }
 ```

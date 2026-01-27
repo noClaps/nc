@@ -170,7 +170,7 @@ struct Point {
   int z
 }
 
-Point p = {.x = 3, .y = -4, .z = 5}
+Point p = Point{.x = 3, .y = -4, .z = 5}
 
 if {
   p.x < 0 -> { print("x-coordinate is negative") }
