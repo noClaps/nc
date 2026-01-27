@@ -5,7 +5,7 @@ Import statements import the whole module and assign it to a variable. Specific 
 ```nc
 import "std/math" as math
 
-rat phi = (math.sqrt(5) + 1) / 2
+rat phi = (math.sqrt(5.0) + 1.0) / 2.0
 ```
 
 This is beneficial because different modules can export functions with the same name, and it'll always be clear where each function came from, at the cost of typing slightly more.

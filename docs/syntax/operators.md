@@ -47,7 +47,7 @@ You can also use the concatenation operator between maps, provided that they are
 [str]int monthsToNum = monthsToNum1 <> monthsToNum2 <> monthsToNum3 <> monthsToNum4
 // ["jan": 1, "feb": 2, "mar": 3, "apr": 4, ... , "dec": 12]
 
-[str]rat differentType = ["new": 13d]
+[str]rat differentType = ["new": 13.0]
 monthsToNum <> differentType // error: cannot concatenate maps of different types
 ```
 
@@ -73,6 +73,12 @@ monthsToNum <> differentType // error: cannot concatenate maps of different type
 10 % 4 == 2
 ```
 
+```nc
+// division
+5.0 / 2.0 == 2.5
+5 / 2 == 2
+```
+
 ### Multiplication
 
 Multiplication is apparently a very difficult problem to try and solve. Luckily, a lot of smart people have already solved the problem of multiplying large numbers efficiently. We can use something similar to implementations in other languages, as detailed in [this video](https://www.youtube.com/watch?v=AMl6EJHfUWo), though it's also worth exploring some of the newer algorithms to see if they're performant enough to be worth implementing.
@@ -88,40 +94,6 @@ The syntax will be similar to other languages, no surprises there:
 
 ```nc
 3 * 2
-```
-
-### Division
-
-The division operator can be used to create rational numbers, and there are a number of different cases to handle for how it will behave.
-
-If the division operator is used to assign to a `rat`, it will create a `rat`, but only if the two arguments are literals, and not integer variables:
-
-```nc
-rat myDec = 5/2
-assert(myDec == rat(5, 2))
-
-fn someFunc(rat n) {
-  assert(n == rat(5, 2))
-}
-someFunc(5/2)
-
-int a = 5
-int b = 2
-rat myDec = a/b // error: integer value cannot be assigned to rational
-```
-
-If the arguments to the division operator are both `rat`s, the output will be a `rat`. If they are both `int`s, it will be an `int`, etc.
-
-```nc
-int a = 5
-int b = 2
-int c = a/b
-assert(c == 2)
-
-rat a = 5
-rat b = 2
-rat c = a/b
-assert(c == 2.5)
 ```
 
 ## Comparisons

@@ -15,14 +15,11 @@ Given that all numbers have to be rational in traditional programming languages 
 
 Additionally, a struct will generally be slower to work with than a simple floating point value, but I believe the performance cost may be worth it for the accuracy it will bring. The `rat` data type (which will be slower but with higher accuracy) will be represented with this Fraction structure. However, whenever the value needs to be displayed, such as when it is printed to the screen, it will be printed in decimal form, and can optionally be written in fraction form.
 
-Rationals can be declared with any number, or by using the `rat()` function:
+Rationals can be declared with any number with the decimal point, or by using the `rat()` function:
 
 ```nc
 // All of these have the same output
-rat myRational = 2
 rat myRational = 2.0
 rat myRational = rat(2)
 rat myRational = rat(2, 1) // fn rat(int numerator, int denominator) -> rat
 ```
-
-There are also ways to create rationals using the [division operator](../operators#division).

@@ -4,10 +4,10 @@ Maps are similar to arrays except that you can have a custom key type, instead o
 
 ```nc
 [str]rat myMap = [
-  "string1": 1d,
-  "string2": 2d,
+  "string1": 1.0,
+  "string2": 2.0,
   // ...
-  "string10": 10d,
+  "string10": 10.0,
 ]
 ```
 
