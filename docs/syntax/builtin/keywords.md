@@ -46,8 +46,10 @@
 
 ## Async
 
-- `async`: This marks a function call as asynchronous, and returns a Future. See [async](../async) for details.
-- `await`: This awaits a Future to block execution until it resolves and gets a value out. See [async](../async) for details.
+- `async`: This marks a function call as asynchronous, and returns a [Future](../async#futures). See [async](../async) for details.
+- `await`: This awaits a [Future](../async#futures) to block execution until it resolves and gets a value out. See [async](../async) for details.
+- `lock`: This locks a [Mutex](../async#mutex) and makes it mutable so only one thread can access and mutate it. If a thread has a lock, all other threads must wait until the lock is released and they can get their own lock.
+- `unlock` This unlocks a [Mutex](../async#mutex) and makes it immutable so all threads can read from it.
 
 ## Testing
 
