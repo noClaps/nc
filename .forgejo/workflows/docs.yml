@@ -6,12 +6,11 @@ jobs:
     steps:
       - uses: https://code.forgejo.org/actions/checkout@v6
       - name: Setup uv
-        run: |
-          curl -LsSf https://astral.sh/uv/install.sh | sh
-          source $HOME/.bashrc
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Setup Deno
         run: |
           curl -fsSL https://deno.land/install.sh | sh -s -- -y
+          source $HOME/.profile
           source $HOME/.bashrc
       - run: uvx zensical build
       - run: deno run -A npm:wrangler deploy
