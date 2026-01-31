@@ -56,30 +56,30 @@ When dealing with asynchronous code, sometimes multiple threads need to be able 
 
 This is where mutual exclusion (Mutex) can come in. By creating a lock around a value, you can guarantee that only one thread can access it at a time, and other threads must wait their turn.
 
-You can declare a Mutex by adding `&` to the end of the type:
+You can declare a Mutex by adding `^` to the end of the type:
 
 ```nc
-int[]& numbers = [1, 2, 3, 4, 5]
+int[]^ numbers = [1, 2, 3, 4, 5]
 ```
 
 Importantly, Mutexes cannot be declared as mutable. So the following would not be allowed:
 
 ```nc
-mut int[]& numbers = [1, 2, 3, 4, 5] // error: cannot declare Mutex as mutable
+mut int[]^ numbers = [1, 2, 3, 4, 5] // error: cannot declare Mutex as mutable
 ```
 
 In order to make a Mutex mutable, you must first lock the value so that no other thread can access it, using the `lock` keyword. By forcing a lock for mutability, we can ensure that there will be no data races.
 
 ```nc
 lock numbers
-// type of `numbers` is now `mut int[]&`
+// type of `numbers` is now `mut int[]^`
 ```
 
 While the Mutex is locked, you are free to mutate the value however you'd like. During this time, other threads cannot read from the variable, and only the thread that has the lock can write to or read from it. Once you're done, you can unlock the Mutex with the `unlock` keyword, which will return it to its previous immutable state. If you forget to unlock, it will be done automatically at the end of the function call. However, you should not rely on this, and it is recommended that you manually unlock as soon as you do not need the lock anymore.
 
 ```nc
 unlock numbers
-// type of `numbers` is now `int[]&`
+// type of `numbers` is now `int[]^`
 ```
 
 While it's immutable, any number of threads can freely read from the Mutex, however none can write to it.
@@ -87,11 +87,11 @@ While it's immutable, any number of threads can freely read from the Mutex, howe
 An example of using Mutexes with async would be:
 
 ```nc
-int[]& numbers = [1, 2, 3, 4, 5]
+int[]^ numbers = [1, 2, 3, 4, 5]
 
 fn add1() -> bool {
   lock numbers
-  // `numbers` is `mut int[]&` now
+  // `numbers` is `mut int[]^` now
   for i in numbers {
     numbers[i] = numbers[i] + 1
   }
@@ -101,7 +101,7 @@ fn add1() -> bool {
 
 fn add2() -> bool {
   lock numbers
-  // `numbers` is `mut int[]&` now
+  // `numbers` is `mut int[]^` now
   for i in numbers {
     numbers[i] = numbers[i] + 2
   }
