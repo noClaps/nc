@@ -8,11 +8,8 @@ jobs:
       - name: Setup uv
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Setup Deno
-        run: |
-          curl -fsSL https://deno.land/install.sh | sh -s -- -y
-          source $HOME/.profile
-          source $HOME/.bashrc
+        run: curl -fsSL https://deno.land/install.sh | sh -s -- -y
       - run: uvx zensical build
-      - run: deno run -A npm:wrangler deploy
+      - run: /root/.deno/bin/deno run -A npm:wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
