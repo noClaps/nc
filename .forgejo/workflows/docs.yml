@@ -5,16 +5,10 @@ jobs:
     runs-on: codeberg-tiny-lazy
     steps:
       - uses: https://code.forgejo.org/actions/checkout@v6
-      - name: Setup Homebrew
-        run: |
-          NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-          echo >> /root/.bashrc
-          echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"' >> /root/.bashrc
-          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
-      - name: Install dependencies
-        run: |
-          brew update
-          brew install uv deno
+      - name: Setup uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Setup Deno
+        run: curl -fsSL https://deno.land/install.sh | sh -s -y
       - run: uvx zensical build
       - run: deno run -A npm:wrangler deploy
         env:
