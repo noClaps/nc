@@ -5,14 +5,6 @@ site_description = "A new language I'm working on"
 site_author = "noClaps"
 repo_url = "https://codeberg.org/nclang/design"
 repo_name = "nclang/design"
-extra_javascript = [
-    "javascripts/katex.js",
-    "https://unpkg.com/katex@0/dist/katex.min.js",
-    "https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"
-]
-extra_css = [
-    "https://unpkg.com/katex@0/dist/katex.min.css"
-]
 
 [project.theme]
 font = false
@@ -51,9 +43,6 @@ primary = "orange"
 accent = "orange"
 
 [project.markdown_extensions.admonition]
-
-[project.markdown_extensions.pymdownx.arithmatex]
-generic = true
 
 [project.markdown_extensions.pymdownx.superfences]
 
