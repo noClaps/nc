@@ -41,7 +41,7 @@ Unlike fields, methods of an exported struct are not exported by default, and mu
 
 Also note that methods can be overloaded, meaning that multiple methods can exist with the same name, provided they have different function signatures. The `mut` and `pub` modifiers do not count in the function signature, so these two methods:
 
-```
+```nc
 struct Data {
   fn method(self) -> int {
     return 1
