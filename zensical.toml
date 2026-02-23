@@ -6,6 +6,14 @@ site_author = "noClaps"
 repo_url = "https://codeberg.org/nclang/design"
 repo_name = "nclang/design"
 
+[[project.extra.social]]
+icon = "simple/codeberg"
+link = "https://codeberg.org/nclang"
+
+[[project.extra.social]]
+icon = "simple/matrix"
+link = "https://matrix.to/#/#nclang:matrix.org"
+
 [project.theme]
 font = false
 language = "en"
