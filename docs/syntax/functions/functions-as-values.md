@@ -20,7 +20,7 @@ int answer = calculator(3, 5, add)
 answer == 8
 ```
 
-Whenever a function signature is used as a type, it must be surrounded with parentheses `(fn(<type> arg1, <type> arg2, ...) -> <return type>)`. For example:
+Whenever a function signature is used as a type, it must be surrounded with parentheses `(fn(<type> arg_1, <type> arg_2, ...) -> <return type>)`. For example:
 
 ```nc
 struct Calculator {

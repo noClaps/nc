@@ -9,10 +9,10 @@ type string = char[]
 Of course, this is all internal, and they will be represented to you as `"string"`. However, this will allow you to access the length of the string with `<string>.len`.
 
 ```nc
-str myString = "cookie 🍪"
+str my_string = "cookie 🍪"
 
-for i in myString {
-  print("{myString[i]}")
+for i in my_string {
+  print("{my_string[i]}")
 }
 // c
 // o
@@ -43,11 +43,11 @@ print("This is an escaped string with an expression inside: \{5 + 2}")
 All values are converted to strings using the `str()` function when passed into a format string. If you'd like to use your own format, you can convert your value to a string yourself before passing it into the format string. For example:
 
 ```nc
-fn intToRationalStr(int a) -> str {
+fn int_to_rational_str(int a) -> str {
   return str(rat(a))
 }
 
-print("My number is {intToRationalStr(10)}")
+print("My number is {int_to_rational_str(10)}")
 // "My number is 10.0
 ```
 
@@ -56,13 +56,13 @@ print("My number is {intToRationalStr(10)}")
 You can declare a multiline string using `"""`. This will also dedent the string to the position of the closing `"""`, and also escape any `"` inside. For example:
 
 ```nc
-str myString = """
+str my_string = """
   Hello World
     Indented line
   Unindented line
   """
 
-print(myString)
+print(my_string)
 ```
 
 will output

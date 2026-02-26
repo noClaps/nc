@@ -39,16 +39,16 @@ Because strings are arrays of characters, the concatenation operator is the same
 You can also use the concatenation operator between maps, provided that they are of the same type:
 
 ```nc
-[str]int monthsToNum1 = ["jan": 1, "feb": 2, "mar": 3]
-[str]int monthsToNum2 = ["apr": 4, "may": 5, "jun": 6]
-[str]int monthsToNum3 = ["jul": 7, "aug": 8, "sep": 9]
-[str]int monthsToNum4 = ["oct": 10, "nov": 11, "dec": 12]
+[str]int months_to_num_1 = ["jan": 1, "feb": 2, "mar": 3]
+[str]int months_to_num_2 = ["apr": 4, "may": 5, "jun": 6]
+[str]int months_to_num_3 = ["jul": 7, "aug": 8, "sep": 9]
+[str]int months_to_num_4 = ["oct": 10, "nov": 11, "dec": 12]
 
-[str]int monthsToNum = monthsToNum1 <> monthsToNum2 <> monthsToNum3 <> monthsToNum4
+[str]int months_to_num = months_to_num_1 <> months_to_num_2 <> months_to_num_3 <> months_to_num_4
 // ["jan": 1, "feb": 2, "mar": 3, "apr": 4, ... , "dec": 12]
 
-[str]rat differentType = ["new": 13.0]
-monthsToNum <> differentType // error: cannot concatenate maps of different types
+[str]rat different_type = ["new": 13.0]
+months_to_num <> different_type // error: cannot concatenate maps of different types
 ```
 
 ## Arithmetic
@@ -167,7 +167,7 @@ fn square(int[] numbers) -> int[] {
   return numbers
 }
 
-fn addToAll(int[] numbers, int adding) -> int[] {
+fn add_to_all(int[] numbers, int adding) -> int[] {
   mut int[] numbers = numbers
 
   for i in numbers {
@@ -179,7 +179,7 @@ fn addToAll(int[] numbers, int adding) -> int[] {
 
 mut int[] numbers = [1, 2, 3, 4, 5]
 numbers = square(numbers) // [1, 4, 9, 16, 25]
-numbers = addToAll(numbers, 5) // [6, 10, 15, 21, 30]
+numbers = add_to_all(numbers, 5) // [6, 10, 15, 21, 30]
 ```
 
 can be turned into a pipeline, like so:
@@ -189,17 +189,17 @@ can be turned into a pipeline, like so:
 
 int[] numbers = [1, 2, 3, 4, 5]
                   |> square()
-                  |> addToAll(5)
+                  |> add_to_all(5)
 ```
 
 While this may seem pointless for a simple case like this, it becomes incredibly helpful for situations where a piece of data needs to be passed around a lot. For example:
 
 ```nc
 // Some data to be transformed
-DataStruct[] newData = data
-                         |> map(someFn)
-                         |> filter(someFilter)
-                         |> sort(someSort)
+DataStruct[] new_data = data
+                         |> map(some_fn)
+                         |> filter(some_filter)
+                         |> sort(some_sort)
                          |> take(10) // Take the first 10 values
 ```
 

@@ -19,7 +19,7 @@ Rationals can be declared with any number with the decimal point, or by using th
 
 ```nc
 // All of these have the same output
-rat myRational = 2.0
-rat myRational = rat(2)
-rat myRational = rat(2, 1) // fn rat(int numerator, int denominator) -> rat
+rat my_rational = 2.0
+rat my_rational = rat(2)
+rat my_rational = rat(2, 1) // fn rat(int numerator, int denominator) -> rat
 ```

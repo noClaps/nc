@@ -13,7 +13,7 @@ struct Array {
 While this may seem recursive, this is only the internal representation, for you, the array will look like any normal array:
 
 ```nc
-int[] myNums = [1, 2, 3, 4, 5]
+int[] my_nums = [1, 2, 3, 4, 5]
 ```
 
 You can have an array of any type, simply by adding a `[]` to the end of the type name in the declaration.
@@ -24,7 +24,7 @@ The values of the array are immutable unless the `mut` keyword is used, and arra
 int[] nums = [1, 2, 3, 4, 5]
 nums[2] = 10 // error: mutating immutable value
 
-mut int[] nums2 = [1, 2, 3, 4, 5]
+mut int[] nums_2 = [1, 2, 3, 4, 5]
 nums[3] = 3.5 // error: `rat` value in an `int` array
 ```
 

@@ -23,19 +23,19 @@ b = 3 // Works!
 You can redefine variables with the same name within the same or lower scopes using shadowing, including changing the mutability of the variable.
 
 ```nc
-int a = 10 // lets call this `a1`
+int a = 10 // lets call this `a_1`
 
 // change mutability of a
-mut int a = 20 // different variable from `a1`, let's call this `a2`
+mut int a = 20 // different variable from `a_1`, let's call this `a_2`
 
 // change type of a
-str a = "hi" // different variable from `a1` and `a2`, let's call this `a3`
+str a = "hi" // different variable from `a_1` and `a_2`, let's call this `a_3`
 
 // redeclare within a lower scope
 {
-  str a = "annyeonghaseyo" // different from `a1`, `a2`, and `a3`, let's call this `a4`
+  str a = "annyeonghaseyo" // different from `a_1`, `a_2`, and `a_3`, let's call this `a_4`
 }
 
-// `a4` is no longer available, we're back to `a3`
+// `a_4` is no longer available, we're back to `a_3`
 assert(a == "hi")
 ```

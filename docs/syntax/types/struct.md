@@ -8,7 +8,7 @@ struct Fraction {
   int denominator,
 }
 
-Fraction myFrac = Fraction{.numerator = 10, .denominator = 31}
+Fraction my_frac = Fraction{.numerator = 10, .denominator = 31}
 ```
 
 Members of a struct can be accessed with `<struct>.<member>`.
@@ -16,10 +16,10 @@ Members of a struct can be accessed with `<struct>.<member>`.
 If your struct is mutable, you can update any of its members:
 
 ```nc
-mut Fraction myFrac = Fraction{.numerator = 1, .denominator = 10}
-myFrac.numerator *= 2
+mut Fraction my_frac = Fraction{.numerator = 1, .denominator = 10}
+my_frac.numerator *= 2
 
-assert(myFrac == Fraction{.numerator = 2, .denominator = 10})
+assert(my_frac == Fraction{.numerator = 2, .denominator = 10})
 ```
 
 Structs can be exported from their module using the `pub` keyword, and all of their fields will be public as well.
@@ -94,10 +94,10 @@ struct Vector {
     return math.sqrt(x**2 + y**2)
   }
   
-  fn add1x(self) -> Self {
+  fn add_1_x(self) -> Self {
     return Self{.x = self.x + 1, .y = self.y}
   }
-  fn add1y(self) -> Self {
+  fn add_1_y(self) -> Self {
     return Self{.x = self.x, .y = self.y + 1}
   }
 }
@@ -105,7 +105,7 @@ struct Vector {
 Vector vec = Vector{.x = 3, .y = 4}
 assert(vec.mod() == 5.0)
 
-assert(vec.add1x().add1y() == Vector{.x = 4, .y = 5})
+assert(vec.add_1_x().add_1_y() == Vector{.x = 4, .y = 5})
 ```
 
 ### Mutating methods

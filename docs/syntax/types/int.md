@@ -7,8 +7,8 @@ The `int` type is a 64-bit signed integer type.
 You can declare `int`s by simply writing a number without a decimal point, or converting from a different type by using the `int()` function:
 
 ```nc
-int myNum = 1
-int myNum = int(1)
+int my_num = 1
+int my_num = int(1)
 ```
 
 ## Uint
@@ -16,9 +16,9 @@ int myNum = int(1)
 The `uint` type is a 64-bit unsigned integer. A `uint` can be declared similarly to an `int`, and the `uint()` function can be called to convert from a different type:
 
 ```nc
-uint myNum = 1 // cannot be negative
-uint myNum = 1u // can also use the `u` suffix
-uint myNum = uint(1) // equivalent to the above expression
+uint my_num = 1 // cannot be negative
+uint my_num = 1u // can also use the `u` suffix
+uint my_num = uint(1) // equivalent to the above expression
 ```
 
 !!! warning

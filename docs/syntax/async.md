@@ -3,12 +3,12 @@
 Say you have some function that takes a long time to run, and you'd like to be able to do other things in the meantime while that function resolves. Normally, you'd have to run the function and just wait until it completes before continuing.
 
 ```nc
-fn someFunction() -> int {
+fn some_function() -> int {
   // this function takes a long time to resolve
 }
 
 fn main() {
-  int result = someFunction() // have to wait for this to complete
+  int result = some_function() // have to wait for this to complete
 }
 ```
 
@@ -19,16 +19,16 @@ There might be other smaller tasks that could be done in the meantime, but execu
 This is where `async` comes in. You can use the `async` keyword to tell a function call to start execution immediately in the background, while the rest of your code continues as normal. This creates a Future, which is signified by a `*` at the end of the type (e.g. `int*`). This Future will hold the return value of the function, but since it can't be known when the function has completed execution, you have to `await` the Future to block execution until it has a value, and then get the value out.
 
 ```nc
-fn someFunction() -> int {
+fn some_function() -> int {
   // this function takes a long time to resolve
 }
 
 fn main() {
-  int* result = async someFunction() // start executing the function here
+  int* result = async some_function() // start executing the function here
 
-  // do some other work while `someFunction` runs in the background
+  // do some other work while `some_function` runs in the background
 
-  int value = await result // block execution until `someFunction` resolves
+  int value = await result // block execution until `some_function` resolves
 }
 ```
 
@@ -37,12 +37,12 @@ This allows you to do work while your slow, expensive function executes in the b
 You can also have functions that return value-error tuples store their return value in a Future:
 
 ```nc
-fn someFunction() -> (int, error) {
+fn some_function() -> (int, error) {
   // do something
 }
 
 fn main() {
-  (int, error)* future = async someFunction()
+  (int, error)* future = async some_function()
 
   int value = await future catch err {
     return err
@@ -89,7 +89,7 @@ An example of using Mutexes with async would be:
 ```nc
 int[]^ numbers = [1, 2, 3, 4, 5]
 
-fn add1() -> bool {
+fn add_1() -> bool {
   lock numbers
   // `numbers` is `mut int[]^` now
   for i in numbers {
@@ -99,7 +99,7 @@ fn add1() -> bool {
   return true
 }
 
-fn add2() -> bool {
+fn add_2() -> bool {
   lock numbers
   // `numbers` is `mut int[]^` now
   for i in numbers {
@@ -110,8 +110,8 @@ fn add2() -> bool {
   return true
 }
 
-bool* first = async add1()
-bool* second = async add2()
+bool* first = async add_1()
+bool* second = async add_2()
 
 if not await first or not await second {
   panic("Something went wrong")
@@ -120,17 +120,17 @@ if not await first or not await second {
 assert(numbers == [4, 5, 6, 7, 8])
 ```
 
-In this example, `add1` and `add2` run concurrently, but whichever function gets to the `lock numbers` instruction first would gain a lock on the `numbers` array. If we assume that `add2` gets the lock first, then `add1` will be unable to get the lock to the array to run its `lock numbers` instruction, and would have to wait its turn until `add2` released it with its `unlock numbers` instruction. In this example, the order of operations would look something like this:
+In this example, `add_1` and `add_2` run concurrently, but whichever function gets to the `lock numbers` instruction first would gain a lock on the `numbers` array. If we assume that `add_2` gets the lock first, then `add_1` will be unable to get the lock to the array to run its `lock numbers` instruction, and would have to wait its turn until `add_2` released it with its `unlock numbers` instruction. In this example, the order of operations would look something like this:
 
 1. declare `numbers = [1, 2, 3, 4, 5]`
-3. call `add1`
-2. call `add2`
-3. `add2` attempts and succeeds gaining lock on `numbers`
-4. `add1` attempts and fails gaining lock on `numbers`
-5. `add2` adds 2 to each value in `numbers`. `numbers = [3, 4, 5, 6, 7]`
-6. `add2` releases lock on `numbers`
-7. `add1` attempts and succeeds gaining lock on `numbers`
-8. `add1` adds 1 to each value in `numbers`. `numbers = [4, 5, 6, 7, 8]`
-9. `add1` implicitly releases lock on `numbers` at the end of the function scope.
+3. call `add_1`
+2. call `add_2`
+3. `add_2` attempts and succeeds gaining lock on `numbers`
+4. `add_1` attempts and fails gaining lock on `numbers`
+5. `add_2` adds 2 to each value in `numbers`. `numbers = [3, 4, 5, 6, 7]`
+6. `add_2` releases lock on `numbers`
+7. `add_1` attempts and succeeds gaining lock on `numbers`
+8. `add_1` adds 1 to each value in `numbers`. `numbers = [4, 5, 6, 7, 8]`
+9. `add_1` implicitly releases lock on `numbers` at the end of the function scope.
 
 Of course, the order that this executes in may not be exactly this, but it should give you an idea of how Mutexes behave.

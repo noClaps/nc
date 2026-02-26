@@ -18,13 +18,13 @@ rat pi = 3.141592653589793
 /// A function to find the square root of an array of integers
 /// @param The array of integers to square root
 /// @returns An array of square roots
-fn sqrtAll(int[] nums) -> rat[] {
-  mut rat[] rootVals = []
+fn sqrt_all(int[] nums) -> rat[] {
+  mut rat[] root_vals = []
   for i in nums {
-    rootVals[i] = math.sqrt(nums[i])
+    root_vals[i] = math.sqrt(nums[i])
   }
 
-  return rootVals
+  return root_vals
 }
 ```
 

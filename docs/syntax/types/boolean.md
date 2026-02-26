@@ -3,8 +3,8 @@
 Booleans are represented by the `bool` type, and can only be one of two values: `true` and `false`.
 
 ```nc
-bool isLangCool = true
-bool isLangLame = false
+bool is_lang_cool = true
+bool is_lang_lame = false
 ```
 
 This makes a boolean effectively an enum:

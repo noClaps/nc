@@ -3,7 +3,7 @@
 Functions are defined with the `fn` keyword. The return type of the function must be declared if a function returns any value.
 
 ```nc
-fn <name>( <type> arg1, <type> arg2, ... ) -> <return type> {
+fn <name>( <type> arg_1, <type> arg_2, ... ) -> <return type> {
   // Arguments are immutable
   // Any variables declared inside are scoped to the function
 }

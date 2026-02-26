@@ -13,7 +13,7 @@ enum Status {
 You can access enum members with `<enum>.<member>`. You can then use this in your code:
 
 ```nc
-fn checkStatus(Status st) -> str {
+fn check_status(Status st) -> str {
   if st {
     Status.Pending -> { return "pending" }
     Status.Complete -> { return "complete" }
@@ -21,15 +21,15 @@ fn checkStatus(Status st) -> str {
   }
 }
 
-fn didFail(Status st) -> bool {
+fn did_fail(Status st) -> bool {
     return st == Status.Failed
 }
 
-Status stat1 = Status.Complete
-Status stat2 = Status.Failed
+Status stat_1 = Status.Complete
+Status stat_2 = Status.Failed
 
-print(checkStatus(stat1)) // complete
-print("{didFail(stat2)}") // true
+print(check_status(stat_1)) // complete
+print("{did_fail(stat_2)}") // true
 ```
 
 Enums allow you to define different states of an object. For example, if you were making Conway's Game of Life, you may want to encode the cell state using an enum instead of a boolean, for clarity:
@@ -53,18 +53,18 @@ for row in board {
     CellState east = board[row][col+1]/
     // ...
 
-    mut int aliveNeighbors = 0
+    mut int alive_neighbors = 0
     if north {
-      CellState.Alive -> { aliveNeighbors += 1 }
+      CellState.Alive -> { alive_neighbors += 1 }
       _ -> {}
     }
     if northeast {
-      CellState.Alive -> { aliveNeighbors += 1 }
+      CellState.Alive -> { alive_neighbors += 1 }
       _ -> {}
     }
     // ...
 
-    if aliveNeighbors {
+    if alive_neighbors {
       $:1 -> { board[row][col] = CellState.Dead }
       4:$ -> { board[row][col] = CellState.Dead }
       3 -> { board[row][col] = CellState.Alive }
@@ -78,7 +78,7 @@ Enum members can also contain values inside them. You can declare what the value
 
 ```nc
 struct Element {
-  str tagName,
+  str tag_name,
   [str]str attributes,
   Node[] children
 }

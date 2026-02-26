@@ -21,11 +21,11 @@ Ranges are inclusive on both ends. You can also use a range to get a slice out o
 
 ```nc
 int[] fibonacci = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
-int[] fib5 = fibonacci[0:4] // [0, 1, 1, 2, 3]
-int[] fibEven = fibonacci[0:2:$] // [0, 1, 3, 8, 21, 55]
+int[] fib_5 = fibonacci[0:4] // [0, 1, 1, 2, 3]
+int[] fib_even = fibonacci[0:2:$] // [0, 1, 3, 8, 21, 55]
 
-str helloWorld = "Hello World"
-str hello = helloWorld[0:4] // "Hello"
+str hello_world = "Hello World"
+str hello = hello_world[0:4] // "Hello"
 ```
 
 When using ranges for indexing, you can use `$` to signify the last index, basically equivalent to `array.len-1`. You can then subtract a number from `$` to access previous values:
@@ -38,10 +38,10 @@ You can also use ranges to quickly reverse arrays or strings:
 
 ```nc
 int[] nums = [1, 2, 3, 4, 5]
-int[] reversedNums = nums[$:-1:0] // [5, 4, 3, 2, 1]
+int[] reversed_nums = nums[$:-1:0] // [5, 4, 3, 2, 1]
 
 str hello = "Hello"
-str reversedHello = hello[$:-1:0] // "olleH"
+str reversed_hello = hello[$:-1:0] // "olleH"
 ```
 
 When using ranges to get a slice, you cannot have negative values, and this will throw an error. Negative indexing is only allowed when accessing a single value.

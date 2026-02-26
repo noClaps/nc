@@ -40,7 +40,7 @@ Note that in this case, the minimum number of arguments to the function is 2, no
 However, you cannot have multiple variadic parameters in a single function declaration.
 
 ```nc
-fn join(str[] list1..., str[] list2...) { // error: cannot have multiple variadic parameters
+fn join(str[] list_1..., str[] list_2...) { // error: cannot have multiple variadic parameters
   // ...
 }
 ```
@@ -58,5 +58,5 @@ fn join(str[] strings...) -> str {
   return output
 }
 
-str longString = join(greetings...)
+str long_string = join(greetings...)
 ```

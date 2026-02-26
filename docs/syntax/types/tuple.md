@@ -18,14 +18,14 @@ result == ("Hello", none) // type (str?, str?)
 You can use this to return multiple values from a function, for example:
 
 ```nc
-fn myFunc(int a, int b) -> (int, int) {
+fn my_func(int a, int b) -> (int, int) {
   int c = a + b
   int d = a - b
 
   return c, d
 }
 
-(int, int) vals = myFunc(2, 4)
+(int, int) vals = my_func(2, 4)
 vals == (6, -2)
 ```
 
