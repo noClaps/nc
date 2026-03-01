@@ -13,13 +13,13 @@ Doc comments can be written with `///`:
 import "std/math" as math
 
 /// The value of pi
-rat pi = 3.141592653589793
+float pi = 3.141592653589793
 
 /// A function to find the square root of an array of integers
 /// @param The array of integers to square root
 /// @returns An array of square roots
-fn sqrt_all(int[] nums) -> rat[] {
-  mut rat[] root_vals = []
+fn sqrt_all(int[] nums) -> float[] {
+  mut float[] root_vals = []
   for i in nums {
     root_vals[i] = math.sqrt(nums[i])
   }

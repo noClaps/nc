@@ -18,8 +18,8 @@
 - `char`: This is a builtin type for [characters](../types/character).
 - `enum`: This is a keyword for defining [enums](../types/enum).
 - `error`: This is a builtin type for [errors](../types/error).
-- `int`, `uint`: These are builtin types for [integers](../types/int).
-- `rat`: This is a builtin type for [rational numbers](../types/rational).
+- `int`, `uint`: These are builtin types for [integers](../types/numeric#integer).
+- `float`: This is a builtin type for [floating point numbers](../types/numeric#float).
 - `str`: This is a builtin type for [strings](../types/string).
 - `struct`: This is a keyword for defining [structs](../types/struct).
 - `type`: This is a keyword for defining [types](../types/type).

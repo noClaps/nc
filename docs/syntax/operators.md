@@ -1,6 +1,6 @@
 # Operators
 
-All operators (except the pipe operator) will require its arguments to be of the same type. So, it will not be possible to add an `int` to a `rat` without first converting one or the other to the respective type.
+All operators (except the pipe operator) will require its arguments to be of the same type. So, it will not be possible to add an `int` to a `float` without first converting one or the other to the respective type.
 
 ## Logical
 
@@ -47,7 +47,7 @@ You can also use the concatenation operator between maps, provided that they are
 [str]int months_to_num = months_to_num_1 <> months_to_num_2 <> months_to_num_3 <> months_to_num_4
 // ["jan": 1, "feb": 2, "mar": 3, "apr": 4, ... , "dec": 12]
 
-[str]rat different_type = ["new": 13.0]
+[str]float different_type = ["new": 13.0]
 months_to_num <> different_type // error: cannot concatenate maps of different types
 ```
 

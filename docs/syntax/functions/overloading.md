@@ -3,12 +3,12 @@
 Functions can be overloaded with different implementations of the same function. This is usually helpful when you want to have multiple parameter types, for example. However, because the language is strictly typed, each overload must have its own implementation.
 
 ```nc
-fn sqrt(int n) -> rat {
+fn sqrt(int n) -> float {
   // implementation for int
 }
 
-fn sqrt(rat n) -> rat {
-  // implementation for rational
+fn sqrt(float n) -> float {
+  // implementation for float
 }
 ```
 
@@ -19,7 +19,7 @@ fn sqrt(int n) -> int {
   // returns int
 }
 
-fn sqrt(int n) -> rat {
-  // returns rational
+fn sqrt(int n) -> float {
+  // returns float
 }
 ```

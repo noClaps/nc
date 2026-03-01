@@ -5,7 +5,7 @@ Import statements import the whole module and assign it to a variable. Specific 
 ```nc
 import "std/math" as math
 
-rat phi = (math.sqrt(5.0) + 1.0) / 2.0
+float phi = (math.sqrt(5.0) + 1.0) / 2.0
 ```
 
 This is beneficial because different modules can export functions with the same name, and it'll always be clear where each function came from, at the cost of typing slightly more.
@@ -21,7 +21,7 @@ This variable is a special struct containing all of the exported symbols from a 
 ```nc
 // std/math
 
-pub rat PI = 3.14159265358979323
+pub float PI = 3.14159265358979323
 
 pub uint MIN_UINT = 0
 pub uint MAX_UINT = 0xffffffffffffffff
@@ -45,7 +45,7 @@ would get turned into:
 
 ```nc
 module {
-  pub rat PI = 3.14159265358979323
+  pub float PI = 3.14159265358979323
 
   pub uint MIN_UINT = 0
   pub uint MAX_UINT = 0xffffffffffffffff

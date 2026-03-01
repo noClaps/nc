@@ -90,7 +90,7 @@ struct Vector {
   int x,
   int y,
   
-  fn mod(self) -> rat {
+  fn mod(self) -> float {
     return math.sqrt(x**2 + y**2)
   }
   
