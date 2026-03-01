@@ -12,7 +12,11 @@ link = "https://codeberg.org/nclang"
 
 [[project.extra.social]]
 icon = "simple/matrix"
-link = "https://matrix.to/#/#nclang:matrix.org"
+link = "https://matrix.to/#/#nc-lang:matrix.org"
+
+[[project.extra.social]]
+icon = "simple/discord"
+link = "https://discord.gg/RPC6awuu6N"
 
 [project.theme]
 font = false
