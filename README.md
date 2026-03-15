@@ -1,1 +1,1 @@
-./design/index.md
+docs/index.md
