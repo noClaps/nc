@@ -129,3 +129,166 @@ Vector b = Vector{.x = 3, .y = 4}
 a.add(b)
 assert(a == Vector{.x = 4, .y = 6})
 ```
+
+## Interface
+
+Interfaces are used to add extra methods to structs, and to declare that any struct that implements that interface is guaranteed to have the defined methods. To declare a new interface, use the `interface` keyword.
+
+```nc
+interface Display {
+    fn display(self) -> str
+    fn debug(self) -> str
+}
+```
+
+This declares an interface called `Display` with two non-mutating methods, `display()` and `debug()`. To implement this on a struct, use the `impl` keyword.
+
+```nc
+struct Vec3 {
+    int x,
+    int y,
+    int z,
+}
+
+impl Vec3: Display {
+    fn display(self) -> str {
+        return "({self.x}, {self.y}, {self.z})"
+    }
+    fn debug(self) -> str {
+        return "Vec3\{.x = {self.x}, .y = {self.y}, .z = {self.z}\}"
+    }
+}
+```
+
+Interfaces can be used as types if all you need is a guarantee of the existence of the method, regardless of the shape of the struct otherwise. For instance, if you'd like to take any struct that implements `Display` as an input to your function, you can simply use `Display` as the type, and that will give you access to its methods.
+
+```nc
+fn stdout_print(Display val) {
+    println(val.display())
+}
+
+fn stderr_print(Display val) {
+    eprintln(val.debug())
+}
+```
+
+You can then pass any value to these functions, so long as it has the Display interface implemented on it.
+
+```nc
+Vec3 v = Vec3{.x = 3, .y = 4, .z = 5}
+
+stdout_print(v) // (3, 4, 5)
+stderr_print(v) // Vec3{.x = 3, .y = 4, .z = 5}
+```
+
+Note that simply implementing the method on the struct does not count as implementing the interface using the `impl` keyword.
+
+```nc
+struct Vec3 {
+    int x,
+    int y,
+    int z,
+
+    fn display(self) -> str {
+        // this is different from implementing `Display`
+        return "({self.x}, {self.y}, {self.z})
+    }
+
+    fn debug(self) -> str {
+        return "Vec3\{.x = {self.x}, .y = {self.y}, .z = {self.z}\}"
+    }
+}
+
+Vec3 v = Vec3{.x = 3, .y = 4, .z = 5}
+stdout_print(v) // error: `Vec3` does not implement `Display`
+```
+
+Structs can implement different interfaces at the same time by using an `impl` for each interface.
+
+```nc
+interface Display {
+    fn display(self) -> str
+}
+interface Debug {
+    fn debug(self) -> str
+}
+
+struct Vec3 {
+    int x,
+    int y,
+    int z,
+}
+
+impl Vec3: Display {
+    fn display(self) -> str {
+        return "({self.x}, {self.y}, {self.z})"
+    }
+}
+
+impl Vec3: Debug {
+    fn debug(self) -> str {
+        return "Vec3\{.x = {self.x}, .y = {self.y}, .z = {self.z}\}"
+    }
+}
+
+fn stdout_print(Display val) {
+    println(val.display())
+}
+fn stderr_print(Debug val) {
+    eprintln(val.debug())
+}
+
+Vec3 v = Vec3{.x = 3, .y = 4, .z = 5}
+
+stdout_print(v) // (3, 4, 5)
+stderr_print(v) // Vec3{.x = 3, .y = 4, .z = 5}
+```
+
+There are some conditions on how you can implement interfaces:
+
+- You can implement your own interfaces on an external structs.
+
+    ```nc
+    import "std/math/complex" as complex
+
+    interface Add {
+        fn add(self, int n) -> Self
+    }
+    
+    impl complex.Complex: Add {
+        fn add(self, int n) -> Self {
+            return Self{.real = self.real + n, .imag = self.imag}
+        }
+    }
+    ```
+
+- You can implement external interfaces on your own structs.
+
+    ```nc
+    import "fmt" as fmt
+
+    struct Vec3 {
+        int x,
+        int y,
+        int z,
+    }
+
+    impl Vec3: fmt.Display {
+        fn display(self) -> str {
+            return "({self.x}, {self.y}, {self.z})"
+        }
+    }
+    ```
+
+- You can implement your own interfaces on your own structs.
+
+- You can **not** implement external interfaces on external structs.
+
+    ```nc
+    import "fmt" as fmt
+    import "std/math/complex" as complex
+
+    impl complex.Complex: fmt.Display {
+        // This is not allowed
+    }
+    ```
