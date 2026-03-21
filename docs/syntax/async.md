@@ -7,9 +7,7 @@ fn some_function() -> int {
   // this function takes a long time to resolve
 }
 
-fn main() {
-  int result = some_function() // have to wait for this to complete
-}
+int result = some_function() // have to wait for this to complete
 ```
 
 There might be other smaller tasks that could be done in the meantime, but execution gets blocked, even if the result may not be needed until much later. One way you could get around this is to simply call the function later when it's needed, but you're simply delaying the wait until later, even if you had all the necessary inputs for the function early on.
@@ -23,13 +21,11 @@ fn some_function() -> int {
   // this function takes a long time to resolve
 }
 
-fn main() {
-  int* result = async some_function() // start executing the function here
+int* result = async some_function() // start executing the function here
 
-  // do some other work while `some_function` runs in the background
+// do some other work while `some_function` runs in the background
 
-  int value = await result // block execution until `some_function` resolves
-}
+int value = await result // block execution until `some_function` resolves
 ```
 
 This allows you to do work while your slow, expensive function executes in the background simultaneously. Note that the function itself was not marked as `async`, but rather the function call was. This avoids the problem of function coloring in other languages, where once a function is marked as `async`, every other function that calls it must also be marked as `async`.
@@ -41,12 +37,10 @@ fn some_function() -> (int, error) {
   // do something
 }
 
-fn main() {
-  (int, error)* future = async some_function()
+(int, error)* future = async some_function()
 
-  int value = await future catch err {
-    return err
-  }
+int value = await future catch err {
+  return err
 }
 ```
 
