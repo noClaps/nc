@@ -5,6 +5,7 @@ site_description = "A new language I'm working on"
 site_author = "noClaps"
 repo_url = "https://codeberg.org/nclang/design"
 repo_name = "nclang/design"
+copyright = "&copy; 2026 NC Language Authors"
 
 [[project.extra.social]]
 icon = "simple/codeberg"
