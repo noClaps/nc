@@ -44,7 +44,7 @@ str hello = "Hello"
 str reversed_hello = hello[$:-1:0] // "olleH"
 ```
 
-When using ranges to get a slice, you cannot have negative values, and this will throw an error. Negative indexing is only allowed when accessing a single value.
+When using ranges to get a slice, you cannot have negative values, and this will throw an error.
 
 The type of range created depends on the types of the `<start>`, `<step>` and `<stop>` values. All three values must be of the same type.
 
