@@ -8,13 +8,6 @@ a == 1 // type int
 b == "Hi" // type str
 ```
 
-Tuples themselves cannot be none, though their values can be:
-
-```nc
-(str?, str?) result = ("Hello", none)
-result == ("Hello", none) // type (str?, str?)
-```
-
 You can use this to return multiple values from a function, for example:
 
 ```nc
@@ -56,4 +49,21 @@ int a, (int, int) b = vals
 
 a == 1
 b == (2, 3)
+```
+
+You cannot destructure an optional tuple without first checking for `none`:
+
+```nc
+(int, int)? vals = none
+if vals == none {
+  panic("Cannot destructure a none tuple")
+}
+
+(int, int)? vals = (3, 4)
+if vals == none {
+  panic("Cannot destructure a none tuple")
+}
+// vals is now (int, int)
+int a, int b = vals
+assert(a == 3 && b == 4)
 ```
