@@ -16,12 +16,8 @@ The difference between `print()` and `println()` is that `println()` appends a
 newline at the end of the output.
 
 ```nc
-fn print(str value) {
-  fprint(os.stdout, value)
-}
-fn println(str value) {
-  fprint(os.stdout, value <> "\n")
-}
+fn print(...)
+fn println(...)
 ```
 
 ## `eprint()` and `eprintln()`
@@ -32,12 +28,8 @@ a newline at the end of the output. These functions are generally used for
 print debugging.
 
 ```nc
-fn eprint(str value) {
-  fprint(os.stderr, value)
-}
-fn eprintln(str value) {
-  fprint(os.stderr, value <> "\n")
-}
+fn eprint(...)
+fn eprintln(...)
 ```
 
 ## `assert()`
