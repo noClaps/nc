@@ -152,6 +152,12 @@ Bit arithmetic will only be allowed for integers.
 !6 == -7
 ```
 
+```nc
+// bitwise rotation (circular shift)
+9 <<< 1 == 3 // rotate left
+9 >>> 1 == 12 // rotate right
+```
+
 ## Pipes
 
 Similar to functional programming, we can use a `|>` pipe operator to pass values from one function to the next. This will automatically fill in the first value of the receiving function with the value being passed into it. For example, something like this:
