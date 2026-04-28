@@ -3,13 +3,13 @@ site_name = "NC"
 site_url = "https://nclang.org"
 site_description = "A new language I'm working on"
 site_author = "noClaps"
-repo_url = "https://codeberg.org/nclang/design"
+repo_url = "https://codefloe.com/nclang/design"
 repo_name = "nclang/design"
 copyright = "&copy; 2026 NC Language Authors"
 
 [[project.extra.social]]
-icon = "simple/codeberg"
-link = "https://codeberg.org/nclang"
+icon = "simple/git"
+link = "https://codefloe.com/nclang"
 
 [[project.extra.social]]
 icon = "simple/matrix"
@@ -30,7 +30,7 @@ features = [
 ]
 
 [project.theme.icon]
-repo = "simple/codeberg"
+repo = "simple/git"
 
 # Palette toggle for automatic mode
 [[project.theme.palette]]
