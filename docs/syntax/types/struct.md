@@ -191,7 +191,7 @@ struct Vec3 {
 
     fn display(self) -> str {
         // this is different from implementing `Display`
-        return "({self.x}, {self.y}, {self.z})
+        return "({self.x}, {self.y}, {self.z})"
     }
 
     fn debug(self) -> str {
