@@ -8,13 +8,13 @@ Maps are similar to arrays except that you can have a custom key type, instead o
   "string_2": 2.0,
   // ...
   "string_10": 10.0,
-]
+];
 ```
 
 Trailing commas are allowed in map declarations. Similar to arrays, you can access the length of the map with `<map>.len`. Values of a map can be accessed with `<map>[<key>]`. For example, for the map above, we can access the value corresponding to `"string_5"` with:
 
 ```nc
-my_map["string_5"] // 5.0
+my_map["string_5"]; // 5.0
 ```
 
 If the map is mutable, you can write to the map using the same syntax:
@@ -22,16 +22,16 @@ If the map is mutable, you can write to the map using the same syntax:
 ```nc
 mut [str]float my_map = [
   // same as above
-]
+];
 
-my_map["string_11"] = 11.0
+my_map["string_11"] = 11.0;
 ```
 
 You can use a `for` loop to loop through the keys and values of a map:
 
 ```nc
 for key in my_map {
-  print("{key} {my_map[key]}")
+  print(key, my_map[key]);
 }
 // string_1 1.0
 // string_2 2.0

@@ -4,11 +4,11 @@ There are no classes in the language, so structs are the next best option. Struc
 
 ```nc
 struct Fraction {
-  int numerator,
-  int denominator,
+  int numerator;
+  int denominator;
 }
 
-Fraction my_frac = Fraction{.numerator = 10, .denominator = 31}
+Fraction my_frac = Fraction{.numerator = 10, .denominator = 31};
 ```
 
 Members of a struct can be accessed with `<struct>.<member>`.
@@ -16,10 +16,10 @@ Members of a struct can be accessed with `<struct>.<member>`.
 If your struct is mutable, you can update any of its members:
 
 ```nc
-mut Fraction my_frac = Fraction{.numerator = 1, .denominator = 10}
-my_frac.numerator *= 2
+mut Fraction my_frac = Fraction{.numerator = 1, .denominator = 10};
+my_frac.numerator = my_frac.numerator * 2;
 
-assert(my_frac == Fraction{.numerator = 2, .denominator = 10})
+assert(my_frac == Fraction{.numerator = 2, .denominator = 10});
 ```
 
 Structs can be exported from their module using the `pub` keyword, and all of their fields will be public as well.
@@ -44,11 +44,11 @@ Also note that methods can be overloaded, meaning that multiple methods can exis
 ```nc
 struct Data {
   fn method(self) -> int {
-    return 1
+    return 1;
   }
   
   mut fn method(self) -> int {
-    return 1
+    return 1;
   }
 }
 ```
@@ -61,11 +61,11 @@ Static methods are functions inside a struct that do not have `self` as an argum
 
 ```nc
 struct Fraction {
-  int numerator,
-  int denominator,
+  int numerator;
+  int denominator;
   
   fn new(int n, int d) -> Self {
-    return Self{.numerator = n, .denominator = d}
+    return Self{.numerator = n, .denominator = d};
   }
 }
 ```
@@ -73,8 +73,8 @@ struct Fraction {
 You can call static methods using the `Type.method()` syntax. For the example above:
 
 ```nc
-Fraction f = Fraction.new(1, 2)
-assert(f == Fraction{.numerator = 1, .denominator = 2})
+Fraction f = Fraction.new(1, 2);
+assert(f == Fraction{.numerator = 1, .denominator = 2});
 ```
 
 Static methods cannot be called from struct instances. So in the example above, `f.new()` will error at compile time.
@@ -84,28 +84,28 @@ Static methods cannot be called from struct instances. So in the example above, 
 These are methods that use the `self` keyword, but do not mutate the struct instance. A good use case for these is to chain methods together, or if you want to return a result using the struct fields. For instance:
 
 ```nc
-import "std/math" as math
+import "std/math" as math;
 
 struct Vector {
-  int x,
-  int y,
+  int x;
+  int y;
   
   fn mod(self) -> float {
-    return math.sqrt(x**2 + y**2)
+    return math.sqrt(x**2 + y**2);
   }
   
   fn add_1_x(self) -> Self {
-    return Self{.x = self.x + 1, .y = self.y}
+    return Self{.x = self.x + 1, .y = self.y};
   }
   fn add_1_y(self) -> Self {
-    return Self{.x = self.x, .y = self.y + 1}
+    return Self{.x = self.x, .y = self.y + 1};
   }
 }
 
-Vector vec = Vector{.x = 3, .y = 4}
-assert(vec.mod() == 5.0)
+Vector vec = Vector{.x = 3, .y = 4};
+assert(vec.mod() == 5.0);
 
-assert(vec.add_1_x().add_1_y() == Vector{.x = 4, .y = 5})
+assert(vec.add_1_x().add_1_y() == Vector{.x = 4, .y = 5});
 ```
 
 ### Mutating methods
@@ -114,20 +114,20 @@ These methods mutate the struct instance and can only be called on `mut` instanc
 
 ```nc
 struct Vector {
-  int x,
-  int y,
+  int x;
+  int y;
   
   mut fn add(self, Self other) {
-    self.x += other.x
-    self.y += other.y
+    self.x = self.x + other.x;
+    self.y = self.y + other.y;
   }
 }
 
-mut Vector a = Vector{.x = 1, .y = 2}
-Vector b = Vector{.x = 3, .y = 4}
+mut Vector a = Vector{.x = 1, .y = 2};
+Vector b = Vector{.x = 3, .y = 4};
 
-a.add(b)
-assert(a == Vector{.x = 4, .y = 6})
+a.add(b);
+assert(a == Vector{.x = 4, .y = 6});
 ```
 
 ## Interface
@@ -136,8 +136,8 @@ Interfaces are used to add extra methods to structs, and to declare that any str
 
 ```nc
 interface Display {
-    fn display(self) -> str
-    fn debug(self) -> str
+    fn display(self) -> str;
+    fn debug(self) -> str;
 }
 ```
 
@@ -145,17 +145,17 @@ This declares an interface called `Display` with two non-mutating methods, `disp
 
 ```nc
 struct Vec3 {
-    int x,
-    int y,
-    int z,
+    int x;
+    int y;
+    int z;
 }
 
 impl Vec3: Display {
     fn display(self) -> str {
-        return "({self.x}, {self.y}, {self.z})"
+        return "({self.x}, {self.y}, {self.z})";
     }
     fn debug(self) -> str {
-        return "Vec3\{.x = {self.x}, .y = {self.y}, .z = {self.z}\}"
+        return "Vec3\{.x = {self.x}, .y = {self.y}, .z = {self.z}\}";
     }
 }
 ```
@@ -164,84 +164,84 @@ Interfaces can be used as types if all you need is a guarantee of the existence 
 
 ```nc
 fn stdout_print(Display val) {
-    println(val.display())
+    println(val.display());
 }
 
 fn stderr_print(Display val) {
-    eprintln(val.debug())
+    eprintln(val.debug());
 }
 ```
 
 You can then pass any value to these functions, so long as it has the Display interface implemented on it.
 
 ```nc
-Vec3 v = Vec3{.x = 3, .y = 4, .z = 5}
+Vec3 v = Vec3{.x = 3, .y = 4, .z = 5};
 
-stdout_print(v) // (3, 4, 5)
-stderr_print(v) // Vec3{.x = 3, .y = 4, .z = 5}
+stdout_print(v); // (3, 4, 5)
+stderr_print(v); // Vec3{.x = 3, .y = 4, .z = 5}
 ```
 
 Note that simply implementing the method on the struct does not count as implementing the interface using the `impl` keyword.
 
 ```nc
 struct Vec3 {
-    int x,
-    int y,
-    int z,
+    int x;
+    int y;
+    int z;
 
     fn display(self) -> str {
         // this is different from implementing `Display`
-        return "({self.x}, {self.y}, {self.z})"
+        return "({self.x}, {self.y}, {self.z})";
     }
 
     fn debug(self) -> str {
-        return "Vec3\{.x = {self.x}, .y = {self.y}, .z = {self.z}\}"
+        return "Vec3\{.x = {self.x}, .y = {self.y}, .z = {self.z}\}";
     }
 }
 
-Vec3 v = Vec3{.x = 3, .y = 4, .z = 5}
-stdout_print(v) // error: `Vec3` does not implement `Display`
+Vec3 v = Vec3{.x = 3, .y = 4, .z = 5};
+stdout_print(v); // error: `Vec3` does not implement `Display`
 ```
 
 Structs can implement different interfaces at the same time by using an `impl` for each interface.
 
 ```nc
 interface Display {
-    fn display(self) -> str
+    fn display(self) -> str;
 }
 interface Debug {
-    fn debug(self) -> str
+    fn debug(self) -> str;
 }
 
 struct Vec3 {
-    int x,
-    int y,
-    int z,
+    int x;
+    int y;
+    int z;
 }
 
 impl Vec3: Display {
     fn display(self) -> str {
-        return "({self.x}, {self.y}, {self.z})"
+        return "({self.x}, {self.y}, {self.z})";
     }
 }
 
 impl Vec3: Debug {
     fn debug(self) -> str {
-        return "Vec3\{.x = {self.x}, .y = {self.y}, .z = {self.z}\}"
+        return "Vec3\{.x = {self.x}, .y = {self.y}, .z = {self.z}\}";
     }
 }
 
 fn stdout_print(Display val) {
-    println(val.display())
+    println(val.display());
 }
 fn stderr_print(Debug val) {
-    eprintln(val.debug())
+    eprintln(val.debug());
 }
 
-Vec3 v = Vec3{.x = 3, .y = 4, .z = 5}
+Vec3 v = Vec3{.x = 3, .y = 4, .z = 5};
 
-stdout_print(v) // (3, 4, 5)
-stderr_print(v) // Vec3{.x = 3, .y = 4, .z = 5}
+stdout_print(v); // (3, 4, 5)
+stderr_print(v); // Vec3{.x = 3, .y = 4, .z = 5}
 ```
 
 There are some conditions on how you can implement interfaces:
@@ -249,15 +249,15 @@ There are some conditions on how you can implement interfaces:
 - You can implement your own interfaces on an external structs.
 
     ```nc
-    import "std/math/complex" as complex
+    import "std/math/complex" as complex;
 
     interface Add {
-        fn add(self, int n) -> Self
+        fn add(self, int n) -> Self;
     }
     
     impl complex.Complex: Add {
         fn add(self, int n) -> Self {
-            return Self{.real = self.real + n, .imag = self.imag}
+            return Self{.real = self.real + n, .imag = self.imag};
         }
     }
     ```
@@ -265,17 +265,17 @@ There are some conditions on how you can implement interfaces:
 - You can implement external interfaces on your own structs.
 
     ```nc
-    import "fmt" as fmt
+    import "fmt" as fmt;
 
     struct Vec3 {
-        int x,
-        int y,
-        int z,
+        int x;
+        int y;
+        int z;
     }
 
     impl Vec3: fmt.Display {
         fn display(self) -> str {
-            return "({self.x}, {self.y}, {self.z})"
+            return "({self.x}, {self.y}, {self.z})";
         }
     }
     ```
@@ -285,8 +285,8 @@ There are some conditions on how you can implement interfaces:
 - You can **not** implement external interfaces on external structs.
 
     ```nc
-    import "fmt" as fmt
-    import "std/math/complex" as complex
+    import "fmt" as fmt;
+    import "std/math/complex" as complex;
 
     impl complex.Complex: fmt.Display {
         // This is not allowed

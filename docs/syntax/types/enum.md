@@ -15,21 +15,21 @@ You can access enum members with `<enum>.<member>`. You can then use this in you
 ```nc
 fn check_status(Status st) -> str {
   if st {
-    Status.Pending -> { return "pending" }
-    Status.Complete -> { return "complete" }
-    Status.Failed -> { return "failed" }
+    Status.Pending -> { return "pending"; }
+    Status.Complete -> { return "complete"; }
+    Status.Failed -> { return "failed"; }
   }
 }
 
 fn did_fail(Status st) -> bool {
-    return st == Status.Failed
+    return st == Status.Failed;
 }
 
-Status stat_1 = Status.Complete
-Status stat_2 = Status.Failed
+Status stat_1 = Status.Complete;
+Status stat_2 = Status.Failed;
 
-print(check_status(stat_1)) // complete
-print("{did_fail(stat_2)}") // true
+print(check_status(stat_1)); // complete
+print(did_fail(stat_2)); // true
 ```
 
 Enums allow you to define different states of an object. For example, if you were making Conway's Game of Life, you may want to encode the cell state using an enum instead of a boolean, for clarity:
@@ -44,30 +44,30 @@ enum CellState {
 You would then use this in your code:
 
 ```nc
-mut CellState[][] board = [[...]]
+mut CellState[][] board = [[...]];
 
 for row in board {
   for col in board[row] {
-    CellState north = board[row-1][col]
-    CellState northeast = board[row-1][col+1]
-    CellState east = board[row][col+1]/
+    CellState north = board[row-1][col];
+    CellState northeast = board[row-1][col+1];
+    CellState east = board[row][col+1];
     // ...
 
-    mut int alive_neighbors = 0
+    mut int alive_neighbors = 0;
     if north {
-      CellState.Alive -> { alive_neighbors += 1 }
+      CellState.Alive -> { alive_neighbors = alive_neighbors + 1; }
       _ -> {}
     }
     if northeast {
-      CellState.Alive -> { alive_neighbors += 1 }
+      CellState.Alive -> { alive_neighbors = alive_neighbors + 1; }
       _ -> {}
     }
     // ...
 
     if alive_neighbors {
-      $:1 -> { board[row][col] = CellState.Dead }
-      4:$ -> { board[row][col] = CellState.Dead }
-      3 -> { board[row][col] = CellState.Alive }
+      $:1 -> { board[row][col] = CellState.Dead; }
+      4:$ -> { board[row][col] = CellState.Dead; }
+      3 -> { board[row][col] = CellState.Alive; }
       _ -> {}
     }
   }
@@ -78,9 +78,9 @@ Enum members can also contain values inside them. You can declare what the value
 
 ```nc
 struct Element {
-  str tag_name,
-  [str]str attributes,
-  Node[] children
+  str tag_name;
+  [str]str attributes;
+  Node[] children;
 }
 
 enum Node {
@@ -98,9 +98,9 @@ You can get these values out by pattern matching on the type:
 fn render(Node node) -> str {
   return if node {
     Node.Root(nodes) -> {
-      mut str out = ""
+      mut str out = "";
       for node in nodes {
-        out = out <> render(node)
+        out = out <> render(node);
       }
       out
     }
