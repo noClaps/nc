@@ -1,7 +1,7 @@
 [project]
 site_name = "NC"
-site_url = "https://nclang.org"
-site_description = "A new language I'm working on"
+site_url = "https://nc.klado.dev"
+site_description = "A new language we're working on"
 site_author = "noClaps"
 repo_url = "https://codefloe.com/nclang/design"
 repo_name = "nclang/design"
