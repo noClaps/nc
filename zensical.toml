@@ -3,13 +3,13 @@ site_name = "NC"
 site_url = "https://nc.klado.dev"
 site_description = "A new language we're working on"
 site_author = "noClaps"
-repo_url = "https://git.klado.dev/nclang/design"
+repo_url = "https://arbor.klado.dev/nclang/design"
 repo_name = "nclang/design"
 copyright = "&copy; 2026 NC Language Authors"
 
 [[project.extra.social]]
 icon = "simple/git"
-link = "https://git.klado.dev/nclang"
+link = "https://arbor.klado.dev/nclang"
 
 [[project.extra.social]]
 icon = "simple/matrix"
