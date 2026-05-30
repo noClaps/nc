@@ -5,7 +5,7 @@ The only conditional statements in the language are `if` statements. However, th
 Let's start simple, with a normal `if` condition:
 
 ```nc
-rat pi = 3.14;
+float pi = 3.14;
 
 if pi == 3.14 {
   true -> { print("Pi is (approximately) correct"); }
@@ -16,7 +16,7 @@ if pi == 3.14 {
 As you can see, the boolean resolves to one of two branches, either true or false. However, there's generally not many cases where you _actually_ need a boolean conditional like this, and a better way of writing it would be to use pattern matching. Here's the above example, this time written using pattern matching:
 
 ```nc
-rat pi = 3.14;
+float pi = 3.14;
 
 if pi {
   3.14 -> { print("Pi is (approximately) correct"); }
@@ -185,7 +185,7 @@ if {
 Of course, this works on any conditional, even the ones described in the above sections. Going back to the simple example at the beginning, you can also write it like this:
 
 ```nc
-rat pi = 3.14;
+float pi = 3.14;
 
 if {
   pi == 3.14 -> { print("Pi is (approximately) correct"); }
