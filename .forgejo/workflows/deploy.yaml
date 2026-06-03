@@ -6,6 +6,7 @@ jobs:
       - uses: actions/checkout@v6.0.3
       - uses: pnpm/setup@v0
         with:
+          version: latest
           runtime: node@latest
       - run: pnpm build
       # outputs to dist/
