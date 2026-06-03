@@ -1,1 +1,1 @@
-docs/index.md
+src/content/docs/index.md

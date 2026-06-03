@@ -7,24 +7,6 @@ repo_url = "https://arbor.klado.dev/nclang/design"
 repo_name = "nclang/design"
 copyright = "&copy; 2026 NC Language Authors"
 
-[[project.extra.social]]
-icon = "simple/git"
-link = "https://arbor.klado.dev/nclang"
-
-[[project.extra.social]]
-icon = "simple/discord"
-link = "https://discord.gg/RPC6awuu6N"
-
-[project.theme]
-font = false
-language = "en"
-features = [
-    "navigation.sections",
-    "navigation.footer",
-    "navigation.top",
-    "navigation.tabs"
-]
-
 [project.theme.icon]
 repo = "simple/git"
 

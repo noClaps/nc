@@ -1,3 +1,0 @@
-image: zensical/zensical
-command: zensical build
-public: site

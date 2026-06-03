@@ -1,0 +1,11 @@
+on: [push, workflow_dispatch]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.3
+      - uses: pnpm/setup@v0
+        with:
+          runtime: node@latest
+      - run: pnpm build
+      # outputs to dist/
