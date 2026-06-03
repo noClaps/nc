@@ -40,17 +40,6 @@ print("This is an escaped string with an expression inside: \{5 + 2}");
 // This is an escaped string with an expression inside: {5 + 2}
 ```
 
-All values are converted to strings using the `str()` function when passed into a format string. If you'd like to use your own format, you can convert your value to a string yourself before passing it into the format string. For example:
-
-```nc
-fn int_to_float_str(int a) -> str {
-  return str(float(a));
-}
-
-print("My number is {int_to_float_str(10)}");
-// "My number is 10.0
-```
-
 ## Multiline strings
 
 You can declare a multiline string using `"""`. This will also dedent the string to the position of the closing `"""`, and also escape any `"` inside. For example:

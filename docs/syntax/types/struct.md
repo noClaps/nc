@@ -39,22 +39,6 @@ Unlike fields, methods of an exported struct are not exported by default, and mu
 - `mut fn(self)`: mutating method
 - `pub mut fn(self)`: exported mutating method
 
-Also note that methods can be overloaded, meaning that multiple methods can exist with the same name, provided they have different function signatures. The `mut` and `pub` modifiers do not count in the function signature, so these two methods:
-
-```nc
-struct Data {
-  fn method(self) -> int {
-    return 1;
-  }
-  
-  mut fn method(self) -> int {
-    return 1;
-  }
-}
-```
-
-are considered to have the same function signature.
-
 ### Static methods
 
 Static methods are functions inside a struct that do not have `self` as an argument. Functionally, these are equivalent to normal [functions](../functions), and only differ in their ability to use the `Self` type in their definition.

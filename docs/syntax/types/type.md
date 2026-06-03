@@ -33,5 +33,3 @@ fn str(CustomStr cs) -> str {
 CustomStr cs = "abc";
 str s = str(cs);
 ```
-
-This means that you cannot cast an `int` to a `uint`, for example, since the two are distinct types, and you must use the builtin `uint()` function to do that conversion instead.
