@@ -1,6 +1,6 @@
-// @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { sidebar } from "./src/scripts/utils";
 
 // https://astro.build/config
 export default defineConfig({
@@ -9,6 +9,7 @@ export default defineConfig({
     starlight({
       title: "NC",
       description: "A new language we're working on",
+      customCss: ["./src/styles/custom.css"],
       social: [
         {
           icon: "seti:git",
@@ -20,6 +21,10 @@ export default defineConfig({
           label: "Discord",
           href: "https://discord.gg/RPC6awuu6N",
         },
+      ],
+      sidebar: [
+        { label: "NC", slug: "" },
+        { label: "Syntax", items: await sidebar("src/content/docs/syntax/") },
       ],
     }),
   ],
