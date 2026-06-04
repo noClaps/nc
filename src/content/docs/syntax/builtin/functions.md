@@ -2,17 +2,9 @@
 title: Functions
 ---
 
-## `fprint()`
-
-This is a function that takes in a file as the first input and a string as the second input, and writes that string to the file.
-
-```nc
-fn fprint(file f, str value)
-```
-
 ## `print()` and `println()`
 
-These functions call `fprint()` and with the output file set to be `stdout`. The difference between `print()` and `println()` is that `println()` appends a newline at the end of the output.
+These functions output to `stdout`. The difference between `print()` and `println()` is that `println()` appends a newline at the end of the output.
 
 ```nc
 fn print(...)
@@ -21,7 +13,7 @@ fn println(...)
 
 ## `eprint()` and `eprintln()`
 
-These functions call `fprint()` and with the output file set to be `stderr`. The difference between `eprint()` and `eprintln()` is that `eprintln()` appends a newline at the end of the output. These functions are generally used for print debugging.
+These functions output to `stderr`. The difference between `eprint()` and `eprintln()` is that `eprintln()` appends a newline at the end of the output.
 
 ```nc
 fn eprint(...)
