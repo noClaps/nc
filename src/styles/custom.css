@@ -24,7 +24,7 @@
         border-top-color: #282828;
     }
 
-    :where(.right-sidebar-panel, .sidebar) a:not(.social-icons a) {
+    :where(.right-sidebar-panel, .sidebar) a:where(:not(.social-icons a)) {
         color: #aaa;
 
         &:hover {
