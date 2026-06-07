@@ -70,7 +70,7 @@ Static methods cannot be called from struct instances. So in the example above, 
 These are methods that use the `self` keyword, but do not mutate the struct instance. A good use case for these is to chain methods together, or if you want to return a result using the struct fields. For instance:
 
 ```nc
-import "std/math" as math;
+import { "std/math" as math };
 
 struct Vector {
   int x;
@@ -235,7 +235,7 @@ There are some conditions on how you can implement interfaces:
 - You can implement your own interfaces on an external structs.
 
     ```nc
-    import "std/math/complex" as complex;
+    import { "std/math/complex" as complex };
 
     interface Add {
         fn add(self, int n) -> Self;
@@ -251,7 +251,7 @@ There are some conditions on how you can implement interfaces:
 - You can implement external interfaces on your own structs.
 
     ```nc
-    import "fmt" as fmt;
+    import { "fmt" as fmt };
 
     struct Vec3 {
         int x;
@@ -271,8 +271,10 @@ There are some conditions on how you can implement interfaces:
 - You can **not** implement external interfaces on external structs.
 
     ```nc
-    import "fmt" as fmt;
-    import "std/math/complex" as complex;
+    import {
+    	"fmt" as fmt,
+     	"std/math/complex" as complex
+    }
 
     impl complex.Complex: fmt.Display {
         // This is not allowed

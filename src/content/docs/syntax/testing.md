@@ -25,7 +25,7 @@ test "failing test" {
 You can use any code from the module you're writing the test in, or have imported from other modules.
 
 ```nc
-import "std/math" as math;
+import { "std/math" as math };
 
 test "imported module" {
   assert(math.sqrt(4) == 2);

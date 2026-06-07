@@ -12,7 +12,7 @@ int a = 2; // This is a comment after a statement
 Doc comments can be written with `///`:
 
 ```nc
-import "std/math" as math;
+import { "std/math" as math };
 
 /// The value of pi
 float pi = 3.141592653589793;
