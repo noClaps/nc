@@ -9,6 +9,6 @@ jobs:
           version: latest
           runtime: node@latest
       - run: pnpm build
-      - run: pnpx wrangler deploy --name nclang --assets dist
+      - run: pnpx wrangler deploy --compatibility-date 2026-06-07 --name nclang --assets dist
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
