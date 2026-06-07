@@ -9,4 +9,6 @@ jobs:
           version: latest
           runtime: node@latest
       - run: pnpm build
-      # outputs to dist/
+      - run: pnpx wrangler deploy --name nclang --assets dist
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
