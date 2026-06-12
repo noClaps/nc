@@ -10,7 +10,7 @@ test "test name" {
 }
 ```
 
-If the test code panics, that counts as the test failing. If the test code runs successfully, then the test passes.
+If the test code throws, that counts as the test failing. If the test code runs successfully, then the test passes.
 
 ```nc
 test "passing test" {

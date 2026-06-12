@@ -20,14 +20,6 @@ fn eprint(...)
 fn eprintln(...)
 ```
 
-## `panic()`
-
-This function takes in a string as an argument, and crashes the program whenever it is called, displaying the string passed in as an error message. If a function in your code uses `panic()`, it must have a `!` in its return type, and must be called with the `try` keyword.
-
-```nc
-fn panic(str message) -> !
-```
-
 ## `exit()`
 
 This function is used to exit the program with a given exit code. Although this function is used to exit the program early, a function that uses it does not need to be called with `try`, because this is an intentional exit and not meant to be caused by an error.

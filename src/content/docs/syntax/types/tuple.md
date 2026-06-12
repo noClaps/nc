@@ -58,12 +58,12 @@ You cannot destructure an optional tuple without first checking for `none`:
 ```nc
 (int, int)? vals = none;
 if vals == none {
-  panic("Cannot destructure a none tuple");
+  throw "Cannot destructure a none tuple";
 }
 
 (int, int)? vals = (3, 4);
 if vals == none {
-  panic("Cannot destructure a none tuple");
+  throw "Cannot destructure a none tuple";
 }
 // vals is now (int, int)
 int a, int b = vals;

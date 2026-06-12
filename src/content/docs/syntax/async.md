@@ -110,7 +110,7 @@ bool* first = async add_1();
 bool* second = async add_2();
 
 if not await first or not await second {
-  panic("Something went wrong");
+  throw "Something went wrong";
 }
 
 assert(numbers == [4, 5, 6, 7, 8]);
