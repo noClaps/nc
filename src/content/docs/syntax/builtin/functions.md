@@ -19,11 +19,3 @@ These functions output to `stderr`. The difference between `eprint()` and `eprin
 fn eprint(...)
 fn eprintln(...)
 ```
-
-## `exit()`
-
-This function is used to exit the program with a given exit code. Although this function is used to exit the program early, a function that uses it does not need to be called with `try`, because this is an intentional exit and not meant to be caused by an error.
-
-```nc
-fn exit(int code) -> !
-```
