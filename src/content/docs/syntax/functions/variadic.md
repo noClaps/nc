@@ -2,7 +2,7 @@
 title: Variadic functions
 ---
 
-Sometimes a function, like [`print`](../../builtin/functions#print-and-println), needs to take an arbitrary number of arguments. In cases like this, variadic functions can be used:
+Sometimes a function needs to take an arbitrary number of arguments. In cases like this, variadic functions can be used:
 
 ```nc
 fn print(str[] args...) {
