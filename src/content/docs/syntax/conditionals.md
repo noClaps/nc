@@ -45,7 +45,7 @@ if isBirthday {
 
 ## Function calls
 
-You can also use functions in your branches, as long as the function resolves to a [boolean](./types/boolean):
+You can also use functions in your branches, as long as the function resolves to a [boolean](../types/boolean):
 
 ```nc
 fn checkIfAnimal(str animal, str check) -> bool {
@@ -65,7 +65,7 @@ if animal {
 
 ## Value assignment
 
-You can also use pattern matching to conditionally apply a value to a variable based on the value of another variable, provided that each branch returns the same type, or `none` if assigning to an [optional](./types/optional).
+You can also use pattern matching to conditionally apply a value to a variable based on the value of another variable, provided that each branch returns the same type, or `none` if assigning to an [optional](../types/optional).
 
 ```nc
 int index = 2;

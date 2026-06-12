@@ -2,7 +2,7 @@
 title: String
 ---
 
-Strings are defined as an array of [characters](./character):
+Strings are defined as an array of [characters](../character):
 
 ```nc
 type str = char[];

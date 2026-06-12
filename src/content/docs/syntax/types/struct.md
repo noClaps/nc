@@ -43,7 +43,7 @@ Unlike fields, methods of an exported struct are not exported by default, and mu
 
 ### Static methods
 
-Static methods are functions inside a struct that do not have `self` as an argument. Functionally, these are equivalent to normal [functions](../functions), and only differ in their ability to use the `Self` type in their definition.
+Static methods are functions inside a struct that do not have `self` as an argument. Functionally, these are equivalent to normal [functions](../../functions), and only differ in their ability to use the `Self` type in their definition.
 
 ```nc
 struct Fraction {
