@@ -4,3 +4,5 @@ packages/treelight/target/
 dist/
 .astro/
 node_modules/
+
+.direnv
