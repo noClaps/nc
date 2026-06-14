@@ -2,116 +2,70 @@
 title: Errors
 ---
 
-## Throwing
-
-You can throw errors and crash the program using the `throw` keyword, displaying the string as the error message.
+If you have a function that can fail, you want to be able to handle that error properly. This is where error handling comes in. It begins with the `error` type:
 
 ```nc
-throw "Error";
+type error = str;
 ```
 
-If a function in your code throws, it must have a `!` in its return type, and must be called with the `try` keyword.
+Errors are just strings, but with the special property that they can't be constructed directly, and they can't be returned, they must be thrown. To throw an error, use the `throw` keyword:
 
 ```nc
+import { "std/int" as int }
+
 fn add_throws(int a, int b) -> int! {
-	if a < b {
-		true -> { throw "first argument cannot be less than second argument"; }
-		_ -> { return a + b; }
+	if a > int.INT_MAX - b {
+		true -> { throw "This addition will overflow"; }
+		false -> { return a + b; }
 	}
 }
 ```
 
-Throwing functions must be called with `try`:
+The `!` in the return type signifies that this is a throwing function, and its return value carries an error with it, in a type known as an "error union". You can store this error union as a value:
 
 ```nc
-int c = try add_throws(3, 5); // throws
-int d = try add_throws(5, 2);
-
-assert(d == 7);
+int! sum = add_throws(1, 2);
 ```
 
-Any function that calls another function marked with `try` must itself be declared as a throwing function.
+However, it's likely not very useful in this type. To get the value out, you must handle the error with the `catch` keyword:
 
 ```nc
-fn calc(int a, int b, str op) -> int! { // marked as throwing
-  if op {
-    "+" -> { return try add_throws(a, b); }
-    _ -> { throw "Invalid operation"; }
-  }
-}
+int sum = add_throws(1, 2) catch err {
+	// handle error here
+};
 ```
 
-If a function throws but does not return anything, it can be marked as throwing with `-> !`:
+The `catch` keyword caputres the error value and stores it in a variable, `err` in the example above. The block following the `catch` keyword is where the error is handled. There are many different strategies for how errors can be handled. For example:
 
-```nc
-fn is_valid(str source, str check) -> ! { // marked as throwing without return value
-  if source {
-    check -> {}
-    _ -> { throw "Not valid"; }
-  }
-}
-```
+- You can bubble up the error to a higher scope:
 
-## Returning `error`
+  ```nc
+  int sum = add_throws(1, 2) catch err {
+   	throw err;
+  };
+  ```
 
-Functions that throw will immediately exit out of the program if they error. If you want to handle errors differently, you must return them as values from the function, usually in a [tuple](../types/tuple), and catch them with the `catch` keyword:
+  This means you now have to mark the function you're currently in as throwing as well, as it could return an error as well. If you're in the global scope, this will print the error to `stderr` and exit the program with an error code of `1`.
 
-```nc
-fn add_error(int a, int b) -> (int, error) {
-  if a < b {
-    true -> { return 0, error("first argument cannot be less than second argument"); }
-    _ -> { return a + b, none; }
-  }
-}
+- You can provide a fallback value:
 
-// the error goes into the `err` variable, but you can name this whatever you'd like
-int c = add_error(3, 5) catch err {
-  eprint("{err}");
-}
+  ```nc
+  int sum = add_throws(1, 2) catch _ {
+    0
+  };
+  ```
 
-// `c` is of type `int` here
-```
+  This fallback value must match the type of the variable you're assigning it to, `int` in the example above.
 
-Of course, you can also return just an `error` without a value:
+- You can crash the program manually:
 
-```nc
-fn add_error(int a, int b) -> error {
-  if a < b {
-    true -> { return error("first argument cannot be less than second argument"); }
-    false -> {
-      print("{a + b}");
-      return none;
-    }
-  }
-}
+  ```nc
+  import { "std/os" as os }
 
-add_error(3, 4) catch err {
-  eprint("{err}");
-}
-```
+  int sum = add_throws() catch err {
+    eprintln(err);
+   	os.exit(1);
+  };
+  ```
 
-## Returning `none`
-
-Alternatively, you can handle the error inside the function, and simply return `none`:
-
-```nc
-fn add_opt(int a, int b) -> int? {
-  if a < b {
-    true -> {
-      print("first argument cannot be less than second argument");
-      return none;
-    }
-    _ -> { return a + b; }
-  }
-}
-
-int? c = add_opt(3, 5);
-assert(c == none);
-
-int? d = add_opt(5, 2);
-assert(d == 7);
-```
-
-Handling the error inside the function and returning `none` is more correct if you're building an application and you don't want an error to crash the application. If you want the application to crash on error, throwing is the correct option. Finally, if you're building a library to be used by other people, you likely want to return errors as values so that the user of your library can handle the error how they wish.
-
-However, the language does not enforce this on you, and you are free to handle errors however you wish.
+You may choose any of these strategies, or a completely different one depending on the needs of your program.

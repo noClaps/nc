@@ -32,17 +32,17 @@ int value = await result; // block execution until `some_function` resolves
 
 This allows you to do work while your slow, expensive function executes in the background simultaneously. Note that the function itself was not marked as `async`, but rather the function call was. This avoids the problem of function coloring in other languages, where once a function is marked as `async`, every other function that calls it must also be marked as `async`.
 
-You can also have functions that return value-error tuples store their return value in a Future:
+You can also have functions that return [error unions](../errors) store their return value in a Future:
 
 ```nc
-fn some_function() -> (int, error) {
+fn some_function() -> int! {
   // do something
 }
 
-(int, error)* future = async some_function();
+int!* future = async some_function();
 
 int value = await future catch err {
-  return err;
+  throw err;
 }
 ```
 

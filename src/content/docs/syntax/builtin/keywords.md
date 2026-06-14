@@ -8,10 +8,9 @@ title: Keywords
 
 ## Errors
 
+- `error`: This is a builtin type for [errors](../../error).
 - `throw`: This is a keyword that is used to throw an error. See [errors](../../error) for details.
-- `try`: This is a keyword that is required to call a function that may throw. It doesn't do anything specific on its own, however it makes it clear to someone reading the code that the function they're calling could throw. It also colors the function it's being called in, and that containing function also becomes a throwing function. See [errors](../../error) for details.
-- `catch`: This is a keyword that allows you to catch an error returned by a function without needing to declare it as a variable and handling it on a separate line. It only works for functions with the type `fn(...) -> (..., error)` See [errors](../../error) for details.
-
+- `catch`: This is a keyword that allows you to capture an error thrown by a function. See [errors](../../error) for details.
 
 ## Functions
 
@@ -24,7 +23,6 @@ title: Keywords
 - `byte`: This is a builtin type for [bytes](../../types/byte).
 - `char`: This is a builtin type for [characters](../../types/character).
 - `enum`: This is a keyword for defining [enums](../../types/enum).
-- `error`: This is a builtin type for [errors](../../types/error).
 - `int`, `uint`: These are builtin types for [integers](../../types/numeric#integer).
 - `float`: This is a builtin type for [floating point numbers](../../types/numeric#float).
 - `str`: This is a builtin type for [strings](../../types/string).
