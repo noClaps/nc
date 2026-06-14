@@ -8,6 +8,7 @@ jobs:
         with:
           version: latest
           runtime: node@latest
+      - uses: dtolnay/rust-toolchain@stable
       - run: pnpm build
       - run: pnpm wrangler deploy
         if: forgejo.ref_name == 'main'

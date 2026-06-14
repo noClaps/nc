@@ -89,3 +89,9 @@ site-search button {
         --sl-icon-size: 1.125em !important;
     }
 }
+
+.expressive-code {
+    --ec-frm-edBg: #282828;
+    --ec-brdCol: #333;
+    --ec-codeFg: #ccc;
+}

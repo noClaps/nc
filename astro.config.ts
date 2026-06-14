@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import { sidebar } from "./src/scripts/utils";
+import { pluginTreelight } from "./src/scripts/treelight";
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,6 +11,10 @@ export default defineConfig({
       title: "NC",
       description: "A new language we're working on",
       customCss: ["./src/styles/custom.css"],
+      expressiveCode: {
+        shiki: false,
+        plugins: [pluginTreelight()],
+      },
       social: [
         {
           icon: "seti:git",

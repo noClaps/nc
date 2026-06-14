@@ -3,14 +3,15 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
+    "dev": "pnpm run build:treelight && astro dev",
+    "build": "pnpm run build:treelight && astro build",
+    "build:treelight": "pnpm run --filter @klado/treelight build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.40.0",
+    "@klado/treelight": "workspace:*",
     "astro": "^6.4.6",
     "sharp": "^0.35.1"
   },
