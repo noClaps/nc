@@ -26,6 +26,11 @@ export default defineConfig({
           label: "Discord",
           href: "https://discord.gg/RPC6awuu6N",
         },
+        {
+          icon: "server",
+          label: "IRC",
+          href: "ircs://glen.klado.dev:6697",
+        },
       ],
       sidebar: [
         { label: "NC", slug: "" },
