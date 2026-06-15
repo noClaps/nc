@@ -4,7 +4,7 @@ This repository holds the design specification for the NC programming language.
 
 ## Build instructions
 
-You'll need [pnpm](https://pnpm.io) and [Node.js](https://nodejs.org).
+You'll need [pnpm](https://pnpm.io), [Node.js](https://nodejs.org) and [Rust](https://rust-lang.org).
 
 Clone the repo:
 
