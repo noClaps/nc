@@ -5,6 +5,6 @@
     "build": "napi build --platform --release --esm"
   },
   "devDependencies": {
-    "@napi-rs/cli": "^3.7.1"
+    "@napi-rs/cli": "^3.7.2"
   }
 }
