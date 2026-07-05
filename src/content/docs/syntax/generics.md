@@ -92,3 +92,7 @@ if val {
   Err(e) -> { eprintln("error: {e}"); }
 }
 ```
+
+## Interfaces
+
+You can add constraints on your type parameters using [interfaces](../types/interface/).

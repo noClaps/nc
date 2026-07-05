@@ -27,7 +27,7 @@ title: Keywords
 - `float`: This is a builtin type for [floating point numbers](../../types/numeric#float).
 - `str`: This is a builtin type for [strings](../../types/string).
 - `struct`: This is a keyword for defining [structs](../../types/struct).
-- `interface`, `impl`: These are keywords for defining and implementing [interfaces](../../types/struct#interface).
+- `interface`, `impl`: These are keywords for defining and implementing [interfaces](../../types/interface).
 - `type`: This is a keyword for defining [types](../../types/type).
 - `mut`: This keyword allows a value to be [mutable](../../variables). It can be used with any type.
 - `as`: This keyword allows a value to be [cast](../../types/type#type-casting) into another type.
