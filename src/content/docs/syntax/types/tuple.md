@@ -5,7 +5,7 @@ title: Tuple
 These will work similarly to how they do in Go and Python. While there is no `tuple` keyword, you can define tuples using the types used in them. For example:
 
 ```nc
-assert "tuple definition" {
+test "tuple definition" {
   int a, str b = (1, "Hi");
   assert a == 1; // type int
   assert b == "Hi"; // type str
