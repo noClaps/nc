@@ -33,11 +33,13 @@ nums[3] = 3.5; // error: `float` value in an `int` array
 Arrays are 0-indexed, so the first value of the array is at the 0th index. Negative indexing is not allowed, but you can use `$` to signify the last index of the array, basically equivalent to the `array.len-1` value. You can also count backwards by subtracting from `$`.
 
 ```nc
-int[] nums = [1, 2, 3, 4, 5];
-assert(nums[0] == 1);
-assert(nums[1] == 2);
-assert(nums[$] == 5);
-assert(nums[$-1] == 4);
+test "$ indexing" {
+  int[] nums = [1, 2, 3, 4, 5];
+  assert nums[0] == 1;
+  assert nums[1] == 2;
+  assert nums[$] == 5;
+  assert nums[$-1] == 4;
+}
 ```
 
 In terms of implementation, arrays will be implemented similarly to Python's lists, where they grow dynamically and exponentially, doubling in size every time the capacity fills up.
@@ -55,18 +57,20 @@ int[5] fixed_array = [1, 2, 3, 4, 5];
 Fixed-size arrays must have exactly the number of elements as stated in their type. All of the other syntax that applies for normal arrays also applies to fixed-size arrays.
 
 ```nc
-int[5] fixed_array = [1, 2, 3, 4, 5];
-fixed_array[0] = 3; // error: mutating immutable value
+test "fixed-size arrays" {
+  int[5] fixed_array = [1, 2, 3, 4, 5];
+  fixed_array[0] = 3; // error: mutating immutable value
 
-mut int[5] fixed_array = [1, 2, 3, 4, 5];
-fixed_array[0] = 3;
+  mut int[5] fixed_array = [1, 2, 3, 4, 5];
+  fixed_array[0] = 3;
 
-int last_value = fixed_array[$];
-assert(last_value == 5);
-int second_last = fixed_array[$-1];
-assert(second_last == 4);
+  int last_value = fixed_array[$];
+  assertlast_value == 5;
+  int second_last = fixed_array[$-1];
+  assert second_last == 4;
 
-assert(fixed_array.len == 5);
+  assert fixed_array.len == 5;
+}
 ```
 
 Fixed-size arrays can be cast into normal dynamically sized arrays using the `as` keyword. However, the reverse is not true, even if the dynamic array has the same size as the fixed one you're trying to convert to.
@@ -81,32 +85,38 @@ int[5] fixed_array = dyn_array as int[5]; // error: cannot convert dynamic array
 Fixed-size arrays can be concatenated together to produce another fixed-size array of the combined size.
 
 ```nc
-int[2] first = [1, 2];
-int[3] second = [3, 4, 5];
-int[5] total = first <> second;
-
-assert(total == [1, 2, 3, 4, 5]);
+test "fixed-size array concatenation" {
+  int[2] first = [1, 2];
+  int[3] second = [3, 4, 5];
+  int[5] total = first <> second;
+  
+  assert total == [1, 2, 3, 4, 5];
+}
 ```
 
 They can also be combined together to form a dynamic array.
 
 ```nc
-int[2] first = [1, 2];
-int[3] second = [3, 4, 5];
-int[] total = first <> second;
-
-assert(total == [1, 2, 3, 4, 5]);
+test "fixed-size array concat to dynamic array" {
+  int[2] first = [1, 2];
+  int[3] second = [3, 4, 5];
+  int[] total = first <> second;
+  
+  assert total == [1, 2, 3, 4, 5];
+}
 ```
 
 However, if any operand in the concatenation is a dynamic array, the result cannot be assigned to a fixed array.
 
 ```nc
-int[2] first = [1, 2];
-int[] second = [3, 4, 5];
-int[5] total = first <> second; // error: cannot assign dynamic array to fixed-size array
-
-int[] total = first <> second;
-assert(total == [1, 2, 3, 4, 5]);
+test "concat fixed-size and dynamic array" {
+  int[2] first = [1, 2];
+  int[] second = [3, 4, 5];
+  int[5] total = first <> second; // error: cannot assign dynamic array to fixed-size array
+  
+  int[] total = first <> second;
+  assert total == [1, 2, 3, 4, 5];
+}
 ```
 
 In terms of implementation, fixed-size arrays are pre-allocated at compile time, whereas dynamic arrays may be reallocated at runtime.

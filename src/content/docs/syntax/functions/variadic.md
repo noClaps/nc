@@ -33,8 +33,10 @@ fn sum(int first, int[] nums..., int last) -> int {
   return total + last;
 }
 
-assert(sum(1, 2, 3, 4, 5) == 15);
-assert(sum(1, 2) == 3);
+test "variadic in the middle of non-variadics" {
+  assert sum(1, 2, 3, 4, 5) == 15;
+  assert sum(1, 2) == 3;
+}
 ```
 
 Note that in this case, the minimum number of arguments to the function is 2, not 3, because the variadic array can simply be empty. The first argument is assigned to `first`, the last argument to `last`, and all remaining arguments in the middle to `nums`. In the `print` function above, the minimum number of arguments was 0, not 1.

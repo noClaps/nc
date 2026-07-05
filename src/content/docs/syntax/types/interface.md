@@ -23,8 +23,10 @@ impl ToStr<str> {
 You can call the interface's functions just like any other function:
 
 ```nc
-str out = ToStr.to_str("hello world");
-assert(out == "hello world");
+test "interface function call" {
+  str out = ToStr.to_str("hello world");
+  assert out == "hello world";
+}
 ```
 
 You can also use interfaces as type constraints in function generics by using the `impl` keyword after a semicolon in the type parameters:
@@ -38,7 +40,9 @@ fn join<type T; impl ToStr<T>>(T[] args...) -> str {
   return output;
 }
 
-assert(join<str>("hello", "world") == "helloworld");
+test "interface as type constraint" {
+  assert join<str>("hello", "world") == "helloworld";
+}
 ```
 
 Interfaces can have multiple type parameters:
@@ -62,7 +66,9 @@ fn sum<type T; impl Add<T,T,T>>(T[] args...) -> T {
   return sum;
 }
 
-assert(sum<int>(1, 2, 3) == 6);
+test "multiple generic function with single type param" {
+  assert sum<int>(1, 2, 3) == 6;
+}
 ```
 
 The type signature `fn sum<type T; impl Add<T,T,T>>(T[] args...) -> T` means that the 3 type parameters of the `Add` interface are all the same type, and only one type needs to be declared when calling the function. If you wanted them to be different types, you could declare them as such:
@@ -79,7 +85,9 @@ fn sum<
   return outputs;
 }
 
-assert(sum<int, int, int>([1, 2, 3], [4, 5, 6]) == [5, 7, 9]);
+type "multiple generic function with multiple type params" {
+  assert sum<int, int, int>([1, 2, 3], [4, 5, 6]) == [5, 7, 9];
+}
 ```
 
 Anything before the `;` in the generic specifies the parameters you need to specify when calling it, and the constraints are added after. You can have multiple constraints too:

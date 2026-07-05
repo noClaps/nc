@@ -68,16 +68,18 @@ if animal {
 You can also use pattern matching to conditionally apply a value to a variable based on the value of another variable, provided that each branch returns the same type, or `none` if assigning to an [optional](../types/optional).
 
 ```nc
-int index = 2;
+test "pattern matching for value assignment" {
+  int index = 2;
 
-char letter = if index {
-  1 -> { 'A' }
-  2 -> { 'B' }
-  5 -> { 'E' }
-  _ -> { 'Z' }
+  char letter = if index {
+    1 -> { 'A' }
+    2 -> { 'B' }
+    5 -> { 'E' }
+    _ -> { 'Z' }
+  }
+
+  assert letter == 'B';
 }
-
-assert(letter == 'B');
 ```
 
 ## Ranges for matching numbers

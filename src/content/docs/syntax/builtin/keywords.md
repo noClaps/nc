@@ -60,3 +60,4 @@ title: Keywords
 ## Testing
 
 - `test`: This keyword allows you to define [tests](../../testing) for your code.
+- `assert`: This keyword allows you to create conditions for your [tests](../../testing) to pass or fail. It is only available as a keyword inside a `test` block.

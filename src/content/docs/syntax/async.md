@@ -83,38 +83,40 @@ While it's immutable, any number of threads can freely read from the Mutex, howe
 An example of using Mutexes with async would be:
 
 ```nc
-int[]^ numbers = [1, 2, 3, 4, 5];
+test "async with mutex" {
+  int[]^ numbers = [1, 2, 3, 4, 5];
 
-fn add_1() -> bool {
-  lock numbers;
-  // `numbers` is `mut int[]^` now
-  for i in numbers {
-    numbers[i] = numbers[i] + 1;
+  fn add_1() -> bool {
+    lock numbers;
+    // `numbers` is `mut int[]^` now
+    for i in numbers {
+      numbers[i] = numbers[i] + 1;
+    }
+    
+    return true;
   }
   
-  return true;
-}
-
-fn add_2() -> bool {
-  lock numbers;
-  // `numbers` is `mut int[]^` now
-  for i in numbers {
-    numbers[i] = numbers[i] + 2;
+  fn add_2() -> bool {
+    lock numbers;
+    // `numbers` is `mut int[]^` now
+    for i in numbers {
+      numbers[i] = numbers[i] + 2;
+    }
+    unlock numbers;
+    
+    return true;
   }
-  unlock numbers;
-  
-  return true;
+
+  bool* first = async add_1();
+  bool* second = async add_2();
+
+  if (await first, await second) {
+    (true, true) -> {}
+    _ -> { throw "Something went wrong"; }
+  }
+
+  assert numbers == [4, 5, 6, 7, 8];
 }
-
-bool* first = async add_1();
-bool* second = async add_2();
-
-if (await first, await second) {
-  (true, true) -> {}
-  _ -> { throw "Something went wrong"; }
-}
-
-assert(numbers == [4, 5, 6, 7, 8]);
 ```
 
 In this example, `add_1` and `add_2` run concurrently, but whichever function gets to the `lock numbers` instruction first would gain a lock on the `numbers` array. If we assume that `add_2` gets the lock first, then `add_1` will be unable to get the lock to the array to run its `lock numbers` instruction, and would have to wait its turn until `add_2` released it with its `unlock numbers` instruction. In this example, the order of operations would look something like this:

@@ -21,10 +21,12 @@ fn map<type T, type U>(T[] arr, (fn(T) -> U) apply) -> U[] {
 When a generic function is called, its type parameters must be written explicitly:
 
 ```nc
-int[] arr = [1, 2, 3, 4, 5];
-str[] arr2 = map<int, str>(arr, fn(int n) -> str { return "{n}"; });
-
-assert(arr2 == ["1", "2", "3", "4", "5"]);
+test "generic function call" {
+  int[] arr = [1, 2, 3, 4, 5];
+  str[] arr2 = map<int, str>(arr, fn(int n) -> str { return "{n}"; });
+  
+  assert arr2 == ["1", "2", "3", "4", "5"];
+}
 ```
 
 ## Enums
@@ -67,8 +69,10 @@ struct Data<type T> {
 When using the struct as a type, you must specify the type parameters explicitly:
 
 ```nc
-Data<str> data = Data<str>{.data = "hello"};
-assert(data.data == "hello");
+test "generic struct" {
+  Data<str> data = Data<str>{.data = "hello"};
+  assert data.data == "hello";
+}
 ```
 
 ## Chaining generics

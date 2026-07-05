@@ -218,28 +218,36 @@ The `in` keyword acts as the inclusion operator, used for checking if a value is
 - `Type` in array `Type[]`:
 
     ```nc
-    int[] arr = [1, 2, 3, 4, 5];
-    assert(5 in arr);
+    test "type in type[]" {
+      int[] arr = [1, 2, 3, 4, 5];
+      assert 5 in arr;
+    }
     ```
 
 - `Key` in map `[Key]Value`:
 
     ```nc
-    [char]int map = ['a': 1, 'b': 2, 'c': 3];
-    assert('a' in map);
+    test "key in map [key]value" {
+      [char]int map = ['a': 1, 'b': 2, 'c': 3];
+      assert 'a' in map;
+    }
     ```
   
 - `char`/`str` in `str`:
 
     ```nc
-    str string = "Hello world";
-    assert('H' in string);
-    assert("Hello" in string);
+    test "char/str in str" {
+      str string = "Hello world";
+      assert 'H' in string;
+      assert "Hello" in string;
+    }
     ```
   
 - `int`/`uint` in ranges:
 
     ```nc
-    assert(1 in 1:5); // int
-    assert(1u in 1u:5u); // uint
+    test "int/uint in ranges" {
+      assert 1 in 1:5; // int
+      assert 1u in 1u:5u; // uint
+    }
     ```
