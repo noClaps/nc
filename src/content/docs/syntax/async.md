@@ -109,8 +109,9 @@ fn add_2() -> bool {
 bool* first = async add_1();
 bool* second = async add_2();
 
-if not await first or not await second {
-  throw "Something went wrong";
+if (await first, await second) {
+  (true, true) -> {}
+  _ -> { throw "Something went wrong"; }
 }
 
 assert(numbers == [4, 5, 6, 7, 8]);
