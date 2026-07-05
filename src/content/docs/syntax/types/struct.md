@@ -18,7 +18,7 @@ Members of a struct can be accessed with `<struct>.<member>`.
 If your struct is mutable, you can update any of its members:
 
 ```nc
-type "mutable struct" {
+test "mutable struct" {
   mut Fraction my_frac = Fraction{.numerator = 1, .denominator = 10};
   my_frac.numerator = my_frac.numerator * 2;
 

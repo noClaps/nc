@@ -85,7 +85,7 @@ fn sum<
   return outputs;
 }
 
-type "multiple generic function with multiple type params" {
+test "multiple generic function with multiple type params" {
   assert sum<int, int, int>([1, 2, 3], [4, 5, 6]) == [5, 7, 9];
 }
 ```
