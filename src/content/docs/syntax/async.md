@@ -120,14 +120,14 @@ assert(numbers == [4, 5, 6, 7, 8]);
 In this example, `add_1` and `add_2` run concurrently, but whichever function gets to the `lock numbers` instruction first would gain a lock on the `numbers` array. If we assume that `add_2` gets the lock first, then `add_1` will be unable to get the lock to the array to run its `lock numbers` instruction, and would have to wait its turn until `add_2` released it with its `unlock numbers` instruction. In this example, the order of operations would look something like this:
 
 1. declare `numbers = [1, 2, 3, 4, 5]`
-3. call `add_1`
-2. call `add_2`
-3. `add_2` attempts and succeeds gaining lock on `numbers`
-4. `add_1` attempts and fails gaining lock on `numbers`
-5. `add_2` adds 2 to each value in `numbers`. `numbers = [3, 4, 5, 6, 7]`
-6. `add_2` releases lock on `numbers`
-7. `add_1` attempts and succeeds gaining lock on `numbers`
-8. `add_1` adds 1 to each value in `numbers`. `numbers = [4, 5, 6, 7, 8]`
-9. `add_1` implicitly releases lock on `numbers` at the end of the function scope.
+2. call `add_1`
+3. call `add_2`
+4. `add_2` attempts and succeeds gaining lock on `numbers`
+5. `add_1` attempts and fails gaining lock on `numbers`
+6. `add_2` adds 2 to each value in `numbers`. `numbers = [3, 4, 5, 6, 7]`
+7. `add_2` releases lock on `numbers`
+8. `add_1` attempts and succeeds gaining lock on `numbers`
+9. `add_1` adds 1 to each value in `numbers`. `numbers = [4, 5, 6, 7, 8]`
+10. `add_1` implicitly releases lock on `numbers` at the end of the function scope.
 
 Of course, the order that this executes in may not be exactly this, but it should give you an idea of how Mutexes behave.
