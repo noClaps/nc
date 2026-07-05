@@ -88,8 +88,8 @@ enum Result<type T, type E> {
 Result<Data<str>, str> val = Ok(Data<str>{.data = "hello"});
 
 if val {
-  Ok(v) -> { println("{v.data}"); } // outputs "hello"
-  Err(e) -> { eprintln("error: {e}"); }
+  Ok(v) -> { @println("{v.data}"); } // outputs "hello"
+  Err(e) -> { @eprintln("error: {e}"); }
 }
 ```
 

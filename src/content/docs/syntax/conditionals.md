@@ -10,8 +10,8 @@ Let's start simple, with a normal `if` condition:
 float pi = 3.14;
 
 if pi == 3.14 {
-  true -> { print("Pi is (approximately) correct"); }
-  false -> { print("Pi is probably wrong!"); }
+  true -> { @print("Pi is (approximately) correct"); }
+  false -> { @print("Pi is probably wrong!"); }
 }
 ```
 
@@ -21,8 +21,8 @@ As you can see, the boolean resolves to one of two branches, either true or fals
 float pi = 3.14;
 
 if pi {
-  3.14 -> { print("Pi is (approximately) correct"); }
-  _ -> { print("Pi is probably wrong!"); }
+  3.14 -> { @print("Pi is (approximately) correct"); }
+  _ -> { @print("Pi is probably wrong!"); }
 }
 ```
 
@@ -38,7 +38,7 @@ If you don't want to do anything on a branch, you can just have it point to a bl
 bool isBirthday = true;
 
 if isBirthday {
-  true -> { print("Happy birthday!"); }
+  true -> { @print("Happy birthday!"); }
   _ -> {}
 }
 ```
@@ -55,11 +55,11 @@ fn checkIfAnimal(str animal, str check) -> bool {
 str animal = "Dog";
 
 if animal {
-  "Dog" -> { print("Woof!"); }
-  "Cat" -> { print("Meow!"); }
-  "Mouse" -> { print("Squeek!"); }
-  checkIfAnimal("Bird") -> { print("Chirp!"); } // calls checkIfAnimal(animal, "Bird")
-  _ -> { print("Not a recognised pet"); }
+  "Dog" -> { @print("Woof!"); }
+  "Cat" -> { @print("Meow!"); }
+  "Mouse" -> { @print("Squeek!"); }
+  checkIfAnimal("Bird") -> { @print("Chirp!"); } // calls checkIfAnimal(animal, "Bird")
+  _ -> { @print("Not a recognised pet"); }
 }
 ```
 
@@ -88,13 +88,13 @@ You can also use ranges in your branches when matching on integer or rational va
 int num = 5;
 
 if num {
-  -1 -> { print("Is negative 1"); }
-  $:4 -> { print("Small number"); }
+  -1 -> { @print("Is negative 1"); }
+  $:4 -> { @print("Small number"); }
   5:10 -> {
     // this matches
-    print("Medium number");
+    @print("Medium number");
   }
-  11:$ -> { print("Large number"); }
+  11:$ -> { @print("Large number"); }
   _ -> {
     // unreachable in this case, but since `int` can be negative, this branch
     // needs to exist
@@ -116,14 +116,14 @@ int num = 5;
 if num {
   $:5 -> {
     // this matches
-    print("Small number");
+    @print("Small number");
   }
   $:10 -> {
     // this also matches, but the previous branch already matched so it doesn't
     // reach here
-    print("Medium number");
+    @print("Medium number");
   }
-  _ -> { print("Large number"); }
+  _ -> { @print("Large number"); }
 }
 
 // Small number
@@ -139,9 +139,9 @@ For example, if you'd like to match on a tuple:
 (str, int) person = ("Alex", 22);
 
 if {
-  person[0] == "Nathan" -> { print("Banned"); }
-  person[1] < 18 -> { print("Children not allowed"); }
-  _ -> { print("Welcome {person[0]}"); }
+  person[0] == "Nathan" -> { @print("Banned"); }
+  person[1] < 18 -> { @print("Children not allowed"); }
+  _ -> { @print("Welcome {person[0]}"); }
 }
 
 // Welcome Alex
@@ -153,11 +153,11 @@ or an array:
 int[] values = [1, 2, 3, 4, 5];
 
 if {
-  values.len == 1 -> { print("Length is 1"); }
-  values.len == 5 -> { print("Length is 5"); }
-  values[$] == 10 -> { print("Last value is 10"); }
-  values[0] < 0 -> { print("First value is negative"); }
-  _ -> { print("All other cases"); }
+  values.len == 1 -> { @print("Length is 1"); }
+  values.len == 5 -> { @print("Length is 5"); }
+  values[$] == 10 -> { @print("Last value is 10"); }
+  values[0] < 0 -> { @print("First value is negative"); }
+  _ -> { @print("All other cases"); }
 }
 
 // Length is 5
@@ -175,10 +175,10 @@ struct Point {
 Point p = Point{.x = 3, .y = -4, .z = 5};
 
 if {
-  p.x < 0 -> { print("x-coordinate is negative"); }
-  p.x >= 0 and p.y >= 0 -> { print("x- and y-coordinates are positive"); }
-  p.z == 5 -> { print("z-coordinate is 5"); }
-  _ -> { print("All other cases"); }
+  p.x < 0 -> { @print("x-coordinate is negative"); }
+  p.x >= 0 and p.y >= 0 -> { @print("x- and y-coordinates are positive"); }
+  p.z == 5 -> { @print("z-coordinate is 5"); }
+  _ -> { @print("All other cases"); }
 }
 
 // z-coordinate is 5
@@ -190,7 +190,7 @@ Of course, this works on any conditional, even the ones described in the above s
 float pi = 3.14;
 
 if {
-  pi == 3.14 -> { print("Pi is (approximately) correct"); }
-  _ -> { print("Pi is probably wrong!"); }
+  pi == 3.14 -> { @print("Pi is (approximately) correct"); }
+  _ -> { @print("Pi is probably wrong!"); }
 }
 ```

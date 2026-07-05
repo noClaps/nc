@@ -30,8 +30,8 @@ fn did_fail(Status st) -> bool {
 Status stat_1 = Status.Complete;
 Status stat_2 = Status.Failed;
 
-print(check_status(stat_1)); // complete
-print(did_fail(stat_2)); // true
+@print(check_status(stat_1)); // complete
+@print(did_fail(stat_2)); // true
 ```
 
 Enums allow you to define different states of an object. For example, if you were making Conway's Game of Life, you may want to encode the cell state using an enum instead of a boolean, for clarity:

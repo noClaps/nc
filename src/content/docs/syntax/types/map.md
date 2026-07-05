@@ -33,7 +33,7 @@ You can use a `for` loop to loop through the keys and values of a map:
 
 ```nc
 for key in my_map {
-  print(key, my_map[key]);
+  @print(key, my_map[key]);
 }
 // string_1 1.0
 // string_2 2.0

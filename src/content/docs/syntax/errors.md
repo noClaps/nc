@@ -63,7 +63,7 @@ The `catch` keyword caputres the error value and stores it in a variable, `err` 
   import { "std/os" as os }
 
   int sum = add_throws() catch err {
-    eprintln(err);
+    @eprintln(err);
    	os.exit(1);
   };
   ```

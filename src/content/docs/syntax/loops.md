@@ -6,11 +6,11 @@ title: Loops
 
 ```nc
 for i in 1:20 {
-  print(i); // Prints 1, 2, 3, ..., 20
+  @print(i); // Prints 1, 2, 3, ..., 20
 }
 
 for j in 1:2:20 { // You can increment/decrement by other values
-  print(j); // Prints 1, 3, 5, ..., 19
+  @print(j); // Prints 1, 3, 5, ..., 19
 }
 ```
 
@@ -48,13 +48,13 @@ rows: for row in table {
       2 -> { continue; } // This will skip to the next value in the inner loop
       3 -> { break; } // This will break out of the inner loop
       5 -> { continue :rows; } // This will skip to the next value in the outer loop
-      10 -> { break :rows; } // This will break out of the outer loop and go to the `print("Hello world")` below
+      10 -> { break :rows; } // This will break out of the outer loop and go to the `@print("Hello world")` below
       _ -> {}
     }
 
-    print(val);
+    @print(val);
   }
 }
 
-print("Hello world");
+@print("Hello world");
 ```
