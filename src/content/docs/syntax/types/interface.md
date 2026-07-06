@@ -13,9 +13,14 @@ interface ToStr<type T> {
 The type parameters required by the interface are declared inside angle brackets `<>`, similar to [generics](../../generics). To implement the interface onto a type, use the `impl` keyword:
 
 ```nc
-impl ToStr<str> {
-  fn to_str(str val) -> str {
-    return self;
+struct Complex {
+  float real;
+  float imag;
+}
+
+impl ToStr<Complex> {
+  fn to_str(Complex val) -> str {
+    return "({val.real})+({val.imag})i";
   }
 }
 ```
@@ -24,14 +29,20 @@ You can call the interface's functions just like any other function:
 
 ```nc
 test "interface function call" {
-  str out = ToStr.to_str("hello world");
-  assert out == "hello world";
+  str out = ToStr.to_str(Complex{.real = 3.0, .imag = 4.0});
+  assert out == "(3.0)+(4.0)i";
 }
 ```
 
 You can also use interfaces as type constraints in function generics by using the `impl` keyword after a semicolon in the type parameters:
 
 ```nc
+impl ToStr<str> {
+  fn to_str(str val) -> str {
+    return val;
+  }
+}
+
 fn join<type T; impl ToStr<T>>(T[] args...) -> str {
   mut str output = "";
   for i in args {
