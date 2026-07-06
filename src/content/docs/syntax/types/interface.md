@@ -101,7 +101,7 @@ Anything before the `;` in the generic specifies the parameters you need to spec
 
 ```nc
 interface Add<type L, type R, type O> {
-  fn add(L lhs, R rhs) -> O
+  fn add(L lhs, R rhs) -> O;
 }
 
 fn sum<
