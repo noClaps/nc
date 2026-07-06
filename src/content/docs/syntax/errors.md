@@ -62,7 +62,7 @@ The `catch` keyword captures the error value and stores it in a variable, `err` 
   ```nc
   import { "std/os" as os }
 
-  int sum = add_throws() catch err {
+  int sum = add_throws(1, 2) catch err {
     @eprintln(err);
     os.exit(1);
   };

@@ -25,7 +25,7 @@ fn opt_add_num(int a, int? b) -> int {
 However, if the check is not done, an error is thrown:
 
 ```nc
-fn opt_add_num(int a, int? b) {
+fn opt_add_num(int a, int? b) -> int {
   return a + b; // error: none case not handled
 }
 ```

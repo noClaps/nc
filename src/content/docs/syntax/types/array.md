@@ -26,7 +26,7 @@ The values of the array are immutable unless the `mut` keyword is used, and arra
 int[] nums = [1, 2, 3, 4, 5];
 nums[2] = 10; // error: mutating immutable value
 
-mut int[] nums_2 = [1, 2, 3, 4, 5];
+mut int[] nums = [1, 2, 3, 4, 5];
 nums[3] = 3.5; // error: `float` value in an `int` array
 ```
 
@@ -65,7 +65,7 @@ test "fixed-size arrays" {
   fixed_array[0] = 3;
 
   int last_value = fixed_array[$];
-  assertlast_value == 5;
+  assert last_value == 5;
   int second_last = fixed_array[$-1];
   assert second_last == 4;
 

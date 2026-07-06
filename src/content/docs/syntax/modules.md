@@ -70,7 +70,7 @@ import { "std/math" as math };
 
 @println("pi = {math.PI}"); // pi = 3.14159265358979323
 @println("{math.MIN_UINT} <= uint <= {math.MAX_UINT}"); // 0 <= uint <= ...
-@println(random_LCG()); // 69376
+@println(math.random_LCG()); // 69376
 ```
 
 ## Exporting symbols

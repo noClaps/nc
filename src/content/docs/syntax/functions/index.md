@@ -23,8 +23,10 @@ fn hello(int a, int b) -> str {
 }
 // `bscope` is not available here
 
-str hello = hello(a, b); // pass in `int a` and `int b` from above
-@print(hello);
+int a = 3;
+int b = 4;
+str hello_world = hello(a, b); // pass in `int a` and `int b` from above
+@print(hello_world);
 ```
 
 If a function returns a value, that value must be assigned to a variable, or discarded by assigning to `_`.
