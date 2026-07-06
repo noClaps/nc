@@ -28,7 +28,7 @@ if pi {
 
 While this may seem overkill for a simple example, it allows you to extend your logic really easily, by simply adding more branches as you need them, and requires you to at least consider the behavior of other branches.
 
-The `_` value is there as a fallback to match all remaining branch. It's especially useful when you're attempting to match against something can have infinite possibilities, like a string or number, although you can use it anywhere else.
+The `_` value is there as a fallback to match all remaining branches. It's especially useful when you're attempting to match against something can have infinite possibilities, like a string or number, although you can use it anywhere else.
 
 ## Empty branches
 

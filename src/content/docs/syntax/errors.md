@@ -35,7 +35,7 @@ int sum = add_throws(1, 2) catch err {
 };
 ```
 
-The `catch` keyword caputres the error value and stores it in a variable, `err` in the example above. The block following the `catch` keyword is where the error is handled. There are many different strategies for how errors can be handled. For example:
+The `catch` keyword captures the error value and stores it in a variable, `err` in the example above. The block following the `catch` keyword is where the error is handled. There are many different strategies for how errors can be handled. For example:
 
 - You can bubble up the error to a higher scope:
 

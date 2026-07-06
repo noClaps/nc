@@ -8,7 +8,7 @@ You can declare your own types using the `type` keyword.
 type CustomStringType = str;
 ```
 
-NC uses nominal typing rather than structural typing, so if you define a custom type with a different name, that is now a distinct type from the original, and the two cannot be used interchangably.
+NC uses nominal typing rather than structural typing, so if you define a custom type with a different name, that is now a distinct type from the original, and the two cannot be used interchangeably.
 
 ```nc
 fn some_func(str arg) {
