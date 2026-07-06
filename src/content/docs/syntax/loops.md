@@ -14,9 +14,7 @@ for j in 1:2:20 { // You can increment/decrement by other values
 }
 ```
 
-For loops will always loop over an [array](../types/array):
-
-- [Ranges](../types/range) like `1:20` or `1:2:20` are arrays of numbers, and it loops over the values of that array.
+- [Ranges](../types/range) are looped over by their values (`1:20 -> 1, 2, 3, 4, ..., 20`, `1:2:20 -> 1, 3, 5, ..., 19`).
 - Arrays, [strings](../types/string) and [maps](../types/map)  are looped over by their indices: [`uint`](../types/numeric#uint) for arrays and strings, and the key defined for maps.
 
 ## While loops
