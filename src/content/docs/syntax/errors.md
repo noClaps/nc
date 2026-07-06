@@ -14,7 +14,7 @@ Errors are just strings, but with the special property that they can't be constr
 import { "std/int" as int; }
 
 fn add_throws(int a, int b) -> int! {
-  if a > int.INT_MAX - b {
+  if a > int.MAX - b {
     true -> { throw "This addition will overflow"; }
     false -> { return a + b; }
   }

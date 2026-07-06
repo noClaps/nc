@@ -106,7 +106,7 @@ if num {
 // Medium number
 ```
 
-In this case, the `$` in the range means the integer limit in either direction, so `MIN_INTEGER` in the `$:4` case and `MAX_INTEGER` in the `11:$` case. However, the range is not actually expanded into an array, and only the finite ends (`4` and `11`, in this case) are checked against. However, if a step range (like `0:2:10`) is used, then the array is created and checked for inclusion.
+In this case, the `$` in the range means the integer limit in either direction, so `int.MIN` in the `$:4` case and `int.MAX` in the `11:$` case. However, the range is not actually expanded into an array, and only the finite ends (`4` and `11`, in this case) are checked against. However, if a step range (like `0:2:10`) is used, then the array is created and checked for inclusion.
 
 ## Multiple cases
 

@@ -21,15 +21,16 @@ import { "path/to/mod" as some_mod; }
 This variable is a special struct containing all of the exported symbols from a module, along with their (non-exported) dependencies. This is useful, for instance, if an exported function has side effects. For example:
 
 ```nc
+// std/uint
+
+pub uint MIN = 0;
+pub uint MAX = 0xffffffffffffffff;
+```
+
+```nc
 // std/math
 
 pub float PI = 3.14159265358979323;
-
-pub uint MIN_UINT = 0;
-pub uint MAX_UINT = 0xffffffffffffffff;
-
-pub int MIN_INT = -0x7fffffffffffffff;
-pub int MAX_INT = 0x7fffffffffffffff;
 
 // random number generator
 // this is an example of something that might depend on non-exported symbols
@@ -46,14 +47,14 @@ pub fn random_LCG() -> int {
 would get turned into:
 
 ```nc
-module {
+// this is not actual syntax, the `module` keyword doesn't exist
+module "std/uint" {
+  pub uint MIN = 0;
+  pub uint MAX = 0xffffffffffffffff;
+}
+
+module "std/math" {
   pub float PI = 3.14159265358979323;
-
-  pub uint MIN_UINT = 0;
-  pub uint MAX_UINT = 0xffffffffffffffff;
-
-  pub int MIN_INT = -0x7fffffffffffffff;
-  pub int MAX_INT = 0x7fffffffffffffff;
 
   mut int seed = 123456789;
   pub fn random_LCG() -> int {
@@ -66,10 +67,13 @@ module {
 You would then be able to use this as:
 
 ```nc
-import { "std/math" as math; }
+import { 
+  "std/math" as math;
+  "std/uint" as uint;
+}
 
 @println("pi = {math.PI}"); // pi = 3.14159265358979323
-@println("{math.MIN_UINT} <= uint <= {math.MAX_UINT}"); // 0 <= uint <= ...
+@println("{uint.MIN} <= uint <= {uint.MAX}"); // 0 <= uint <= ...
 @println(math.random_LCG()); // 69376
 ```
 
