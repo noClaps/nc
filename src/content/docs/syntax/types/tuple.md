@@ -80,6 +80,6 @@ test "destructuring optional tuple" {
   }
   // vals is now (int, int)
   int a, int b = vals;
-  assert a == 3 && b == 4;
+  assert a == 3 and b == 4;
 }
 ```
