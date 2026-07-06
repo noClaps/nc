@@ -8,9 +8,9 @@ title: Keywords
 
 ## Errors
 
-- `error`: This is a builtin type for [errors](../../error).
-- `throw`: This is a keyword that is used to throw an error. See [errors](../../error) for details.
-- `catch`: This is a keyword that allows you to capture an error thrown by a function. See [errors](../../error) for details.
+- `error`: This is a builtin type for [errors](../../errors).
+- `throw`: This is a keyword that is used to throw an error. See [errors](../../errors) for details.
+- `catch`: This is a keyword that allows you to capture an error thrown by a function. See [errors](../../errors) for details.
 
 ## Functions
 
@@ -40,8 +40,8 @@ title: Keywords
 
 ## Modules
 
-- `import`, `as`: This keyword allows you to import symbols from [modules](../../modules.md) such as other files or libraries, and assign them to a given module name.
-- `pub`: This keyword allows you to export symbols from a [module](../../modules.md) to be used in other places.
+- `import`, `as`: This keyword allows you to import symbols from [modules](../../modules) such as other files or libraries, and assign them to a given module name.
+- `pub`: This keyword allows you to export symbols from a [module](../../modules) to be used in other places.
 
 ## Operators
 
