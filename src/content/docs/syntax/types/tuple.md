@@ -66,13 +66,15 @@ test "partial tuple destructuring" {
 You cannot destructure an optional tuple without first checking for `none`:
 
 ```nc
-test "destructuring optional tuple" {
+test "checking none tuple (should fail)" {
   (int, int)? vals = none;
   if vals {
     none -> { throw "Cannot destructure a none tuple"; }
     _ -> {}
   }
-  
+}
+
+test "destructuring optional tuple" {
   (int, int)? vals = (3, 4);
   if vals {
     none -> { throw "Cannot destructure a none tuple"; }
