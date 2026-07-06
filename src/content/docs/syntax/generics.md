@@ -44,15 +44,15 @@ enum Result<type T, type E> {
 When using the enum as a type, you must specify the type parameters explicitly:
 
 ```nc
-Result<int, str> res = Ok(1);
+Result<int, str> res = Result.Ok(1);
 if res {
-  Ok(n) -> {
+  Result.Ok(n) -> {
     // `n` is of type `int`
   }
-  Err(e) -> {
+  Result.Err(e) -> {
     // `e` is of type `str`
   }
-  None -> {}
+  Result.None -> {}
 }
 ```
 
@@ -92,8 +92,8 @@ enum Result<type T, type E> {
 Result<Data<str>, str> val = Ok(Data<str>{.data = "hello"});
 
 if val {
-  Ok(v) -> { @println("{v.data}"); } // outputs "hello"
-  Err(e) -> { @eprintln("error: {e}"); }
+  Result.Ok(v) -> { @println("{v.data}"); } // outputs "hello"
+  Result.Err(e) -> { @eprintln("error: {e}"); }
 }
 ```
 
