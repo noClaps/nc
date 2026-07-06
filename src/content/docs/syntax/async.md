@@ -43,7 +43,7 @@ int!* future = async some_function();
 
 int value = await future catch err {
   throw err;
-}
+};
 ```
 
 ## Mutex

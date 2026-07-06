@@ -76,7 +76,7 @@ test "pattern matching for value assignment" {
     2 -> { 'B' }
     5 -> { 'E' }
     _ -> { 'Z' }
-  }
+  };
 
   assert letter == 'B';
 }
