@@ -11,7 +11,7 @@ type error = str;
 Errors are just strings, but with the special property that they can't be constructed directly, and they can't be returned, they must be thrown. To throw an error, use the `throw` keyword:
 
 ```nc
-import { "std/int" as int }
+import { "std/int" as int; }
 
 fn add_throws(int a, int b) -> int! {
   if a > int.INT_MAX - b {
@@ -60,7 +60,7 @@ The `catch` keyword captures the error value and stores it in a variable, `err` 
 - You can crash the program manually:
 
   ```nc
-  import { "std/os" as os }
+  import { "std/os" as os; }
 
   int sum = add_throws(1, 2) catch err {
     @eprintln(err);
