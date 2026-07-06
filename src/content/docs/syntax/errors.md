@@ -14,10 +14,10 @@ Errors are just strings, but with the special property that they can't be constr
 import { "std/int" as int }
 
 fn add_throws(int a, int b) -> int! {
-	if a > int.INT_MAX - b {
-		true -> { throw "This addition will overflow"; }
-		false -> { return a + b; }
-	}
+  if a > int.INT_MAX - b {
+    true -> { throw "This addition will overflow"; }
+    false -> { return a + b; }
+  }
 }
 ```
 
@@ -31,7 +31,7 @@ However, it's likely not very useful in this type. To get the value out, you mus
 
 ```nc
 int sum = add_throws(1, 2) catch err {
-	// handle error here
+  // handle error here
 };
 ```
 
@@ -41,7 +41,7 @@ The `catch` keyword caputres the error value and stores it in a variable, `err` 
 
   ```nc
   int sum = add_throws(1, 2) catch err {
-   	throw err;
+    throw err;
   };
   ```
 
@@ -64,7 +64,7 @@ The `catch` keyword caputres the error value and stores it in a variable, `err` 
 
   int sum = add_throws() catch err {
     @eprintln(err);
-   	os.exit(1);
+    os.exit(1);
   };
   ```
 
