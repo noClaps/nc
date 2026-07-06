@@ -50,9 +50,20 @@ mut CellState[][] board = [[...]];
 
 for row in board {
   for col in board[row] {
-    CellState north = board[row-1][col];
-    CellState northeast = board[row-1][col+1];
-    CellState east = board[row][col+1];
+    CellState north = if row {
+      0 -> { board[$][col] }
+      _ -> { board[row-1][col] }
+    };
+    CellState northeast = if (row, col) {
+      (0, board[row].len) -> { board[$][0] }
+      (0, _) -> { board[$][col+1] }
+      (_, board[row].len) -> { board[row-1][0] }
+      _ -> { board[row-1][col+1] }
+    };
+    CellState east = if col {
+      board[row].len -> { board[row][0] }
+      _ -> { board[row][col+1] }
+    };
     // ...
 
     mut int alive_neighbors = 0;

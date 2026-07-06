@@ -23,7 +23,7 @@ float pi = 3.141592653589793;
 fn sqrt_all(int[] nums) -> float[] {
   mut float[] root_vals = [];
   for i in nums {
-    root_vals[i] = math.sqrt(nums[i]);
+    root_vals = root_vals <> [math.sqrt(nums[i])];
   }
 
   return root_vals;
