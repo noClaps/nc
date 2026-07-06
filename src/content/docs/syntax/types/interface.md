@@ -43,7 +43,7 @@ impl ToStr<str> {
   }
 }
 
-fn join<type T; impl ToStr<T>>(T[] args...) -> str {
+fn join<type T; impl ToStr<T>>(T[] args) -> str {
   mut str output = "";
   for i in args {
     output = output <> ToStr.to_str(args[i]);
@@ -52,7 +52,7 @@ fn join<type T; impl ToStr<T>>(T[] args...) -> str {
 }
 
 test "interface as type constraint" {
-  assert join<str>("hello", "world") == "helloworld";
+  assert join<str>(["hello", "world"]) == "helloworld";
 }
 ```
 
@@ -69,20 +69,16 @@ impl Add<int, int, int> {
   }
 }
 
-fn sum<type T; impl Add<T,T,T>>(T[] args...) -> T {
-  mut T sum = 0;
-  for i in args {
-    sum = Add.add(sum, args[i]);
-  }
-  return sum;
+fn sum<type T; impl Add<T,T,T>>(T[] args) -> T {
+  // ...
 }
 
 test "multiple generic function with single type param" {
-  assert sum<int>(1, 2, 3) == 6;
+  assert sum<int>([1, 2, 3]) == 6;
 }
 ```
 
-The type signature `fn sum<type T; impl Add<T,T,T>>(T[] args...) -> T` means that the 3 type parameters of the `Add` interface are all the same type, and only one type needs to be declared when calling the function. If you wanted them to be different types, you could declare them as such:
+The type signature `fn sum<type T; impl Add<T,T,T>>(T[] args) -> T` means that the 3 type parameters of the `Add` interface are all the same type, and only one type needs to be declared when calling the function. If you wanted them to be different types, you could declare them as such:
 
 ```nc
 fn sum<
