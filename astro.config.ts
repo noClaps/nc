@@ -10,6 +10,7 @@ export default defineConfig({
     starlight({
       title: "NC",
       description: "A new language we're working on",
+      favicon: "/favicon.svg",
       customCss: ["./src/styles/custom.css"],
       expressiveCode: {
         shiki: false,
