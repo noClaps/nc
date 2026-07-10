@@ -6,7 +6,7 @@ Interfaces allow you to declare functions and provide guarantees that any type t
 
 ```nc
 interface ToStr<type T> {
-  fn to_str(T val) -> str;
+  fn to_str(T val) -> str
 }
 ```
 
@@ -14,13 +14,13 @@ The type parameters required by the interface are declared inside angle brackets
 
 ```nc
 struct Complex {
-  float real;
-  float imag;
+  float real
+  float imag
 }
 
 impl ToStr<Complex> {
   fn to_str(Complex val) -> str {
-    return "({val.real})+({val.imag})i";
+    return "({val.real})+({val.imag})i"
   }
 }
 ```
@@ -29,8 +29,8 @@ You can call the interface's functions just like any other function:
 
 ```nc
 test "interface function call" {
-  str out = ToStr.to_str(Complex{.real = 3.0, .imag = 4.0});
-  assert out == "(3.0)+(4.0)i";
+  str out = ToStr.to_str(Complex{.real = 3.0, .imag = 4.0})
+  assert out == "(3.0)+(4.0)i"
 }
 ```
 
@@ -39,20 +39,20 @@ You can also use interfaces as type constraints in function generics by using th
 ```nc
 impl ToStr<str> {
   fn to_str(str val) -> str {
-    return val;
+    return val
   }
 }
 
 fn join<type T; impl ToStr<T>>(T[] args) -> str {
-  mut str output = "";
+  mut str output = ""
   for i in args {
-    output = output <> ToStr.to_str(args[i]);
+    output = output <> ToStr.to_str(args[i])
   }
-  return output;
+  return output
 }
 
 test "interface as type constraint" {
-  assert join<str>(["hello", "world"]) == "helloworld";
+  assert join<str>(["hello", "world"]) == "helloworld"
 }
 ```
 
@@ -60,12 +60,12 @@ Interfaces can have multiple type parameters:
 
 ```nc
 interface Add<type Lhs, type Rhs, type Output> {
-  fn add(Lhs lhs, Rhs rhs) -> Output;
+  fn add(Lhs lhs, Rhs rhs) -> Output
 }
 
 impl Add<int, int, int> {
   fn add(int lhs, int rhs) -> int {
-    return lhs + rhs;
+    return lhs + rhs
   }
 }
 
@@ -74,7 +74,7 @@ fn sum<type T; impl Add<T,T,T>>(T[] args) -> T {
 }
 
 test "multiple generic function with single type param" {
-  assert sum<int>([1, 2, 3]) == 6;
+  assert sum<int>([1, 2, 3]) == 6
 }
 ```
 
@@ -85,15 +85,15 @@ fn sum<
   type Lhs, type Rhs, type Out;
   impl Add<Lhs,Rhs,Out>
 >(Lhs[] lhs, Rhs[] rhs) -> Out[] {
-  mut Out[] outputs = [];
+  mut Out[] outputs = []
   for i in lhs {
-    outputs = outputs <> [Add.add(lhs[i], rhs[i])];
+    outputs = outputs <> [Add.add(lhs[i], rhs[i])]
   }
-  return outputs;
+  return outputs
 }
 
 test "multiple generic function with multiple type params" {
-  assert sum<int, int, int>([1, 2, 3], [4, 5, 6]) == [5, 7, 9];
+  assert sum<int, int, int>([1, 2, 3], [4, 5, 6]) == [5, 7, 9]
 }
 ```
 
@@ -101,7 +101,7 @@ Anything before the `;` in the generic specifies the parameters you need to spec
 
 ```nc
 interface Add<type L, type R, type O> {
-  fn add(L lhs, R rhs) -> O;
+  fn add(L lhs, R rhs) -> O
 }
 
 fn sum<

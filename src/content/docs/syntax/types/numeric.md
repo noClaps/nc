@@ -17,7 +17,7 @@ The `int` type is a 64-bit signed integer type.
 You can declare `int`s by simply writing a number without a decimal point.
 
 ```nc
-int my_num = 1;
+int my_num = 1
 ```
 
 ### Uint
@@ -25,8 +25,8 @@ int my_num = 1;
 The `uint` type is a 64-bit unsigned integer. A `uint` can be declared similarly to an `int`:
 
 ```nc
-uint my_num = 1; // cannot be negative
-uint my_num = 1u; // can also use the `u` suffix
+uint my_num = 1 // cannot be negative
+uint my_num = 1u // can also use the `u` suffix
 ```
 
 ### Hexadecimal and Octal
@@ -40,5 +40,5 @@ Octal numbers need to be prefixed with `0o`, for example, `0o777`.
 The `float` type is a 64-bit floating point number, following the [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) standard. It can be declared by writing a number with a decimal point.
 
 ```nc
-float my_float = 1.0;
+float my_float = 1.0
 ```
