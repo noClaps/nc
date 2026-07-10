@@ -41,6 +41,7 @@ title: Keywords
 ## Modules
 
 - `import`, `as`: This keyword allows you to import symbols from [modules](../../modules) such as other files or libraries, and assign them to a given module name.
+- `extern`: This keyword declares [external functions](../../extern) implemented outside NC.
 - `pub`: This keyword allows you to export symbols from a [module](../../modules) to be used in other places.
 
 ## Operators
