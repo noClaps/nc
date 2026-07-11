@@ -77,10 +77,10 @@ for row in board {
     }
     // ...
 
-    if alive_neighbors {
-      $:1 -> { board[row][col] = CellState.Dead }
-      4:$ -> { board[row][col] = CellState.Dead }
-      3 -> { board[row][col] = CellState.Alive }
+    if {
+      alive_neighbors <= 1 -> { board[row][col] = CellState.Dead }
+      alive_neighbors >= 4 -> { board[row][col] = CellState.Dead }
+      alive_neighbors == 3 -> { board[row][col] = CellState.Alive }
       _ -> {}
     }
   }

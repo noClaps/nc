@@ -4,18 +4,25 @@ title: Loops
 
 ## For loops
 
+For loops always loop over indices: [`uint`](../types/numeric#uint) for [arrays](../types/array) and [strings](../types/string), and the key defined for [maps](../types/map).
+
 ```nc
-for i in 1:20 {
-  @print(i) // Prints 1, 2, 3, ..., 20
+int[] vals = [1, 2, 3, 4, ..., 20]
+for i in vals {
+  @print(vals[i]) // Prints 1, 2, 3, ..., 20
 }
 
-for j in 1:2:20 { // You can increment/decrement by other values
-  @print(j) // Prints 1, 3, 5, ..., 19
+str hello = "hello"
+for i in hello {
+  @print(hello[i]) // Prints h, e, l, l, o
+}
+
+[str]int months = ["jan": 1, "feb": 2, ..., "dec": 12]
+for month in months {
+  @print(month) // Prints jan, feb, ..., dec
+  @print(months[month]) // Prints 1, 2, ..., 12
 }
 ```
-
-- [Ranges](../types/range) are looped over by their values (`1:20 -> 1, 2, 3, 4, ..., 20`, `1:2:20 -> 1, 3, 5, ..., 19`).
-- Arrays, [strings](../types/string) and [maps](../types/map) are looped over by their indices: [`uint`](../types/numeric#uint) for arrays and strings, and the key defined for maps.
 
 ## While loops
 

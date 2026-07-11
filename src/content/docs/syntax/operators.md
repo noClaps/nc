@@ -236,12 +236,3 @@ The `in` keyword acts as the inclusion operator, used for checking if a value is
     assert "Hello" in string
   }
   ```
-
-- `int`/`uint` in ranges:
-
-  ```nc
-  test "int/uint in ranges" {
-    assert 1 in 1:5 // int
-    assert 1u in 1u:5u // uint
-  }
-  ```
