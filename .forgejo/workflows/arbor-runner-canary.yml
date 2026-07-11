@@ -1,0 +1,77 @@
+name: Arbor runner canary
+
+on:
+  push:
+    branches:
+      - ci/arbor-runner-hardening
+
+permissions: {}
+
+jobs:
+  runner-boundary:
+    runs-on: arbor-canary
+    timeout-minutes: 10
+    steps:
+      - name: Verify runner isolation and egress
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ -v DOCKER_HOST ]]; then
+            echo "DOCKER_HOST is set inside the job container" >&2
+            exit 1
+          fi
+
+          docker_run=/run/docker
+          docker_var=/var/run/docker
+          podman_root=/run/podman
+          for socket in \
+            "${docker_run}.sock" \
+            "${docker_var}.sock" \
+            "${podman_root}/podman.sock"; do
+            if [[ -e "$socket" || -L "$socket" ]]; then
+              echo "container engine socket is visible: $socket" >&2
+              exit 1
+            fi
+          done
+
+          no_new_privileges=$(awk '/^NoNewPrivs:/ { print $2 }' "/proc/$$/status")
+          if [[ "$no_new_privileges" != 1 ]]; then
+            echo "NoNewPrivs is $no_new_privileges, expected 1" >&2
+            exit 1
+          fi
+
+          getent ahostsv4 arbor.klado.dev >/dev/null
+          curl \
+            --noproxy '*' \
+            --fail \
+            --silent \
+            --show-error \
+            --location \
+            --connect-timeout 5 \
+            --max-time 20 \
+            https://arbor.klado.dev/api/healthz \
+            >/dev/null
+
+          assert_unreachable() {
+            local url=$1
+            if curl \
+              --noproxy '*' \
+              --silent \
+              --show-error \
+              --output /dev/null \
+              --connect-timeout 2 \
+              --max-time 3 \
+              "$url"; then
+              echo "restricted endpoint is reachable: $url" >&2
+              exit 1
+            fi
+          }
+
+          assert_unreachable http://10.255.255.1
+          assert_unreachable http://169.254.169.254
+
+          if timeout 3 bash -c 'exec 3<>/dev/tcp/1.1.1.1/22'; then
+            echo "outbound SSH reached a public address" >&2
+            exit 1
+          fi
