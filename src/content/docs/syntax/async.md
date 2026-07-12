@@ -16,19 +16,21 @@ There might be other smaller tasks that could be done in the meantime, but execu
 
 ## Futures
 
-This is where `async` comes in. You can use the `async` keyword to tell a function call to start execution immediately in the background, while the rest of your code continues as normal. This creates a Future, which is signified by a `*` at the end of the type (e.g. `int*`). This Future will hold the return value of the function, but since it can't be known when the function has completed execution, you have to `await` the Future to block execution until it has a value, and then get the value out.
+This is where `async` comes in. You can use the `async` keyword to tell a function call to start execution immediately in the background, while the rest of your code continues as normal. This creates a Future, which is signified by the `fut` keyword before the type (e.g. `fut int`). This Future will hold the return value of the function, but since it can't be known when the function has completed execution, you have to `await` the Future to block execution until it has a value, and then get the value out.
 
 ```nc
 fn some_function() -> int {
   // this function takes a long time to resolve
 }
 
-int* result = async some_function() // start executing the function here
+fut int result = async some_function() // start executing the function here
 
 // do some other work while `some_function` runs in the background
 
 int value = await result // block execution until `some_function` resolves
 ```
+
+Futures cannot be mutable, and you can only declare a Future for an async function call.
 
 This allows you to do work while your slow, expensive function executes in the background simultaneously. Note that the function itself was not marked as `async`, but rather the function call was. This avoids the problem of function coloring in other languages, where once a function is marked as `async`, every other function that calls it must also be marked as `async`.
 
@@ -39,12 +41,14 @@ fn some_function() -> int! {
   // do something
 }
 
-int!* future = async some_function()
+fut int! future = async some_function()
 
 int value = await future catch err {
   throw err
 }
 ```
+
+Futures cannot be returned from functions, and any Futures that are not `await`ed at the end of a scope are discarded.
 
 ## Mutex
 
@@ -52,31 +56,21 @@ When dealing with asynchronous code, sometimes multiple threads need to be able 
 
 This is where mutual exclusion (Mutex) can come in. By creating a lock around a value, you can guarantee that only one thread can access it at a time, and other threads must wait their turn.
 
-You can declare a Mutex by adding `^` to the end of the type:
+You can declare a Mutex by using the `mutex` keyword:
 
 ```nc
-int[]^ numbers = [1, 2, 3, 4, 5]
+mutex int[] numbers = [1, 2, 3, 4, 5]
 ```
 
-Importantly, Mutexes cannot be declared as mutable. So the following would not be allowed:
+In order to make a Mutex mutable, you must create a scope where the value is locked so that no other thread can access it, using the `lock` keyword. By forcing a lock for mutability, we can ensure that there will be no data races.
 
 ```nc
-mut int[]^ numbers = [1, 2, 3, 4, 5] // error: cannot declare Mutex as mutable
+lock numbers {
+  // type of `numbers` is now `mut int[]`
+}
 ```
 
-In order to make a Mutex mutable, you must first lock the value so that no other thread can access it, using the `lock` keyword. By forcing a lock for mutability, we can ensure that there will be no data races.
-
-```nc
-lock numbers
-// type of `numbers` is now `mut int[]^`
-```
-
-While the Mutex is locked, you are free to mutate the value however you'd like. During this time, other threads cannot read from the variable, and only the thread that has the lock can write to or read from it. Once you're done, you can unlock the Mutex with the `unlock` keyword, which will return it to its previous immutable state. If you forget to unlock, it will be done automatically at the end of the function call. However, you should not rely on this, and it is recommended that you manually unlock as soon as you do not need the lock anymore.
-
-```nc
-unlock numbers
-// type of `numbers` is now `int[]^`
-```
+Inside the `lock` scope, you are free to mutate the value however you'd like. During this time, other threads cannot read from the variable, and only the thread that has the lock can write to or read from it. Once the scope is complete, the Mutex gets unlocked, which will return it to its previous immutable state.
 
 While it's immutable, any number of threads can freely read from the Mutex, however none can write to it.
 
@@ -84,31 +78,32 @@ An example of using Mutexes with async would be:
 
 ```nc
 test "async with mutex" {
-  int[]^ numbers = [1, 2, 3, 4, 5]
+  mutex int[] numbers = [1, 2, 3, 4, 5]
 
   fn add_1() -> bool {
-    lock numbers
-    // `numbers` is `mut int[]^` now
-    for i in numbers {
-      numbers[i] = numbers[i] + 1
-    }
+    lock numbers {
+      // `numbers` is `mut int[]` now
+      for i in numbers {
+        numbers[i] = numbers[i] + 1
+      }
 
-    return true
+      return true
+    }
   }
 
   fn add_2() -> bool {
-    lock numbers
-    // `numbers` is `mut int[]^` now
-    for i in numbers {
-      numbers[i] = numbers[i] + 2
+    lock numbers {
+      // `numbers` is `mut int[]` now
+      for i in numbers {
+        numbers[i] = numbers[i] + 2
+      }
     }
-    unlock numbers
 
     return true
   }
 
-  bool* first = async add_1()
-  bool* second = async add_2()
+  fut bool first = async add_1()
+  fut bool second = async add_2()
 
   if (await first, await second) {
     (true, true) -> {}
@@ -119,7 +114,7 @@ test "async with mutex" {
 }
 ```
 
-In this example, `add_1` and `add_2` run concurrently, but whichever function gets to the `lock numbers` instruction first would gain a lock on the `numbers` array. If we assume that `add_2` gets the lock first, then `add_1` will be unable to get the lock to the array to run its `lock numbers` instruction, and would have to wait its turn until `add_2` released it with its `unlock numbers` instruction. In this example, the order of operations would look something like this:
+In this example, `add_1` and `add_2` run concurrently, but whichever function gets to the `lock numbers` instruction first would gain a lock on the `numbers` array. If we assume that `add_2` gets the lock first, then `add_1` will be unable to get the lock to the array to run its `lock numbers` instruction, and would have to wait its turn until `add_2` released it. In this example, the order of operations would look something like this:
 
 1. declare `numbers = [1, 2, 3, 4, 5]`
 2. call `add_1`
@@ -133,3 +128,51 @@ In this example, `add_1` and `add_2` run concurrently, but whichever function ge
 10. `add_1` implicitly releases lock on `numbers` at the end of the function scope.
 
 Of course, the order that this executes in may not be exactly this, but it should give you an idea of how Mutexes behave.
+
+To exit out of a `lock` scope early, you can:
+
+- Return or throw from the function, if inside a function:
+
+  ```nc
+  fn add_1() -> bool! {
+    uint forbidden_value = 4
+    lock numbers {
+      // `numbers` is `mut int[]` now
+      for i in numbers {
+        if numbers[i] == forbidden_value {
+          // this will exit out of the lock scope, unlock `numbers` and return
+          // an error from the `add_1` function
+          throw "forbidden value in array"
+        }
+        numbers[i] = numbers[i] + 1
+      }
+      // this will exit out of the lock scope, unlock `numbers` and return from
+      // the `add_1` function
+      return true
+    }
+  }
+  ```
+
+- Use the `break` keyword, optionally with a label:
+
+  ```nc
+  fn add_1(uint forbidden_len) -> bool {
+    uint forbidden_value = 4
+    lbl: lock numbers {
+      // `numbers` is `mut int[]` now
+
+      if numbers.len == forbidden_len {
+        // this will exit out of the lock scope and unlock `numbers`
+        break
+      }
+      for i in numbers {
+        if numbers[i] == forbidden_value {
+          // this will exit out of the lock scope and unlock `numbers`
+          break :lbl
+        }
+        numbers[i] = numbers[i] + 1
+      }
+    }
+    return true
+  }
+  ```
