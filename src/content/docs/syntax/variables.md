@@ -43,3 +43,16 @@ test "shadowing" {
   assert a == "hi"
 }
 ```
+
+## Discarding values
+
+You can discard a value by assigning it to `_`:
+
+```nc
+fn hello() -> str {
+  return "hello"
+}
+
+_ = hello() // discarded
+_ = "hi" // discarded
+```

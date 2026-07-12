@@ -5,6 +5,7 @@ title: Keywords
 ## Conditionals
 
 - `if`: These are used for [conditionals](../../conditionals).
+- `_`: The fallback branch value in [conditionals](../../conditionals).
 
 ## Errors
 
@@ -32,6 +33,13 @@ title: Keywords
 - `void`: This is a builtin [empty type](../../types/void).
 - `mut`: This keyword allows a value to be [mutable](../../variables). It can be used with any type.
 - `as`: This keyword allows a value to be [cast](../../types/type#type-casting) into another type.
+
+### Values
+
+- `none`: The empty value in an [optional](../../types/optional).
+- `true`: The truthy [boolean](../../types/boolean) value.
+- `false`: The falsy [boolean](../../types/boolean) value.
+- `_`: A special name used to [discard values](../../variables#discarding-values).
 
 ## Loops
 

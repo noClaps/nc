@@ -37,6 +37,6 @@ fn hello() -> str {
 }
 
 str hello = hello() // assigned to `hello`
-str _ = hello() // discarded
+_ = hello() // discarded
 hello() // error: return value of function not used
 ```
