@@ -38,7 +38,7 @@ int A = 8121
 int C = 28411
 int M = 134456
 mut int seed = 123456789
-pub fn random_LCG() -> int {
+pub fn random_lcg() -> int {
   seed = (A * seed + C) % M
   return seed
 }
@@ -57,7 +57,7 @@ module "std/math" {
   pub float PI = 3.14159265358979323
 
   mut int seed = 123456789
-  pub fn random_LCG() -> int {
+  pub fn random_lcg() -> int {
     seed = (8121 * seed + 28411) % 134456
     return seed
   }
@@ -74,7 +74,7 @@ import {
 
 @println("pi = {math.PI}") // pi = 3.14159265358979323
 @println("{uint.MIN} <= uint <= {uint.MAX}") // 0 <= uint <= ...
-@println(math.random_LCG()) // 69376
+@println(math.random_lcg()) // 69376
 ```
 
 ## Exporting symbols

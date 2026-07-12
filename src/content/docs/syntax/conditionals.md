@@ -35,9 +35,9 @@ The `_` value is there as a fallback to match all remaining branches. It's espec
 If you don't want to do anything on a branch, you can just have it point to a blank block:
 
 ```nc
-bool isBirthday = true
+bool is_birthday = true
 
-if isBirthday {
+if is_birthday {
   true -> { @print("Happy birthday!") }
   _ -> {}
 }
@@ -48,7 +48,7 @@ if isBirthday {
 You can also use functions in your branches, as long as the function resolves to a [boolean](../types/boolean):
 
 ```nc
-fn checkIfAnimal(str animal, str check) -> bool {
+fn check_if_animal(str animal, str check) -> bool {
   return animal == check
 }
 
@@ -58,7 +58,7 @@ if animal {
   "Dog" -> { @print("Woof!") }
   "Cat" -> { @print("Meow!") }
   "Mouse" -> { @print("Squeek!") }
-  checkIfAnimal("Bird") -> { @print("Chirp!") } // calls checkIfAnimal(animal, "Bird")
+  check_if_animal("Bird") -> { @print("Chirp!") } // calls check_if_animal(animal, "Bird")
   _ -> { @print("Not a recognised pet") }
 }
 ```
