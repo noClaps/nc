@@ -42,8 +42,6 @@ test "$ indexing" {
 }
 ```
 
-In terms of implementation, arrays will be implemented similarly to Python's lists, where they grow dynamically and exponentially, doubling in size every time the capacity fills up.
-
 The length of the array can be accessed with `<array>.len`.
 
 ## Fixed-size arrays
@@ -118,5 +116,3 @@ test "concat fixed-size and dynamic array" {
   assert total == [1, 2, 3, 4, 5]
 }
 ```
-
-In terms of implementation, fixed-size arrays are pre-allocated at compile time, whereas dynamic arrays may be reallocated at runtime.

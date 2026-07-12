@@ -48,4 +48,4 @@ for key in my_map {
 // string_11 11.0
 ```
 
-Maps are implemented using [Swiss tables](https://abseil.io/about/design/swisstables) for high read/write performance. Note that the implementation may change later, and so you should generally not rely on the order that the entries are stored in, or the implementation details in any way.
+The order of entries in a map is not stable, and should not be relied on. The order of keys shown in the example above is just one of many possible orders you may get when running the code.

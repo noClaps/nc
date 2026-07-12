@@ -12,28 +12,21 @@ float phi = (math.sqrt(5.0) + 1.0) / 2.0
 
 This is beneficial because different modules can export functions with the same name, and it'll always be clear where each function came from, at the cost of typing slightly more.
 
-Each file is a module, and you can import from files by using the `import` keyword, and assign it to a variable with `as`.
+Each file is a module, and you can import from files by using the `import` keyword, and assign it to a variable with `as`. For example, you could create the modules:
 
 ```nc
-import { "path/to/mod" as some_mod }
-```
-
-This variable is a special struct containing all of the exported symbols from a module, along with their (non-exported) dependencies. This is useful, for instance, if an exported function has side effects. For example:
-
-```nc
-// std/uint
+// lib/uint.nc
 
 pub uint MIN = 0
 pub uint MAX = 0xffffffffffffffff
 ```
 
 ```nc
-// std/math
+// lib/math.nc
 
 pub float PI = 3.14159265358979323
 
 // random number generator
-// this is an example of something that might depend on non-exported symbols
 int A = 8121
 int C = 28411
 int M = 134456
@@ -44,32 +37,12 @@ pub fn random_lcg() -> int {
 }
 ```
 
-would get turned into:
-
-```nc
-// this is not actual syntax, the `module` keyword doesn't exist
-module "std/uint" {
-  pub uint MIN = 0
-  pub uint MAX = 0xffffffffffffffff
-}
-
-module "std/math" {
-  pub float PI = 3.14159265358979323
-
-  mut int seed = 123456789
-  pub fn random_lcg() -> int {
-    seed = (8121 * seed + 28411) % 134456
-    return seed
-  }
-}
-```
-
 You would then be able to use this as:
 
 ```nc
 import {
-  "std/math" as math
-  "std/uint" as uint
+  "lib/math" as math
+  "lib/uint" as uint
 }
 
 @println("pi = {math.PI}") // pi = 3.14159265358979323
