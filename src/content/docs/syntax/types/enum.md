@@ -118,7 +118,7 @@ fn render(Node node) -> str {
       out
     }
     Node.Doctype -> { "<!doctype html>" }
-    Node.Element(el) -> { render(el) } // fn render(Element el) -> str
+    Node.Element(el) -> { render_el(el) } // fn render_el(Element el) -> str
     Node.Comment(comment) -> { "<!--" <> comment <> "-->" }
     Node.Text(text) -> { text }
   }
