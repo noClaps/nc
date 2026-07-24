@@ -65,7 +65,7 @@ if animal {
 
 ## Value assignment
 
-You can also use pattern matching to conditionally apply a value to a variable based on the value of another variable, provided that each branch returns the same type, or `none` if assigning to an [optional](../types/optional).
+You can also use pattern matching to conditionally apply a value to a variable based on the value of another variable, provided that each branch returns the same type, or `none` if assigning to an [optional](../optionals).
 
 ```nc
 test "pattern matching for value assignment" {

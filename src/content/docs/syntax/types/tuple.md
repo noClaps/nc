@@ -68,19 +68,16 @@ You cannot destructure an optional tuple without first checking for `none`:
 ```nc
 test "checking none tuple (should fail)" {
   (int, int)? vals = none
-  if vals {
-    none -> { throw "Cannot destructure a none tuple" }
-    _ -> {}
+  vals else {
+    throw "Cannot destructure a none tuple"
   }
 }
 
 test "destructuring optional tuple" {
   (int, int)? vals = (3, 4)
-  if vals {
-    none -> { throw "Cannot destructure a none tuple" }
-    _ -> {}
+  (int, int) vals = vals else {
+    throw "Cannot destructure a none tuple"
   }
-  // vals is now (int, int)
   int a, int b = vals
   assert a == 3 and b == 4
 }

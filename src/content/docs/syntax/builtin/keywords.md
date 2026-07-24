@@ -36,7 +36,6 @@ title: Keywords
 
 ### Values
 
-- `none`: The empty value in an [optional](../../types/optional).
 - `true`: The truthy [boolean](../../types/boolean) value.
 - `false`: The falsy [boolean](../../types/boolean) value.
 - `_`: A special name used to [discard values](../../variables#discarding-values).
@@ -59,6 +58,11 @@ title: Keywords
 - `or`: This is the boolean [OR operator](../../operators#logical).
 - `not`: This is the boolean [NOT operator](../../operators#logical).
 - `in`: This is the [inclusion operator](../../operators#inclusion).
+
+## Optionals
+
+- `none`: The empty value in an [optional](../../optionals).
+- `else`: This keyword allows you to declare a fallback code block for an [optional](../../optionals).
 
 ## Async
 
