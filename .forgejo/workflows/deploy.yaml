@@ -19,7 +19,7 @@ jobs:
           toolchain: 1.97.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm wrangler deploy
+      - run: pnpx wrangler deploy
         if: github.ref_name == 'main'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
