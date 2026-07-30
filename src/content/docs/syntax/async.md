@@ -139,12 +139,14 @@ To exit out of a `lock` scope early, you can:
     lock numbers {
       // `numbers` is `mut int[]` now
       for i in numbers {
-        if numbers[i] == forbidden_value {
-          // this will exit out of the lock scope, unlock `numbers` and return
-          // an error from the `add_1` function
-          throw "forbidden value in array"
+        if numbers[i] {
+          forbidden_value -> {
+            // this will exit out of the lock scope, unlock `numbers` and return
+            // an error from the `add_1` function
+            throw "forbidden value in array"
+          }
+          _ -> { numbers[i] = numbers[i] + 1 }
         }
-        numbers[i] = numbers[i] + 1
       }
       // this will exit out of the lock scope, unlock `numbers` and return from
       // the `add_1` function
@@ -161,16 +163,21 @@ To exit out of a `lock` scope early, you can:
     lbl: lock numbers {
       // `numbers` is `mut int[]` now
 
-      if numbers.len == forbidden_len {
-        // this will exit out of the lock scope and unlock `numbers`
-        break
+      if numbers.len {
+        forbidden_len -> {
+          // this will exit out of the lock scope and unlock `numbers`
+          break
+        }
+        _ -> {}
       }
       for i in numbers {
-        if numbers[i] == forbidden_value {
-          // this will exit out of the lock scope and unlock `numbers`
-          break :lbl
+        if numbers[i] {
+          forbidden_value -> {
+            // this will exit out of the lock scope and unlock `numbers`
+            break :lbl
+          }
+          _ -> { numbers[i] = numbers[i] + 1 }
         }
-        numbers[i] = numbers[i] + 1
       }
     }
     return true

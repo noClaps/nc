@@ -89,7 +89,7 @@ enum Result<type T, type E> {
   Err(E),
 }
 
-Result<Data<str>, str> val = Ok(Data<str>{.data = "hello"})
+Result<Data<str>, str> val = Result.Ok(Data<str>{.data = "hello"})
 
 if val {
   Result.Ok(v) -> { @println("{v.data}") } // outputs "hello"
