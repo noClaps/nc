@@ -37,7 +37,6 @@ Adding type parameters to enums allows you to use them as the types inside enum 
 enum Result<type T, type E> {
   Ok(T),
   Err(E),
-  None,
 }
 ```
 
@@ -52,7 +51,6 @@ if res {
   Result.Err(e) -> {
     // `e` is of type `str`
   }
-  Result.None -> {}
 }
 ```
 
