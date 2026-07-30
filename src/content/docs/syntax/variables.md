@@ -56,3 +56,15 @@ fn hello() -> str {
 _ = hello() // discarded
 _ = "hi" // discarded
 ```
+
+## Sigil ordering
+
+Types are read from left to right. For instance, `int[]?` is a [signed integer](../types/numeric#int) [array](../types/array) that is [optional](../optionals), while `int?[]` is an array of signed integers that are optional.
+
+```nc
+int[]? arr = none
+int?[] arr = [none]
+
+int[]? arr = [none] // compile error: `int[]` cannot hold optional values
+int?[] = none // compile error: attempted to assign `none` to a non-optional
+```
