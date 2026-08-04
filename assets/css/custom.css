@@ -76,8 +76,10 @@
         color: #ff6b68;
     }
     .ts-operator,
-    .ts-string-escape,
-    .ts-variable {
+    .ts-string-escape {
         color: #aaa;
+    }
+    .ts-variable {
+        color: #ccc;
     }
 }
