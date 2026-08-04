@@ -1,5 +1,5 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "https://cdn.jsdelivr.net/npm/wrangler@4.118.0/config-schema.json",
   "name": "nclang",
   "compatibility_date": "2026-06-07",
   "assets": {
