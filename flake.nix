@@ -11,7 +11,6 @@
     supportedSystems = [
       "x86_64-linux"
       "aarch64-linux"
-      "x86_64-darwin"
       "aarch64-darwin"
     ];
     forEachSupportedSystem = f:
@@ -30,8 +29,9 @@
       }: {
         default = pkgs.mkShell {
           packages = with pkgs; [
-            nodejs_22
-            pnpm
+            hugo
+            go
+            perl
             cargo
             rustc
             rustfmt

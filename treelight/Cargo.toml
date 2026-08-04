@@ -3,14 +3,6 @@ name = "treelight"
 version = "0.1.0"
 edition = "2024"
 
-[lib]
-crate-type = ["cdylib"]
-
 [dependencies]
-napi = "3.12.0"
-napi-derive = "3.6.1"
 tree-sitter-highlight = "0.26.11"
 tree-sitter-nc = { git = "https://arbor.klado.dev/nclang/tree-sitter-nc" }
-
-[build-dependencies]
-napi-build = "2.4.0"

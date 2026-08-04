@@ -1,8 +1,7 @@
-packages/treelight/index.*
-packages/treelight/target/
-
-dist/
-.astro/
-node_modules/
-
 .direnv
+
+/public
+/resources
+.hugo_build.lock
+
+treelight/target

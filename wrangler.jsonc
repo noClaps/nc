@@ -3,7 +3,7 @@
   "name": "nclang",
   "compatibility_date": "2026-06-07",
   "assets": {
-    "directory": "dist",
+    "directory": "public",
   },
   "route": { "pattern": "nc.klado.dev", "custom_domain": true },
 }

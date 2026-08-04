@@ -6,9 +6,8 @@ There are 3 numeric types in NC: `int`, `uint`, and `float`.
 
 ## Integer
 
-:::caution
-If a value exceeds the range of `int` or `uint`, the program will panic and crash.
-:::
+> [!CAUTION]
+> If a value exceeds the range of `int` or `uint`, the program will panic and crash.
 
 ### Int
 

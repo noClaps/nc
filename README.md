@@ -4,7 +4,7 @@ This repository holds the design specification for the NC programming language.
 
 ## Build instructions
 
-You'll need [pnpm](https://pnpm.io), [Node.js](https://nodejs.org) and [Rust](https://rust-lang.org).
+You'll need [Hugo](https://gohugo.io), [Go](https://go.dev) and [Rust](https://rust-lang.org).
 
 Clone the repo:
 
@@ -13,17 +13,10 @@ git clone https://arbor.klado.dev/nclang/design.git
 cd design
 ```
 
-Install dependencies and start dev server:
-
-```sh
-pnpm install
-pnpm dev
-```
-
 Build the site:
 
 ```sh
-pnpm build
+make
 ```
 
-This will build the site and place the output files in `dist/`.
+This will build the site and place the output files in `public/`.
