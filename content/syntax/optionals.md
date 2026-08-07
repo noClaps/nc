@@ -11,7 +11,7 @@ int? my_num = none
 This will not be directly compatible with the regular type, so a check must be done first to ensure that the value exists before it can be used. The fallback code block in the `none` case can be specified using the `else` keyword.
 
 ```nc
-fn opt_add_num(int a, int? b) -> int {
+fn opt_add_num(int a, int? b) int {
   int b = b else {
     // this will run if `b == none`
     return a
@@ -23,7 +23,7 @@ fn opt_add_num(int a, int? b) -> int {
 The fallback code block can also be used to provide a default value:
 
 ```nc
-fn opt_set_default(int? opt, int default) -> int {
+fn opt_set_default(int? opt, int default) int {
   int out = opt else {
     // this will set `out` to be the value of `default` if `opt` is not set
     break default
@@ -43,7 +43,7 @@ test "optional set default" {
 or to throw an error:
 
 ```nc
-fn opt_throw(int? opt, str err_msg) -> int! {
+fn opt_throw(int? opt, str err_msg) int! {
   return opt else { throw err_msg }
 }
 
@@ -62,7 +62,7 @@ test "optional throw error" {
 Regular types and optionals are distinct types, so they are incompatible with one another in most regular operations:
 
 ```nc
-fn opt_add_num(int a, int? b) -> int {
+fn opt_add_num(int a, int? b) int {
   return a + b // compile error: cannot add `int` and `int?`
 }
 ```

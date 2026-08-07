@@ -49,7 +49,7 @@ test "shadowing" {
 You can discard a value by assigning it to `_`:
 
 ```nc
-fn hello() -> str {
+fn hello() str {
   return "hello"
 }
 

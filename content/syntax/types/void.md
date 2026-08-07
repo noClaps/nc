@@ -5,7 +5,7 @@ title: Void
 The `void` type is an empty type. It exists for the cases where a type name is required, but there's no value for it. For example:
 
 ```nc
-fn some_function() -> ! { ... }
+fn some_function() ! { ... }
 
 void! val = some_function()
 val catch err {

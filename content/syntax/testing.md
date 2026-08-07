@@ -31,7 +31,7 @@ test "imported module" {
   assert math.sqrt(4) == 2
 }
 
-fn square(int n) -> int {
+fn square(int n) int {
   return n * n
 }
 

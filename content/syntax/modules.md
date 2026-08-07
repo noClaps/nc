@@ -31,7 +31,7 @@ int A = 8121
 int C = 28411
 int M = 134456
 mut int seed = 123456789
-pub fn random_lcg() -> int {
+pub fn random_lcg() int {
   seed = (A * seed + C) % M
   return seed
 }

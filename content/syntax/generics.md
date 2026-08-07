@@ -9,7 +9,7 @@ Generics allow you to create a single definition that can apply to multiple type
 Adding type parameters to function definitions allows you to use them in the input and output types:
 
 ```nc
-fn map<type T, type U>(T[] arr, (fn(T) -> U) apply) -> U[] {
+fn map<type T, type U>(T[] arr, (fn(T) U) apply) U[] {
   mut U[] new_arr = []
   for i in arr {
     new_arr = new_arr <> [apply(arr[i])]
@@ -23,7 +23,7 @@ When a generic function is called, its type parameters must be written explicitl
 ```nc
 test "generic function call" {
   int[] arr = [1, 2, 3, 4, 5]
-  str[] arr2 = map<int, str>(arr, fn(int n) -> str { return "{n}" })
+  str[] arr2 = map<int, str>(arr, fn(int n) str { return "{n}" })
 
   assert arr2 == ["1", "2", "3", "4", "5"]
 }

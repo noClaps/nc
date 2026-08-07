@@ -159,7 +159,7 @@ Bit arithmetic will only be allowed for integers.
 Similar to functional programming, we can use a `|>` pipe operator to pass values from one function to the next. This will automatically fill in the first value of the receiving function with the value being passed into it. For example, something like this:
 
 ```nc
-fn square(int[] numbers) -> int[] {
+fn square(int[] numbers) int[] {
   mut int[] numbers = numbers
 
   for i in numbers {
@@ -169,7 +169,7 @@ fn square(int[] numbers) -> int[] {
   return numbers
 }
 
-fn add_to_all(int[] numbers, int adding) -> int[] {
+fn add_to_all(int[] numbers, int adding) int[] {
   mut int[] numbers = numbers
 
   for i in numbers {

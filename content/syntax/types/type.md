@@ -28,7 +28,7 @@ Creating custom types can create situations where the custom type cannot be used
 ```nc
 type CustomStr = str
 
-fn to_str(CustomStr cs) -> str {
+fn to_str(CustomStr cs) str {
   return cs as str
 }
 

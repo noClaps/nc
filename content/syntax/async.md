@@ -5,7 +5,7 @@ title: Async
 Say you have some function that takes a long time to run, and you'd like to be able to do other things in the meantime while that function resolves. Normally, you'd have to run the function and just wait until it completes before continuing.
 
 ```nc
-fn some_function() -> int {
+fn some_function() int {
   // this function takes a long time to resolve
 }
 
@@ -19,7 +19,7 @@ There might be other smaller tasks that could be done in the meantime, but execu
 This is where `async` comes in. You can use the `async` keyword to tell a function call to start execution immediately in the background, while the rest of your code continues as normal. This creates a Future, which is signified by the `fut` keyword before the type (e.g. `fut int`). This Future will hold the return value of the function, but since it can't be known when the function has completed execution, you have to `await` the Future to block execution until it has a value, and then get the value out.
 
 ```nc
-fn some_function() -> int {
+fn some_function() int {
   // this function takes a long time to resolve
 }
 
@@ -37,7 +37,7 @@ This allows you to do work while your slow, expensive function executes in the b
 You can also have functions that return [error unions](../errors) store their return value in a Future:
 
 ```nc
-fn some_function() -> int! {
+fn some_function() int! {
   // do something
 }
 
@@ -80,7 +80,7 @@ An example of using Mutexes with async would be:
 test "async with mutex" {
   mutex int[] numbers = [1, 2, 3, 4, 5]
 
-  fn add_1() -> bool {
+  fn add_1() bool {
     lock numbers {
       // `numbers` is `mut int[]` now
       for i in numbers {
@@ -91,7 +91,7 @@ test "async with mutex" {
     }
   }
 
-  fn add_2() -> bool {
+  fn add_2() bool {
     lock numbers {
       // `numbers` is `mut int[]` now
       for i in numbers {
@@ -134,7 +134,7 @@ To exit out of a `lock` scope early, you can:
 - Return or throw from the function, if inside a function:
 
   ```nc
-  fn add_1() -> bool! {
+  fn add_1() bool! {
     uint forbidden_value = 4
     lock numbers {
       // `numbers` is `mut int[]` now
@@ -158,7 +158,7 @@ To exit out of a `lock` scope early, you can:
 - Use the `break` keyword, optionally with a label:
 
   ```nc
-  fn add_1(uint forbidden_len) -> bool {
+  fn add_1(uint forbidden_len) bool {
     uint forbidden_value = 4
     lbl: lock numbers {
       // `numbers` is `mut int[]` now

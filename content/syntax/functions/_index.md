@@ -6,7 +6,7 @@ weight: 2
 Functions are defined with the `fn` keyword. The return type of the function must be declared if a function returns any value.
 
 ```nc
-fn <name>( <type> arg_1, <type> arg_2, ... ) -> <return type> {
+fn <name>( <type> arg_1, <type> arg_2, ... ) <return type> {
   // Arguments are immutable
   // Any variables declared inside are scoped to the function
 }
@@ -15,7 +15,7 @@ fn <name>( <type> arg_1, <type> arg_2, ... ) -> <return type> {
 Example function:
 
 ```nc
-fn hello(int a, int b) -> str {
+fn hello(int a, int b) str {
   a = 2 // Error
   mut int b = b // Creates new scoped variable `b`, let's call it `bscope`.
   b = 2 // This will edit `bscope`, not the argument value `b`
@@ -33,7 +33,7 @@ str hello_world = hello(a, b) // pass in `int a` and `int b` from above
 If a function returns a value, that value must be assigned to a variable, or discarded by assigning to `_`.
 
 ```nc
-fn hello() -> str {
+fn hello() str {
   return "Hello, world!"
 }
 

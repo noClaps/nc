@@ -15,7 +15,7 @@ test "tuple definition" {
 You can use this to return multiple values from a function, for example:
 
 ```nc
-fn my_func(int a, int b) -> (int, int) {
+fn my_func(int a, int b) (int, int) {
   int c = a + b
   int d = a - b
 

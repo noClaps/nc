@@ -6,7 +6,7 @@ Interfaces allow you to declare functions and provide guarantees that any type t
 
 ```nc
 interface ToStr<type T> {
-  fn to_str(T val) -> str
+  fn to_str(T val) str
 }
 ```
 
@@ -19,7 +19,7 @@ struct Complex {
 }
 
 impl ToStr<Complex> {
-  fn to_str(Complex val) -> str {
+  fn to_str(Complex val) str {
     return "({val.real})+({val.imag})i"
   }
 }
@@ -38,12 +38,12 @@ You can also use interfaces as type constraints in function generics by using th
 
 ```nc
 impl ToStr<str> {
-  fn to_str(str val) -> str {
+  fn to_str(str val) str {
     return val
   }
 }
 
-fn join<type T; impl ToStr<T>>(T[] args) -> str {
+fn join<type T; impl ToStr<T>>(T[] args) str {
   mut str output = ""
   for i in args {
     output = output <> ToStr.to_str(args[i])
@@ -60,16 +60,16 @@ Interfaces can have multiple type parameters:
 
 ```nc
 interface Add<type Lhs, type Rhs, type Output> {
-  fn add(Lhs lhs, Rhs rhs) -> Output
+  fn add(Lhs lhs, Rhs rhs) Output
 }
 
 impl Add<int, int, int> {
-  fn add(int lhs, int rhs) -> int {
+  fn add(int lhs, int rhs) int {
     return lhs + rhs
   }
 }
 
-fn sum<type T; impl Add<T,T,T>>(T[] args) -> T {
+fn sum<type T; impl Add<T,T,T>>(T[] args) T {
   // ...
 }
 
@@ -78,13 +78,13 @@ test "multiple generic function with single type param" {
 }
 ```
 
-The type signature `fn sum<type T; impl Add<T,T,T>>(T[] args) -> T` means that the 3 type parameters of the `Add` interface are all the same type, and only one type needs to be declared when calling the function. If you wanted them to be different types, you could declare them as such:
+The type signature `fn sum<type T; impl Add<T,T,T>>(T[] args) T` means that the 3 type parameters of the `Add` interface are all the same type, and only one type needs to be declared when calling the function. If you wanted them to be different types, you could declare them as such:
 
 ```nc
 fn sum<
   type Lhs, type Rhs, type Out;
   impl Add<Lhs,Rhs,Out>
->(Lhs[] lhs, Rhs[] rhs) -> Out[] {
+>(Lhs[] lhs, Rhs[] rhs) Out[] {
   mut Out[] outputs = []
   for i in lhs {
     outputs = outputs <> [Add.add(lhs[i], rhs[i])]
@@ -101,13 +101,13 @@ Anything before the `;` in the generic specifies the parameters you need to spec
 
 ```nc
 interface Add<type L, type R, type O> {
-  fn add(L lhs, R rhs) -> O
+  fn add(L lhs, R rhs) O
 }
 
 fn sum<
   type L, type R, type O;
   impl Add<L, R, O>, impl Add<R, L, O> // enforcing commutativity
->(L[] lhs, R[] rhs) -> O { ... }
+>(L[] lhs, R[] rhs) O { ... }
 ```
 
 Interface constraints can be used anywhere [generics](../../generics/) can be used.

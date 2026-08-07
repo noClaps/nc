@@ -15,7 +15,7 @@ enum Status {
 You can access enum members with `<enum>.<member>`. You can then use this in your code:
 
 ```nc
-fn check_status(Status st) -> str {
+fn check_status(Status st) str {
   if st {
     Status.Pending -> { return "pending" }
     Status.Complete -> { return "complete" }
@@ -23,7 +23,7 @@ fn check_status(Status st) -> str {
   }
 }
 
-fn did_fail(Status st) -> bool {
+fn did_fail(Status st) bool {
     return st == Status.Failed
 }
 
@@ -108,7 +108,7 @@ enum Node {
 You can get these values out by pattern matching on the type:
 
 ```nc
-fn render(Node node) -> str {
+fn render(Node node) str {
   return if node {
     Node.Root(nodes) -> {
       mut str out = ""
@@ -118,7 +118,7 @@ fn render(Node node) -> str {
       out
     }
     Node.Doctype -> { "<!doctype html>" }
-    Node.Element(el) -> { render_el(el) } // fn render_el(Element el) -> str
+    Node.Element(el) -> { render_el(el) } // fn render_el(Element el) str
     Node.Comment(comment) -> { "<!--" <> comment <> "-->" }
     Node.Text(text) -> { text }
   }

@@ -13,7 +13,7 @@ Errors are just strings, but with the special property that they can't be constr
 ```nc
 import { "std/int" as int }
 
-fn add_throws(int a, int b) -> int! {
+fn add_throws(int a, int b) int! {
   if {
     a > int.MAX - b -> { throw "This addition will overflow" }
     _ -> { return a + b }
