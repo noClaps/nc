@@ -154,57 +154,6 @@ Bit arithmetic will only be allowed for integers.
 !6 == -7
 ```
 
-## Pipes
-
-Similar to functional programming, we can use a `|>` pipe operator to pass values from one function to the next. This will automatically fill in the first value of the receiving function with the value being passed into it. For example, something like this:
-
-```nc
-fn square(int[] numbers) int[] {
-  mut int[] numbers = numbers
-
-  for i in numbers {
-    numbers[i] = numbers[i] ** 2
-  }
-
-  return numbers
-}
-
-fn add_to_all(int[] numbers, int adding) int[] {
-  mut int[] numbers = numbers
-
-  for i in numbers {
-    numbers[i] = numbers[i] + adding
-  }
-
-  return numbers
-}
-
-mut int[] numbers = [1, 2, 3, 4, 5]
-numbers = square(numbers) // [1, 4, 9, 16, 25]
-numbers = add_to_all(numbers, 5) // [6, 10, 15, 21, 30]
-```
-
-can be turned into a pipeline, like so:
-
-```nc
-// Same function definitions as above
-
-int[] numbers = [1, 2, 3, 4, 5]
-                  |> square()
-                  |> add_to_all(5)
-```
-
-While this may seem pointless for a simple case like this, it becomes incredibly helpful for situations where a piece of data needs to be passed around a lot. For example:
-
-```nc
-// Some data to be transformed
-DataStruct[] new_data = data
-                         |> map(some_fn)
-                         |> filter(some_filter)
-                         |> sort(some_sort)
-                         |> take(10) // Take the first 10 values
-```
-
 ## Inclusion
 
 The `in` keyword acts as the inclusion operator, used for checking if a value is included in a container value. You can check for:
