@@ -51,7 +51,7 @@ The `catch` keyword captures the error value and stores it in a variable, `err` 
 
   ```nc
   int sum = add_throws(1, 2) catch _ {
-    0
+    break 0
   }
   ```
 
