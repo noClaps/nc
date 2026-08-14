@@ -28,7 +28,9 @@ uint my_num = 1 // cannot be negative
 uint my_num = 1u // can also use the `u` suffix
 ```
 
-### Hexadecimal and Octal
+### Binary, Hexadecimal and Octal
+
+Binary numbers need to be prefixed with `0b`, for example, `0b1011`.
 
 Hexadecimal numbers need to be prefixed with `0x`, for example, `0xFF`. The part after the `0x` is case-insensitive.
 
