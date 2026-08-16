@@ -8,4 +8,7 @@ treelight:
 	@cd treelight && cargo build --release
 
 highlight: treelight hugo-build
-	@find public -name '*.html' | xargs -I{} perl scripts/codeblocks.pl {} ./treelight/target/release/treelight
+	@for file in $$(find public -name '*.html'); do \
+		perl scripts/codeblocks.pl "$$file" ./treelight/target/release/treelight & \
+	done; \
+	wait
