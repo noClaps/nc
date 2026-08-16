@@ -24,10 +24,14 @@ The fallback code block can also be used to provide a default value:
 
 ```nc
 fn opt_set_default(int? opt, int default) int {
+  // this will set `out` to be the value of `default` if `opt` is not set
+  int out = opt else default
+
+  // if you'd like to do more, you can use a block with the `break` keyword to set the value
   int out = opt else {
-    // this will set `out` to be the value of `default` if `opt` is not set
     break default
   }
+
   return out
 }
 

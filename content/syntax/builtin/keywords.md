@@ -12,6 +12,7 @@ title: Keywords
 - `error`: This is a builtin type for [errors](../../errors).
 - `throw`: This is a keyword that is used to throw an error. See [errors](../../errors) for details.
 - `catch`: This is a keyword that allows you to capture an error thrown by a function. See [errors](../../errors) for details.
+- `try`: This is a keyword that provides syntax sugar for `catch err { throw err }`. See [errors](../../errors) for details.
 
 ## Functions
 

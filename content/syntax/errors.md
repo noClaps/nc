@@ -47,6 +47,14 @@ The `catch` keyword captures the error value and stores it in a variable, `err` 
 
   This means you now have to mark the function you're currently in as throwing as well, as it could return an error as well. If you're in the global scope, this will print the error to `stderr` and exit the program with an error code of `1`.
 
+  A simpler way to write this is using the `try` keyword:
+
+  ```nc
+  int sum = try add_throws(1, 2)
+  ```
+
+  which is equivalent to the above `catch err { throw err }` form.
+
 - You can provide a fallback value:
 
   ```nc
