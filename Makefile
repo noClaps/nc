@@ -9,6 +9,6 @@ treelight:
 
 highlight: treelight hugo-build
 	@for file in $$(find public -name '*.html'); do \
-		perl scripts/codeblocks.pl "$$file" ./treelight/target/release/treelight & \
+		(./treelight/target/release/treelight "$$file" &); \
 	done; \
 	wait

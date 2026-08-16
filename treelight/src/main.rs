@@ -1,10 +1,21 @@
-use std::io::{self, Write, stdin};
+use std::{env, fs, io::Write};
 
 use tree_sitter_highlight::{HighlightConfiguration, Highlighter, HtmlRenderer};
 
 fn main() {
-    let code = io::read_to_string(stdin()).unwrap();
-    println!("{}", highlight(code));
+    let file = env::args().nth(1).unwrap();
+    let html = fs::read_to_string(&file).unwrap();
+    let mut out = html.clone();
+    for (idx, _) in html.match_indices("<code data-language=nc>") {
+        let idx = idx + "<code data-language=nc>".len();
+        let end_idx = idx + html[idx..].find("</code>").unwrap();
+        let code = &html[idx..end_idx];
+        out = out.replace(
+            &format!("<code data-language=nc>{code}</code>"),
+            &format!("<code data-language=nc>{}</code>", highlight(code)),
+        );
+    }
+    fs::write(&file, &out).unwrap();
 }
 
 const CAPTURES: [&str; 28] = [
@@ -38,7 +49,7 @@ const CAPTURES: [&str; 28] = [
     "variable",
 ];
 
-fn highlight(code: String) -> String {
+fn highlight(code: &str) -> String {
     let mut config = HighlightConfiguration::new(
         tree_sitter_nc::LANGUAGE.into(),
         "nc",
