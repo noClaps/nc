@@ -97,6 +97,24 @@ if {
 // Small number
 ```
 
+## Multiple matches
+
+You can have multiple matches go to the same branch by using a comma separated list:
+
+```nc
+uint num = 5
+
+if num {
+  0, 1, 2, 3, 4, 5 -> { @print("Small number") }
+  6, 7, 8, 9, 10 -> { @print("Medium number") }
+  _ -> { @print("Large number") }
+}
+
+// output: Small number
+```
+
+If any of the values in the list match, the block will execute.
+
 ## Types
 
 Each type has a different pattern matching behavior.
