@@ -78,7 +78,7 @@ int[] array = [1, 2, 3]
 bool b = true
 @println(true) // output: true
 
-byte b = b'a'
+byte b = 97
 @println(b) // output: 97
 
 enum Node {

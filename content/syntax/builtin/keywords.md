@@ -22,10 +22,10 @@ title: Keywords
 ## Types
 
 - `bool`: This is a builtin type for [booleans](../../types/boolean).
-- `byte`: This is a builtin type for [bytes](../../types/byte).
+- `byte`: This is a builtin type for [bytes](../../types/numeric#byte).
 - `char`: This is a builtin type for [characters](../../types/character).
 - `enum`: This is a keyword for defining [enums](../../types/enum).
-- `int`, `uint`: These are builtin types for [integers](../../types/numeric#integer).
+- `int`, `uint`: These are builtin types for [signed integers](../../types/numeric#int) and [unsigned integers](../../types/numeric#uint).
 - `float`: This is a builtin type for [floating point numbers](../../types/numeric#float).
 - `str`: This is a builtin type for [strings](../../types/string).
 - `struct`: This is a keyword for defining [structs](../../types/struct).
