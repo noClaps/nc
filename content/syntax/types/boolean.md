@@ -13,7 +13,7 @@ This makes a boolean effectively an enum:
 
 ```nc
 enum bool {
-  true,
+  true
   false
 }
 ```

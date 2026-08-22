@@ -194,7 +194,7 @@ Enums are exhaustive as their members are exhaustive.
 
 ```nc
 enum State {
-  Alive,
+  Alive
   Dead
 }
 
@@ -209,8 +209,8 @@ If an enum member holds a value, you can use that value from the branch:
 
 ```nc
 enum Tree {
-  Left(int),
-  Right(Tree),
+  Left(int)
+  Right(Tree)
 }
 
 Tree tree = Tree.Left(2)

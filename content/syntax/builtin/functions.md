@@ -82,10 +82,10 @@ byte b = b'a'
 @println(b) // output: 97
 
 enum Node {
-  Root(Node[]),
-  Doctype,
-  Element(Element),
-  Comment(str),
+  Root(Node[])
+  Doctype
+  Element(Element)
+  Comment(str)
   Text(str)
 }
 @println(Node.Comment("hello")) // output: Node.Comment("hello")

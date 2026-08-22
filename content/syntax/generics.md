@@ -35,8 +35,8 @@ Adding type parameters to enums allows you to use them as the types inside enum 
 
 ```nc
 enum Result<type T, type E> {
-  Ok(T),
-  Err(E),
+  Ok(T)
+  Err(E)
 }
 ```
 
@@ -83,8 +83,8 @@ struct Data<type T> {
 }
 
 enum Result<type T, type E> {
-  Ok(T),
-  Err(E),
+  Ok(T)
+  Err(E)
 }
 
 Result<Data<str>, str> val = Result.Ok(Data<str>{.data = "hello"})
