@@ -33,7 +33,6 @@ title: Keywords
 - `type`: This is a keyword for defining [types](../../types/type).
 - `void`: This is a builtin [empty type](../../types/void).
 - `mut`: This keyword allows a value to be [mutable](../../variables). It can be used with any type.
-- `as`: This keyword allows a value to be [cast](../../types/type#type-casting) into another type.
 
 ### Values
 

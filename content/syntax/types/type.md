@@ -20,18 +20,3 @@ some_func(cst) // error: expected `str`, found `CustomStringType`
 ```
 
 Note that you can use the syntax of the underlying type to create the variable. In the example above, `cst` was initialised using the same `"string"` syntax as if it were a string, but it cannot be used in the same place that a string can.
-
-## Type casting
-
-Creating custom types can create situations where the custom type cannot be used with your existing code, or the standard library. In cases like this, you can use the `as` keyword to cast your variable to another type, only if the underlying types are equivalent.
-
-```nc
-type CustomStr = str
-
-fn to_str(CustomStr cs) str {
-  return cs as str
-}
-
-CustomStr cs = "abc"
-str s = to_str(cs)
-```

@@ -71,13 +71,13 @@ test "fixed-size arrays" {
 }
 ```
 
-Fixed-size arrays can be cast into normal dynamically sized arrays using the `as` keyword. However, the reverse is not true, even if the dynamic array has the same size as the fixed one you're trying to convert to.
+Fixed-size arrays can be cast into normal dynamically sized arrays using the [`@as` builtin function](../../builtin/functions#as). However, the reverse is not true, even if the dynamic array has the same size as the fixed one you're trying to convert to.
 
 ```nc
 int[5] fixed_array = [1, 2, 3, 4, 5]
-int[] dyn_array = fixed_array as int[]
+int[] dyn_array = @as(int[], fixed_array)
 
-int[5] fixed_array = dyn_array as int[5] // error: cannot convert dynamic array to fixed array
+int[5] fixed_array = @as(int[5], dyn_array) // error: cannot convert dynamic array to fixed array
 ```
 
 Fixed-size arrays can be concatenated together to produce another fixed-size array of the combined size.

@@ -243,8 +243,8 @@ Structs can be matched by their fields.
 
 ```nc
 struct Person {
-  str name,
-  int age,
+  str name
+  int age
 }
 
 Person p = Person{.name = "Nathan", .age = 23}
