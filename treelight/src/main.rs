@@ -18,9 +18,10 @@ fn main() {
     fs::write(&file, &out).unwrap();
 }
 
-const CAPTURES: [&str; 28] = [
+const CAPTURES: [&str; 29] = [
     "attribute",
     "boolean",
+    "character",
     "comment",
     "constant",
     "constructor",

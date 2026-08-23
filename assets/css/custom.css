@@ -4,6 +4,7 @@
         color: #63b268;
     }
     .ts-boolean,
+    .ts-character,
     .ts-link_text,
     .ts-number {
         color: #ff732e;
