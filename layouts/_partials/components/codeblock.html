@@ -22,7 +22,7 @@
 <div>{{- highlight $content $lang $options -}}</div>
 {{- else if eq $lang "nc" -}}
 <div>
-    <pre><code data-language="nc">{{ $content | safeHTML }}</code></pre>
+    <pre><code data-language="nc">{{ $content }}</code></pre>
 </div>
 {{- else -}}
 <div>

@@ -4,7 +4,13 @@ use tree_sitter_highlight::{HighlightConfiguration, Highlighter, HtmlRenderer};
 
 fn main() {
     let file = env::args().nth(1).unwrap();
-    let html = fs::read_to_string(&file).unwrap();
+    let html = fs::read_to_string(&file)
+        .unwrap()
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&#34;", "\"")
+        .replace("&#39;", "'")
+        .replace("&#43;", "&");
     let mut out = html.clone();
     for (idx, _) in html.match_indices("<code data-language=nc>") {
         let idx = idx + "<code data-language=nc>".len();

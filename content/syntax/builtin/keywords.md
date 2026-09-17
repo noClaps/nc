@@ -29,7 +29,6 @@ title: Keywords
 - `float`: This is a builtin type for [floating point numbers](../../types/numeric#float).
 - `str`: This is a builtin type for [strings](../../types/string).
 - `struct`: This is a keyword for defining [structs](../../types/struct).
-- `interface`, `impl`: These are keywords for defining and implementing [interfaces](../../types/interface).
 - `type`: This is a keyword for defining [types](../../types/type).
 - `void`: This is a builtin [empty type](../../types/void).
 - `mut`: This keyword allows a value to be [mutable](../../variables). It can be used with any type.
