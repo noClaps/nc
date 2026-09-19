@@ -124,7 +124,7 @@ Each type has a different pattern matching behavior.
 You can match a boolean with its `true` and `false` values.
 
 ```nc
-is_above_18 = true
+bool is_above_18 = true
 
 if is_above_18 {
   true -> { @print("Approved") }
