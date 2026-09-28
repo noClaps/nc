@@ -15,7 +15,7 @@ menu:
       weight: 2
       url: https://arbor.klado.dev/nclang
       params:
-        icon: git
+        icon: code
     - name: Discord
       weight: 3
       url: https://discord.gg/RPC6awuu6N
