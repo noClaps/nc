@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Static site generator for the NC language documentation.
+"""Static site generator for the NC language design specification.
 
 Uses `blackrock` to parse YAML frontmatter and render Markdown to HTML
-fragments, producing plain HTML and CSS with no JavaScript and no external
-resources.
+fragments, then outputs static HTML, CSS, minimal progressive-enhancement JS,
+and a local search index with zero external resources.
 """
 
 from __future__ import annotations
@@ -16,7 +16,6 @@ import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterable
 
 ROOT = Path(__file__).resolve().parent
 CONTENT_DIR = ROOT / "content"
@@ -25,9 +24,9 @@ TEMPLATE_PATH = ROOT / "templates" / "page.html"
 OUTPUT_DIR = ROOT / "public"
 BASE_URL = "https://nc.klado.dev"
 
-CALLOUT_ICONS = {
+CALLOUT_ICONS: dict[str, str] = {
     "note": (
-        '<svg class="callout-icon" viewBox="0 0 16 16" width="15" height="15" '
+        '<svg class="callout-icon" viewBox="0 0 16 16" width="16" height="16" '
         'fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
         '<circle cx="8" cy="8" r="6.5"></circle>'
         '<line x1="8" y1="7" x2="8" y2="11.2" stroke-linecap="round"></line>'
@@ -35,7 +34,7 @@ CALLOUT_ICONS = {
         "</svg>"
     ),
     "caution": (
-        '<svg class="callout-icon" viewBox="0 0 16 16" width="15" height="15" '
+        '<svg class="callout-icon" viewBox="0 0 16 16" width="16" height="16" '
         'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">'
         '<path d="M8 1.8 14.4 13.5H1.6Z"></path>'
         '<line x1="8" y1="6.2" x2="8" y2="9.6" stroke-linecap="round"></line>'
@@ -44,6 +43,45 @@ CALLOUT_ICONS = {
     ),
 }
 CALLOUT_ICONS["warning"] = CALLOUT_ICONS["caution"]
+
+CHEVRON_ICON = (
+    '<svg class="nav-chevron" viewBox="0 0 16 16" width="14" height="14" '
+    'fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" '
+    'stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M6 3.75 10.25 8 6 12.25"></path>'
+    "</svg>"
+)
+
+TYPE_BADGES: dict[str, str] = {
+    "array": "T[]",
+    "boolean": "bool",
+    "character": "char",
+    "enum": "enum",
+    "map": "[K]V",
+    "numeric": "int · float",
+    "string": "str",
+    "struct": "struct",
+    "tuple": "(T, U)",
+    "type": "type",
+    "void": "void",
+}
+
+HERO_CODE_EXAMPLE = """\
+// Optionals, errors, and pattern matching
+fn divide(int a, int? b) int! {
+  int denom = b else { throw "missing divisor" }
+
+  if denom {
+    0 -> { throw "division by zero" }
+    _ -> { return a / denom }
+  }
+}
+
+test "safe division" {
+  int value = try divide(42, 6)
+  assert value == 7
+  @println("42 / 6 = {value}")
+}"""
 
 
 @dataclass
@@ -54,6 +92,7 @@ class DocNode:
     source: Path | None
     weight: int | None = None
     body_html: str = ""
+    plain_text: str = ""
     description: str = ""
     headings: list[tuple[int, str, str]] = field(default_factory=list)
     children: list[DocNode] = field(default_factory=list)
@@ -91,18 +130,88 @@ def parse_metadata(path: Path) -> dict:
 
 
 def strip_tags(fragment: str) -> str:
-    text = re.sub(r"<[^>]+>", "", fragment)
-    return html.unescape(re.sub(r"\s+", " ", text)).strip()
+    # Insert space only for block-level boundaries so inline <code> stays tight with punctuation.
+    text = re.sub(r"</?(?:p|div|li|ul|ol|h[1-6]|tr|td|th|br|pre|blockquote)\b[^>]*>", " ", fragment)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
-def first_paragraph_text(fragment: str) -> str:
+def split_sentences(text: str) -> list[str]:
+    """Split prose into sentences while avoiding common abbreviations."""
+    abbrevs = ("e.g.", "i.e.", "etc.", "vs.")
+    protected = text
+    for idx, ab in enumerate(abbrevs):
+        protected = protected.replace(ab, f"__ABBR{idx}__")
+    parts = re.split(r"(?<=[.!?])\s+", protected)
+    restored: list[str] = []
+    for part in parts:
+        s = part
+        for idx, ab in enumerate(abbrevs):
+            s = s.replace(f"__ABBR{idx}__", ab)
+        s = s.strip()
+        if s:
+            restored.append(s)
+    return restored
+
+
+def extract_summary(
+    fragment: str,
+    headings: list[tuple[int, str, str]],
+    max_len: int = 158,
+) -> str:
+    """Produce a clean, complete 1-line summary from page prose or headings."""
     match = re.search(r"<p>(.*?)</p>", fragment, flags=re.DOTALL)
-    if not match:
-        return ""
-    text = strip_tags(match.group(1))
-    if len(text) > 160:
-        text = text[:157].rsplit(" ", 1)[0] + "..."
-    return text
+    if match:
+        raw = strip_tags(match.group(1))
+        if raw:
+            sentences = split_sentences(raw)
+            # Drop trailing lead-in sentences like "For example:" or "It begins with...:"
+            clean_sentences = [
+                s for s in sentences
+                if not re.match(r"^(For example|Example)[:.]?$", s, flags=re.I)
+            ]
+            if not clean_sentences:
+                clean_sentences = sentences
+
+            chosen = clean_sentences[0]
+            # If first sentence is short and a second complete sentence fits, include it.
+            if (
+                len(clean_sentences) > 1
+                and len(chosen) < 65
+                and not clean_sentences[1].endswith(":")
+                and len(chosen) + 1 + len(clean_sentences[1]) <= max_len
+            ):
+                chosen = f"{chosen} {clean_sentences[1]}"
+
+            # Turn a dangling lead-in colon into a period for clean card copy.
+            if chosen.endswith(":"):
+                chosen = chosen[:-1].rstrip() + "."
+            elif chosen[-1] not in ".!?":
+                chosen += "."
+
+            if len(chosen) > max_len:
+                cut = chosen[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:—- ")
+                chosen = cut + "…"
+            return chosen
+
+    # Fallback for reference pages without an intro paragraph (e.g. Keywords).
+    h2_labels = [label for lvl, _, label in headings if lvl == 2]
+    if h2_labels:
+        items = [lbl.lower() for lbl in h2_labels]
+        if len(items) == 1:
+            joined = items[0]
+        elif len(items) == 2:
+            joined = f"{items[0]} and {items[1]}"
+        else:
+            joined = ", ".join(items[:-1]) + f", and {items[-1]}"
+        summary = f"Reference for {joined}."
+        if len(summary) > max_len:
+            cut = summary[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,; ")
+            summary = cut + "…"
+        return summary
+
+    return ""
 
 
 def process_content(fragment: str) -> tuple[str, list[tuple[int, str, str]]]:
@@ -129,7 +238,6 @@ def process_content(fragment: str) -> tuple[str, list[tuple[int, str, str]]]:
         flags=re.DOTALL,
     )
 
-    # Inject small crisp inline SVG icons into callout titles.
     def replace_callout(match: re.Match[str]) -> str:
         ctype = match.group(1)
         title = match.group(2)
@@ -146,9 +254,31 @@ def process_content(fragment: str) -> tuple[str, list[tuple[int, str, str]]]:
         flags=re.DOTALL,
     )
 
+    # Wrap tables cleanly, avoiding redundant outer <div>s emitted by blackrock.
     fragment = re.sub(
-        r"<table>(.*?)</table>",
+        r"(?:<div>\s*)?<table>(.*?)</table>(?:\s*</div>)?",
         r'<div class="table-wrap"><table>\1</table></div>',
+        fragment,
+        flags=re.DOTALL,
+    )
+
+    # Wrap code blocks so CSS and progressive-enhancement copy controls have a clean frame.
+    def replace_codeblock(match: re.Match[str]) -> str:
+        attrs = match.group(1) or ""
+        inner = match.group(2)
+        lang_match = re.search(r'class="language-([^"]+)"', attrs)
+        if lang_match:
+            lang = html.escape(lang_match.group(1), quote=True)
+            return (
+                f'<div class="code-block" data-lang="{lang}">'
+                f"<pre><code{attrs}>{inner}</code></pre>"
+                f"</div>"
+            )
+        return f'<div class="code-block"><pre><code{attrs}>{inner}</code></pre></div>'
+
+    fragment = re.sub(
+        r"<pre><code([^>]*)>(.*?)</code></pre>",
+        replace_codeblock,
         fragment,
         flags=re.DOTALL,
     )
@@ -174,11 +304,13 @@ def build_tree(directory: Path, url_prefix: str = "", parent: DocNode | None = N
     node_url = (url_prefix + "/") if has_body else None
 
     body_html = ""
+    plain_text = ""
     headings: list[tuple[int, str, str]] = []
     description = ""
     if has_body:
         body_html, headings = process_content(rendered)
-        description = first_paragraph_text(rendered)
+        plain_text = strip_tags(rendered)
+        description = extract_summary(rendered, headings)
 
     node = DocNode(
         slug=slug,
@@ -187,6 +319,7 @@ def build_tree(directory: Path, url_prefix: str = "", parent: DocNode | None = N
         source=index_md if index_md.exists() else None,
         weight=weight if isinstance(weight, int) else None,
         body_html=body_html,
+        plain_text=plain_text,
         description=description,
         headings=headings,
         parent=parent,
@@ -206,7 +339,8 @@ def build_tree(directory: Path, url_prefix: str = "", parent: DocNode | None = N
             p_weight = p_meta.get("weight")
             p_raw = run_blackrock(entry).strip()
             p_html, p_headings = process_content(p_raw)
-            p_desc = first_paragraph_text(p_raw)
+            p_plain = strip_tags(p_raw)
+            p_desc = extract_summary(p_raw, p_headings)
             p_url = f"{url_prefix}/{entry.stem}/"
             node.children.append(
                 DocNode(
@@ -216,6 +350,7 @@ def build_tree(directory: Path, url_prefix: str = "", parent: DocNode | None = N
                     source=entry,
                     weight=p_weight if isinstance(p_weight, int) else None,
                     body_html=p_html,
+                    plain_text=p_plain,
                     description=p_desc,
                     headings=p_headings,
                     parent=node,
@@ -223,20 +358,74 @@ def build_tree(directory: Path, url_prefix: str = "", parent: DocNode | None = N
             )
 
     node.children.sort(key=lambda n: n.sort_key())
+    if not node.is_page and index_md.exists() and not node.children:
+        node.url = url_prefix + "/"
     return node
 
 
-def top_chapters(root: DocNode) -> list[DocNode]:
-    if len(root.children) == 1 and not root.children[0].is_page:
-        return root.children[0].children
-    return root.children
+def partition_children(node: DocNode) -> tuple[list[DocNode], list[DocNode]]:
+    """Return (leaf_pages, grouped_subsections) under a section node in reading order."""
+    singles = [c for c in node.children if not c.children and c.is_page]
+    grouped = [c for c in node.children if c.children]
+    if node.slug == "syntax":
+        preferred = {"types": 0, "functions": 1, "builtin": 2}
+        grouped.sort(key=lambda g: (preferred.get(g.slug, 50), g.sort_key()))
+    return singles, grouped
 
 
-def iter_pages(node: DocNode) -> Iterable[DocNode]:
-    if node.is_page:
-        yield node
-    for child in node.children:
-        yield from iter_pages(child)
+def ordered_section_pages(section: DocNode) -> list[DocNode]:
+    """Recursively return all pages within a section in sidebar reading order."""
+    pages: list[DocNode] = []
+    if section.is_page:
+        pages.append(section)
+    singles, grouped = partition_children(section)
+    pages.extend(singles)
+    for grp in grouped:
+        pages.extend(ordered_section_pages(grp))
+    return pages
+
+
+def ordered_top_sections(root: DocNode) -> list[DocNode]:
+    """Return top-level sections/pages under content/ in header & reading order."""
+    preferred = {"syntax": 0}
+    return sorted(
+        root.children,
+        key=lambda n: (
+            n.weight if n.weight is not None else 9999,
+            preferred.get(n.slug, 50),
+            n.title.lower(),
+        ),
+    )
+
+
+def ordered_doc_pages(root: DocNode) -> list[DocNode]:
+    """Return all documentation pages across every top-level section in reading order."""
+    pages: list[DocNode] = []
+    for section in ordered_top_sections(root):
+        pages.extend(ordered_section_pages(section))
+    return pages
+
+
+def section_entry_url(section: DocNode) -> str | None:
+    """Return the landing URL for a top-level section link in the header."""
+    if section.is_page and section.url:
+        return section.url
+    if section.slug == "syntax":
+        for child in section.children:
+            if child.slug == "variables" and child.url:
+                return child.url
+    pages = ordered_section_pages(section)
+    return pages[0].url if pages else None
+
+
+def top_section_for(root: DocNode, page: DocNode | None) -> DocNode | None:
+    """Return the direct child of root containing page."""
+    if page is None:
+        return None
+    for section in root.children:
+        if is_ancestor(section, page):
+            return section
+    return None
 
 
 def is_ancestor(ancestor: DocNode, target: DocNode | None) -> bool:
@@ -248,135 +437,249 @@ def is_ancestor(ancestor: DocNode, target: DocNode | None) -> bool:
     return False
 
 
+def page_section_name(page: DocNode) -> str:
+    if page.parent is None:
+        return page.title
+    if page.parent.parent is None:
+        return page.title
+    if page.children and page.parent.parent.parent is None:
+        return page.title
+    if page.parent.slug:
+        return page.parent.title
+    return page.title
+
+
+def render_nav_group(grp: DocNode, current: DocNode | None) -> str:
+    """Render a collapsible sidebar group recursively."""
+    sub_pages = ordered_section_pages(grp)
+    is_open = is_ancestor(grp, current) or len(sub_pages) <= 4
+    open_attr = " open" if is_open else ""
+
+    items: list[str] = []
+    if grp.is_page and grp.url:
+        aria = ' aria-current="page"' if grp is current else ""
+        items.append(
+            f'<li><a href="{html.escape(grp.url, quote=True)}"{aria}>'
+            f"{html.escape(grp.title)}</a></li>"
+        )
+    singles, nested = partition_children(grp)
+    for child in singles:
+        if not child.url:
+            continue
+        aria = ' aria-current="page"' if child is current else ""
+        items.append(
+            f'<li><a href="{html.escape(child.url, quote=True)}"{aria}>'
+            f"{html.escape(child.title)}</a></li>"
+        )
+
+    nested_html = "".join(render_nav_group(sub, current) for sub in nested)
+    list_html = f"<ul>{''.join(items)}</ul>" if items else ""
+
+    return (
+        f'<details class="nav-group"{open_attr}>'
+        f"<summary>"
+        f"<span>{html.escape(grp.title)}</span>"
+        f"{CHEVRON_ICON}"
+        f"</summary>"
+        f"{list_html}{nested_html}"
+        f"</details>"
+    )
+
+
 def render_nav_list(root: DocNode, current: DocNode | None) -> str:
-    chapters = top_chapters(root)
-    grouped = [c for c in chapters if c.children]
-    singles = [c for c in chapters if not c.children and c.url]
+    active_section = top_section_for(root, current)
+    sections_html: list[str] = []
 
-    sections: list[str] = []
-
-    for grp in grouped:
-        open_attr = " open" if is_ancestor(grp, current) else ""
-        items: list[str] = []
-        if grp.is_page and grp.url:
-            aria = ' aria-current="page"' if grp is current else ""
-            items.append(
-                f'<li><a href="{html.escape(grp.url, quote=True)}"{aria}>'
-                f"{html.escape(grp.title)}</a></li>"
+    if active_section and active_section.children:
+        singles, grouped = partition_children(active_section)
+        flat_items: list[str] = []
+        if active_section.is_page and active_section.url:
+            aria = ' aria-current="page"' if active_section is current else ""
+            flat_items.append(
+                f'<li><a href="{html.escape(active_section.url, quote=True)}"{aria}>'
+                f"Overview</a></li>"
             )
-        for child in grp.children:
-            if not child.url:
-                continue
-            aria = ' aria-current="page"' if child is current else ""
-            items.append(
-                f'<li><a href="{html.escape(child.url, quote=True)}"{aria}>'
-                f"{html.escape(child.title)}</a></li>"
+        for item in singles:
+            assert item.url is not None
+            aria = ' aria-current="page"' if item is current else ""
+            flat_items.append(
+                f'<li><a href="{html.escape(item.url, quote=True)}"{aria}>'
+                f"{html.escape(item.title)}</a></li>"
             )
-        sections.append(
-            f'<details class="nav-group"{open_attr}>'
-            f"<summary><span>{html.escape(grp.title)}</span></summary>"
-            f"<ul>{''.join(items)}</ul>"
-            f"</details>"
-        )
+        if flat_items:
+            sections_html.append(
+                '<div class="nav-group nav-flat">'
+                f'<div class="nav-heading">{html.escape(active_section.title)}</div>'
+                f"<ul>{''.join(flat_items)}</ul>"
+                "</div>"
+            )
+        for grp in grouped:
+            sections_html.append(render_nav_group(grp, current))
+        return "\n".join(sections_html)
 
-    single_items: list[str] = []
-    for item in singles:
-        assert item.url is not None
-        aria = ' aria-current="page"' if item is current else ""
-        single_items.append(
-            f'<li><a href="{html.escape(item.url, quote=True)}"{aria}>'
-            f"{html.escape(item.title)}</a></li>"
+    # Standalone top-level page (e.g. content/libc/_index.md with no subpages yet):
+    # show top-level sections so the sidebar stays useful.
+    top_items: list[str] = []
+    for section in ordered_top_sections(root):
+        href = section_entry_url(section)
+        if not href:
+            continue
+        aria = ' aria-current="page"' if is_ancestor(section, current) else ""
+        top_items.append(
+            f'<li><a href="{html.escape(href, quote=True)}"{aria}>'
+            f"{html.escape(section.title)}</a></li>"
         )
-
-    sections.append(
+    return (
         '<div class="nav-group nav-flat">'
-        '<div class="nav-heading">Syntax</div>'
-        f"<ul>{''.join(single_items)}</ul>"
+        '<div class="nav-heading">Sections</div>'
+        f"<ul>{''.join(top_items)}</ul>"
         "</div>"
     )
-    return "\n".join(sections)
+
+
+def render_spec_rows(nodes: list[DocNode]) -> str:
+    rows: list[str] = []
+    for node in nodes:
+        if not node.url:
+            continue
+        desc = (
+            f'<span class="spec-row-desc">{html.escape(node.description)}</span>'
+            if node.description
+            else ""
+        )
+        rows.append(
+            f'<li><a class="spec-row" href="{html.escape(node.url, quote=True)}">'
+            f'<span class="spec-row-title">{html.escape(node.title)}</span>'
+            f"{desc}</a></li>"
+        )
+    return "".join(rows)
 
 
 def render_home(root: DocNode) -> str:
-    chapters = top_chapters(root)
-    grouped = [c for c in chapters if c.children]
-    singles = [c for c in chapters if not c.children and c.url]
+    top_sections = ordered_top_sections(root)
+    syntax_section = next((s for s in top_sections if s.slug == "syntax"), None)
+    extra_sections = [s for s in top_sections if s is not syntax_section]
 
-    group_blocks: list[str] = []
-    for grp in grouped:
-        heading = html.escape(grp.title)
-        if len(grp.children) > 4:
-            sub_items = "".join(
-                f'<li><a class="type-link" href="{html.escape(c.url, quote=True)}">'
-                f'<span>{html.escape(c.title)}</span></a></li>'
-                for c in grp.children
-                if c.url
+    sec_num = 1
+    body_blocks: list[str] = []
+
+    if syntax_section:
+        singles, grouped = partition_children(syntax_section)
+        types_group = next((g for g in grouped if g.slug == "types"), None)
+        other_groups = [g for g in grouped if g is not types_group]
+
+        if singles:
+            body_blocks.append(
+                f'  <section id="syntax" class="spec-section">\n'
+                f'    <div class="section-head">\n'
+                f'      <span class="section-num" aria-hidden="true">{sec_num:02d}</span>\n'
+                f"      <h2>{html.escape(syntax_section.title)}</h2>\n"
+                f"    </div>\n"
+                f'    <ul class="spec-list spec-list-two">{render_spec_rows(singles)}</ul>\n'
+                f"  </section>"
             )
-            body = f'<ul class="type-grid">{sub_items}</ul>'
-        else:
-            items: list[str] = []
-            if grp.is_page and grp.url:
-                desc = f'<span class="index-desc">{html.escape(grp.description)}</span>' if grp.description else ""
-                items.append(
-                    f'<li><a class="index-card" href="{html.escape(grp.url, quote=True)}">'
-                    f'<span class="index-card-top"><span>{html.escape(grp.title)}</span>'
-                    f'<span class="row-arrow" aria-hidden="true">&rarr;</span></span>{desc}</a></li>'
-                )
-            for c in grp.children:
+            sec_num += 1
+
+        if types_group:
+            type_rows: list[str] = []
+            for c in types_group.children:
                 if not c.url:
                     continue
-                desc = f'<span class="index-desc">{html.escape(c.description)}</span>' if c.description else ""
-                items.append(
-                    f'<li><a class="index-card" href="{html.escape(c.url, quote=True)}">'
-                    f'<span class="index-card-top"><span>{html.escape(c.title)}</span>'
-                    f'<span class="row-arrow" aria-hidden="true">&rarr;</span></span>{desc}</a></li>'
+                sigil = TYPE_BADGES.get(c.slug, "")
+                sigil_html = (
+                    f'<code class="type-sigil">{html.escape(sigil)}</code>'
+                    if sigil
+                    else '<span class="type-sigil"></span>'
                 )
-            body = f'<ul class="index-cards index-cards-stack">{"".join(items)}</ul>'
+                desc = (
+                    f'<span class="type-row-desc">{html.escape(c.description)}</span>'
+                    if c.description
+                    else ""
+                )
+                type_rows.append(
+                    f'<li><a class="type-row" href="{html.escape(c.url, quote=True)}">'
+                    f'<span class="type-row-name">{html.escape(c.title)}</span>'
+                    f"{sigil_html}"
+                    f"{desc}</a></li>"
+                )
+            body_blocks.append(
+                f'  <section id="types" class="spec-section">\n'
+                f'    <div class="section-head">\n'
+                f'      <span class="section-num" aria-hidden="true">{sec_num:02d}</span>\n'
+                f"      <h2>{html.escape(types_group.title)}</h2>\n"
+                f"    </div>\n"
+                f'    <ul class="type-directory">{"".join(type_rows)}</ul>\n'
+                f"  </section>"
+            )
+            sec_num += 1
 
-        group_blocks.append(
-            f'<section class="index-section">'
-            f"<h2>{heading}</h2>"
-            f"{body}"
-            f"</section>"
-        )
+        if other_groups:
+            split_blocks: list[str] = []
+            for grp in other_groups:
+                grp_pages = ordered_section_pages(grp)
+                split_blocks.append(
+                    f'<section class="spec-section">'
+                    f'<div class="section-head">'
+                    f'<span class="section-num" aria-hidden="true">{sec_num:02d}</span>'
+                    f"<h2>{html.escape(grp.title)}</h2>"
+                    f"</div>"
+                    f'<ul class="spec-list">{render_spec_rows(grp_pages)}</ul>'
+                    f"</section>"
+                )
+                sec_num += 1
+            body_blocks.append(
+                f'  <div class="home-split-grid">\n    {"".join(split_blocks)}\n  </div>'
+            )
 
-    syntax_items_list: list[str] = []
-    for c in singles:
-        if not c.url:
+    for extra in extra_sections:
+        extra_pages = ordered_section_pages(extra)
+        if not extra_pages:
             continue
-        desc = f'<span class="index-desc">{html.escape(c.description)}</span>' if c.description else ""
-        syntax_items_list.append(
-            f'<li><a class="index-card" href="{html.escape(c.url, quote=True)}">'
-            f'<span class="index-card-top"><span>{html.escape(c.title)}</span>'
-            f'<span class="row-arrow" aria-hidden="true">&rarr;</span></span>{desc}</a></li>'
+        list_cls = "spec-list spec-list-two" if len(extra_pages) >= 4 else "spec-list"
+        body_blocks.append(
+            f'  <section id="{html.escape(extra.slug, quote=True)}" class="spec-section">\n'
+            f'    <div class="section-head">\n'
+            f'      <span class="section-num" aria-hidden="true">{sec_num:02d}</span>\n'
+            f"      <h2>{html.escape(extra.title)}</h2>\n"
+            f"    </div>\n"
+            f'    <ul class="{list_cls}">{render_spec_rows(extra_pages)}</ul>\n'
+            f"  </section>"
         )
-    syntax_items = "".join(syntax_items_list)
+        sec_num += 1
+
+    cta_href = (
+        section_entry_url(syntax_section)
+        if syntax_section
+        else (section_entry_url(top_sections[0]) if top_sections else "/")
+    ) or "/"
+    escaped_example = html.escape(HERO_CODE_EXAMPLE)
+    sections_rendered = "\n\n".join(body_blocks)
 
     return f"""\
 <div class="home">
-  <section class="home-intro">
-    <div class="home-title-row">
-      <img src="/favicon.svg" alt="" width="44" height="50">
-      <div>
-        <h1>NC</h1>
-        <p class="home-kicker">Language design specification</p>
+  <section class="home-masthead">
+    <div class="masthead-copy">
+      <div class="masthead-brand">
+        <span class="nc-logo nc-logo-hero" aria-hidden="true"><img class="logo-for-light" src="/logo-light.svg" alt="" width="40" height="45"><img class="logo-for-dark" src="/logo-dark.svg" alt="" width="40" height="45"></span>
+        <div>
+          <h1>NC</h1>
+          <p class="masthead-sub">Language design specification</p>
+        </div>
+      </div>
+      <div class="home-desc">
+        {root.body_html}
+      </div>
+      <div class="masthead-cta">
+        <a class="cta-link" href="{html.escape(cta_href, quote=True)}">Read the specification <span class="cta-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-    <div class="home-desc">
-      {root.body_html}
+
+    <div class="masthead-specimen">
+      <div class="code-block" data-lang="nc"><pre><code class="language-nc">{escaped_example}</code></pre></div>
     </div>
   </section>
 
-  <div class="home-grid">
-    <section class="index-section">
-      <h2>Syntax</h2>
-      <ul class="index-cards index-cards-three">{syntax_items}</ul>
-    </section>
-
-    <div class="home-side-col">
-      {"".join(group_blocks)}
-    </div>
-  </div>
+{sections_rendered}
 </div>"""
 
 
@@ -407,7 +710,7 @@ def render_doc(
         else:
             crumbs.append(f"<span>{html.escape(crumb.title)}</span>")
 
-    # Right sticky TOC rail (wide screens) + inline strip (medium/narrow screens)
+    # Right sticky TOC rail (wide screens) + inline collapsible strip (medium/narrow screens)
     inline_toc_html = ""
     rail_toc_html = ""
     if page.headings:
@@ -418,7 +721,7 @@ def render_doc(
         rail_toc_html = (
             '<aside class="toc-rail" aria-label="On this page">'
             '<div class="toc-rail-sticky">'
-            '<div class="nav-heading">On this page</div>'
+            '<div class="toc-heading">On this page</div>'
             f"<ul>{rail_items}</ul>"
             "</div></aside>"
         )
@@ -436,19 +739,21 @@ def render_doc(
                 "</nav>"
             )
 
-    # Tactile prev / next pagination cards
+    # Prev / Next pagination cards
     pager_parts: list[str] = []
     if prev_page and prev_page.url:
+        prev_sec = html.escape(page_section_name(prev_page))
         pager_parts.append(
             f'<a class="pager-card pager-prev" href="{html.escape(prev_page.url, quote=True)}">'
-            f'<span class="pager-dir">&larr; Previous</span>'
+            f'<span class="pager-dir">&larr; Previous &middot; {prev_sec}</span>'
             f'<span class="pager-title">{html.escape(prev_page.title)}</span>'
             f"</a>"
         )
     if next_page and next_page.url:
+        next_sec = html.escape(page_section_name(next_page))
         pager_parts.append(
             f'<a class="pager-card pager-next" href="{html.escape(next_page.url, quote=True)}">'
-            f'<span class="pager-dir">Next &rarr;</span>'
+            f'<span class="pager-dir">{next_sec} &middot; Next &rarr;</span>'
             f'<span class="pager-title">{html.escape(next_page.title)}</span>'
             f"</a>"
         )
@@ -465,7 +770,17 @@ def render_doc(
 <div class="{layout_cls}">
   <aside class="doc-sidebar" aria-label="Documentation">
     <details class="mobile-nav">
-      <summary><span>Navigation</span></summary>
+      <summary>
+        <span class="mobile-nav-title">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="2.5" y1="4.5" x2="13.5" y2="4.5"></line>
+            <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+            <line x1="2.5" y1="11.5" x2="13.5" y2="11.5"></line>
+          </svg>
+          <span>Documentation Menu</span>
+        </span>
+        {CHEVRON_ICON}
+      </summary>
       <nav class="sidebar-inner">{nav_html}</nav>
     </details>
     <nav class="desktop-nav sidebar-inner">{nav_html}</nav>
@@ -485,6 +800,58 @@ def render_doc(
 
   {rail_toc_html}
 </div>"""
+
+
+def render_header_nav(root: DocNode, current: DocNode | None) -> str:
+    parts: list[str] = []
+    for section in ordered_top_sections(root):
+        href = section_entry_url(section)
+        if not href:
+            continue
+        cls = ' class="is-active"' if is_ancestor(section, current) else ""
+        parts.append(
+            f'<a href="{html.escape(href, quote=True)}"{cls}>'
+            f"{html.escape(section.title)}</a>"
+        )
+    return "".join(parts)
+
+
+def generate_logo_variants() -> None:
+    """Emit explicit light/dark logo SVGs from favicon.svg so manual theme toggle matches."""
+    src = STATIC_DIR / "favicon.svg"
+    if not src.exists():
+        return
+    svg = src.read_text(encoding="utf-8")
+    style_pattern = re.compile(r"<style>.*?</style>", flags=re.DOTALL)
+    light_svg = style_pattern.sub(
+        "<style>.nc-lettering { fill: #1d292f; }</style>", svg, count=1
+    )
+    dark_svg = style_pattern.sub(
+        "<style>.nc-lettering { fill: #eef4f5; }</style>", svg, count=1
+    )
+    (OUTPUT_DIR / "logo-light.svg").write_text(light_svg, encoding="utf-8")
+    (OUTPUT_DIR / "logo-dark.svg").write_text(dark_svg, encoding="utf-8")
+
+
+def write_search_index(doc_pages: list[DocNode]) -> None:
+    entries: list[dict] = []
+    for page in doc_pages:
+        assert page.url is not None
+        entries.append(
+            {
+                "title": page.title,
+                "url": page.url,
+                "section": page_section_name(page),
+                "description": page.description,
+                "headings": [[hid, label] for _, hid, label in page.headings],
+                "text": page.plain_text,
+            }
+        )
+    target = OUTPUT_DIR / "search-index.json"
+    target.write_text(
+        json.dumps(entries, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
 
 
 def render_template(template: str, values: dict[str, str]) -> str:
@@ -507,8 +874,8 @@ def main() -> None:
 
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     root = build_tree(CONTENT_DIR)
-    pages = list(iter_pages(root))
-    doc_pages = [p for p in pages if p is not root]
+    doc_pages = ordered_doc_pages(root)
+    all_pages = ([root] if root.is_page else []) + doc_pages
 
     if OUTPUT_DIR.exists():
         shutil.rmtree(OUTPUT_DIR)
@@ -521,17 +888,19 @@ def main() -> None:
                 dest = OUTPUT_DIR / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(asset, dest)
+    generate_logo_variants()
 
-    for page in pages:
+    for page in all_pages:
         assert page.url is not None
         is_home = page is root
 
         if is_home:
-            page_title = "NC"
+            page_title = "NC — Language Design Specification"
             description = page.description or "Design specification for the NC programming language."
             main_html = render_home(root)
             body_class = "page-home"
             out_rel = "index.html"
+            header_nav = render_header_nav(root, None)
         else:
             idx = doc_pages.index(page)
             prev_p = doc_pages[idx - 1] if idx > 0 else None
@@ -541,6 +910,7 @@ def main() -> None:
             main_html = render_doc(root, page, prev_p, next_p)
             body_class = "page-doc"
             out_rel = page.url.strip("/") + "/index.html"
+            header_nav = render_header_nav(root, page)
 
         rendered = render_template(
             template,
@@ -549,6 +919,7 @@ def main() -> None:
                 "description": html.escape(description, quote=True),
                 "canonical_url": html.escape(BASE_URL + page.url, quote=True),
                 "body_class": body_class,
+                "header_nav": header_nav,
                 "main_html": main_html,
             },
         )
@@ -561,17 +932,24 @@ def main() -> None:
             "description": "Page not found.",
             "canonical_url": f"{BASE_URL}/404.html",
             "body_class": "page-404",
+            "header_nav": render_header_nav(root, None),
             "main_html": (
                 '<div class="not-found">'
-                "<h1>404</h1>"
-                '<p>Page not found. <a href="/">Return to the index</a>.</p>'
+                '<p class="not-found-code">404</p>'
+                "<h1>Page not found</h1>"
+                '<p>The specification page you requested does not exist.</p>'
+                '<p><a href="/">Return to the specification index &rarr;</a></p>'
                 "</div>"
             ),
         },
     )
     write_page("404.html", not_found_html)
+    write_search_index(doc_pages)
 
-    print(f"Built {len(pages)} pages + 404.html into {OUTPUT_DIR.relative_to(ROOT)}/")
+    print(
+        f"Built {len(all_pages)} pages + 404.html + search-index.json "
+        f"into {OUTPUT_DIR.relative_to(ROOT)}/"
+    )
 
 
 if __name__ == "__main__":
