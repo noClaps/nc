@@ -24,77 +24,11 @@
 </head>
 <body class="{{ body_class }}">
   <a class="skip-link" href="#content">Skip to content</a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="header-left">
-        <a class="site-brand" href="/">
-          <span class="nc-logo" aria-hidden="true">
-            <img class="logo-for-light" src="/logo-light.svg" alt="" width="22" height="25">
-            <img class="logo-for-dark" src="/logo-dark.svg" alt="" width="22" height="25">
-          </span>
-          <span class="brand-name">NC</span>
-          <span class="brand-sep" aria-hidden="true">/</span>
-          <span class="brand-sub">Design</span>
-        </a>
-
-        <nav class="doc-nav" aria-label="Specification">
-          {{ header_nav }}
-        </nav>
-      </div>
-
-      <div class="header-right">
-        <div class="header-tools">
-          <button type="button" class="search-trigger" id="search-trigger" aria-label="Search specification">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="7" cy="7" r="4.75"></circle>
-              <line x1="10.6" y1="10.6" x2="14" y2="14"></line>
-            </svg>
-            <span class="search-trigger-label">Search</span>
-            <kbd class="search-kbd" aria-hidden="true">/</kbd>
-          </button>
-
-          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
-            <svg class="icon-sun" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true">
-              <circle cx="8" cy="8" r="3"></circle>
-              <line x1="8" y1="1.5" x2="8" y2="3"></line>
-              <line x1="8" y1="13" x2="8" y2="14.5"></line>
-              <line x1="1.5" y1="8" x2="3" y2="8"></line>
-              <line x1="13" y1="8" x2="14.5" y2="8"></line>
-              <line x1="3.4" y1="3.4" x2="4.45" y2="4.45"></line>
-              <line x1="11.55" y1="11.55" x2="12.6" y2="12.6"></line>
-              <line x1="12.6" y1="3.4" x2="11.55" y2="4.45"></line>
-              <line x1="4.45" y1="11.55" x2="3.4" y2="12.6"></line>
-            </svg>
-            <svg class="icon-moon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path>
-            </svg>
-          </button>
-        </div>
-
-        <nav class="site-nav" aria-label="Community">
-          <a href="https://arbor.klado.dev/nclang" target="_blank" rel="noopener noreferrer">Arbor</a>
-          <a href="https://discord.gg/RPC6awuu6N" target="_blank" rel="noopener noreferrer">Discord</a>
-          <a href="ircs://glen.klado.dev:6697">IRC</a>
-        </nav>
-      </div>
-    </div>
-  </header>
-
+{{ header_html }}
   <main id="content" class="container">
     {{ main_html }}
   </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>NC language design specification</span>
-      <div class="footer-links">
-        <a href="/syntax/builtin/keywords/">Keywords</a>
-        <a href="https://arbor.klado.dev/nclang/design" target="_blank" rel="noopener noreferrer">Source on Arbor</a>
-      </div>
-    </div>
-  </footer>
-
+{{ footer_html }}
   <dialog class="search-dialog" id="search-dialog" aria-label="Search specification">
     <div class="search-modal">
       <div class="search-bar">

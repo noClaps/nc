@@ -32,19 +32,151 @@
     themeBtn.setAttribute("title", "Switch to " + next + " theme");
   }
 
+  /* ------------------------------------------------------------------
+   * 1b. Landing page atmospheric mist canvas (static, deterministic)
+   * ------------------------------------------------------------------ */
+  var landingCanvas = document.getElementById("landing-canvas");
+
+  function drawLandingAtmosphere() {
+    if (!landingCanvas || !landingCanvas.getContext) return;
+    var ctx = landingCanvas.getContext("2d");
+    if (!ctx) return;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    landingCanvas.width = Math.round(w * dpr);
+    landingCanvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var isDark = effectiveTheme() === "dark";
+    var seed = 4219;
+    function rand() {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    }
+
+    // Soft atmospheric cirrus bands sweeping gently upward left-to-right.
+    var bands = [
+      { x: 0.14, y: 0.44, len: 0.42, tilt: -0.14, spread: 34, count: 16, alpha: isDark ? 0.045 : 0.16 },
+      { x: 0.36, y: 0.50, len: 0.72, tilt: -0.17, spread: 48, count: 28, alpha: isDark ? 0.06 : 0.22 },
+      { x: 0.48, y: 0.59, len: 0.56, tilt: -0.13, spread: 38, count: 22, alpha: isDark ? 0.05 : 0.19 },
+      { x: 0.22, y: 0.62, len: 0.48, tilt: -0.11, spread: 32, count: 14, alpha: isDark ? 0.035 : 0.13 },
+    ];
+
+    ctx.lineCap = "round";
+    bands.forEach(function (band) {
+      var bx = band.x * w;
+      var by = band.y * h;
+      var blen = band.len * w;
+
+      for (var i = 0; i < band.count; i++) {
+        var offset = (rand() - 0.5) * band.spread * 2;
+        var shift = (rand() - 0.35) * blen * 0.45;
+        var segLen = blen * (0.45 + rand() * 0.65);
+        var x0 = bx + shift;
+        var y0 = by + offset;
+        var x1 = x0 + segLen;
+        var y1 = y0 + segLen * band.tilt + (rand() - 0.5) * 18;
+        var cx = (x0 + x1) * 0.5;
+        var cy = (y0 + y1) * 0.5 + (rand() - 0.5) * 16;
+
+        var peak = band.alpha * (0.35 + rand() * 0.85);
+        var rgb = isDark ? "170, 232, 228" : "255, 255, 255";
+        var grad = ctx.createLinearGradient(x0, y0, x1, y1);
+        grad.addColorStop(0, "rgba(" + rgb + ", 0)");
+        grad.addColorStop(0.28, "rgba(" + rgb + ", " + (peak * 0.7).toFixed(3) + ")");
+        grad.addColorStop(0.55, "rgba(" + rgb + ", " + peak.toFixed(3) + ")");
+        grad.addColorStop(0.82, "rgba(" + rgb + ", " + (peak * 0.5).toFixed(3) + ")");
+        grad.addColorStop(1, "rgba(" + rgb + ", 0)");
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.5 + rand() * 14;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.quadraticCurveTo(cx, cy, x1, y1);
+        ctx.stroke();
+      }
+    });
+
+    // Soft horizon mist veil blending cleanly into page background at bottom.
+    var mist = ctx.createLinearGradient(0, h * 0.52, 0, h * 0.84);
+    var bgRgb = isDark ? "18, 19, 20" : "250, 249, 245";
+    mist.addColorStop(0, "rgba(" + bgRgb + ", 0)");
+    mist.addColorStop(0.65, "rgba(" + bgRgb + ", 0.55)");
+    mist.addColorStop(1, "rgba(" + bgRgb + ", 1)");
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, h * 0.52, w, h * 0.48);
+  }
+
+  if (landingCanvas) {
+    drawLandingAtmosphere();
+    var resizeRaf = 0;
+    window.addEventListener("resize", function () {
+      if (resizeRaf) return;
+      resizeRaf = window.requestAnimationFrame(function () {
+        resizeRaf = 0;
+        drawLandingAtmosphere();
+      });
+    });
+  }
+
   if (themeBtn) {
     syncThemeButton();
-    themeBtn.addEventListener("click", function () {
-      var next = effectiveTheme() === "dark" ? "light" : "dark";
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var fadeTimer = null;
+
+    function applyTheme(next) {
       root.dataset.theme = next;
       try {
         localStorage.setItem("nc-theme", next);
       } catch (_) {}
       syncThemeButton();
+      drawLandingAtmosphere();
+    }
+
+    themeBtn.addEventListener("click", function () {
+      var next = effectiveTheme() === "dark" ? "light" : "dark";
+      if (reducedMotion.matches) {
+        applyTheme(next);
+        return;
+      }
+      if (typeof document.startViewTransition === "function") {
+        root.classList.add("theme-transition");
+        var vt = document.startViewTransition(function () {
+          applyTheme(next);
+        });
+        vt.finished.finally(function () {
+          root.classList.remove("theme-transition");
+        });
+        return;
+      }
+      root.classList.add("theme-fade");
+      applyTheme(next);
+      if (fadeTimer) window.clearTimeout(fadeTimer);
+      fadeTimer = window.setTimeout(function () {
+        root.classList.remove("theme-fade");
+      }, 260);
     });
     if (darkQuery.addEventListener) {
-      darkQuery.addEventListener("change", syncThemeButton);
+      darkQuery.addEventListener("change", function () {
+        syncThemeButton();
+        drawLandingAtmosphere();
+      });
     }
+  }
+
+  /* ------------------------------------------------------------------
+   * 1c. Transparent-at-top header that subtly frosts on scroll
+   * ------------------------------------------------------------------ */
+  var siteHeader = document.querySelector(".site-header");
+  if (siteHeader) {
+    function syncHeaderScroll() {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+    }
+    syncHeaderScroll();
+    window.addEventListener("scroll", syncHeaderScroll, { passive: true });
   }
 
   /* ------------------------------------------------------------------

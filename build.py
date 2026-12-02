@@ -52,36 +52,63 @@ CHEVRON_ICON = (
     "</svg>"
 )
 
-TYPE_BADGES: dict[str, str] = {
-    "array": "T[]",
-    "boolean": "bool",
-    "character": "char",
-    "enum": "enum",
-    "map": "[K]V",
-    "numeric": "int · float",
-    "string": "str",
-    "struct": "struct",
-    "tuple": "(T, U)",
-    "type": "type",
-    "void": "void",
-}
+COMMUNITY_LINKS_HTML = """\
+          <a href="https://arbor.klado.dev/nclang" target="_blank" rel="noopener noreferrer" aria-label="Arbor" title="Arbor">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="5.2 4.5 1.8 8 5.2 11.5"></polyline>
+              <polyline points="10.8 4.5 14.2 8 10.8 11.5"></polyline>
+              <line x1="9.2" y1="3" x2="6.8" y2="13"></line>
+            </svg>
+          </a>
+          <a href="https://discord.gg/RPC6awuu6N" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"></path>
+            </svg>
+          </a>
+          <a href="ircs://glen.klado.dev:6697" aria-label="IRC" title="IRC">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2.25" width="12" height="4.5" rx="1.2"></rect>
+              <rect x="2" y="9.25" width="12" height="4.5" rx="1.2"></rect>
+              <circle cx="4.5" cy="4.5" r="0.65" fill="currentColor" stroke="none"></circle>
+              <circle cx="4.5" cy="11.5" r="0.65" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>"""
 
-HERO_CODE_EXAMPLE = """\
-// Optionals, errors, and pattern matching
-fn divide(int a, int? b) int! {
-  int denom = b else { throw "missing divisor" }
+TOOLS_HTML = """\
+        <div class="header-tools">
+          <button type="button" class="search-trigger" id="search-trigger" aria-label="Search specification" title="Search (/)">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.75"></circle>
+              <line x1="10.6" y1="10.6" x2="14" y2="14"></line>
+            </svg>
+          </button>
 
-  if denom {
-    0 -> { throw "division by zero" }
-    _ -> { return a / denom }
-  }
-}
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
+            <svg class="icon-sun" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="3"></circle>
+              <line x1="8" y1="1.5" x2="8" y2="3"></line>
+              <line x1="8" y1="13" x2="8" y2="14.5"></line>
+              <line x1="1.5" y1="8" x2="3" y2="8"></line>
+              <line x1="13" y1="8" x2="14.5" y2="8"></line>
+              <line x1="3.4" y1="3.4" x2="4.45" y2="4.45"></line>
+              <line x1="11.55" y1="11.55" x2="12.6" y2="12.6"></line>
+              <line x1="12.6" y1="3.4" x2="11.55" y2="4.45"></line>
+              <line x1="4.45" y1="11.55" x2="3.4" y2="12.6"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path>
+            </svg>
+          </button>
+        </div>"""
 
-test "safe division" {
-  int value = try divide(42, 6)
-  assert value == 7
-  @println("42 / 6 = {value}")
-}"""
+SITE_FOOTER_HTML = """\
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 NC Language Authors</span>
+      <a href="https://arbor.klado.dev/nclang/design" target="_blank" rel="noopener noreferrer">Source</a>
+    </div>
+  </footer>
+"""
 
 
 @dataclass
@@ -407,13 +434,9 @@ def ordered_doc_pages(root: DocNode) -> list[DocNode]:
 
 
 def section_entry_url(section: DocNode) -> str | None:
-    """Return the landing URL for a top-level section link in the header."""
+    """Return the first page URL for a top-level section."""
     if section.is_page and section.url:
         return section.url
-    if section.slug == "syntax":
-        for child in section.children:
-            if child.slug == "variables" and child.url:
-                return child.url
     pages = ordered_section_pages(section)
     return pages[0].url if pages else None
 
@@ -537,149 +560,81 @@ def render_nav_list(root: DocNode, current: DocNode | None) -> str:
     )
 
 
-def render_spec_rows(nodes: list[DocNode]) -> str:
-    rows: list[str] = []
-    for node in nodes:
-        if not node.url:
-            continue
-        desc = (
-            f'<span class="spec-row-desc">{html.escape(node.description)}</span>'
-            if node.description
-            else ""
-        )
-        rows.append(
-            f'<li><a class="spec-row" href="{html.escape(node.url, quote=True)}">'
-            f'<span class="spec-row-title">{html.escape(node.title)}</span>'
-            f"{desc}</a></li>"
-        )
-    return "".join(rows)
-
-
 def render_home(root: DocNode) -> str:
     top_sections = ordered_top_sections(root)
     syntax_section = next((s for s in top_sections if s.slug == "syntax"), None)
     extra_sections = [s for s in top_sections if s is not syntax_section]
-
-    sec_num = 1
-    body_blocks: list[str] = []
-
-    if syntax_section:
-        singles, grouped = partition_children(syntax_section)
-        types_group = next((g for g in grouped if g.slug == "types"), None)
-        other_groups = [g for g in grouped if g is not types_group]
-
-        if singles:
-            body_blocks.append(
-                f'  <section id="syntax" class="spec-section">\n'
-                f'    <div class="section-head">\n'
-                f'      <span class="section-num" aria-hidden="true">{sec_num:02d}</span>\n'
-                f"      <h2>{html.escape(syntax_section.title)}</h2>\n"
-                f"    </div>\n"
-                f'    <ul class="spec-list spec-list-two">{render_spec_rows(singles)}</ul>\n'
-                f"  </section>"
-            )
-            sec_num += 1
-
-        if types_group:
-            type_rows: list[str] = []
-            for c in types_group.children:
-                if not c.url:
-                    continue
-                sigil = TYPE_BADGES.get(c.slug, "")
-                sigil_html = (
-                    f'<code class="type-sigil">{html.escape(sigil)}</code>'
-                    if sigil
-                    else '<span class="type-sigil"></span>'
-                )
-                desc = (
-                    f'<span class="type-row-desc">{html.escape(c.description)}</span>'
-                    if c.description
-                    else ""
-                )
-                type_rows.append(
-                    f'<li><a class="type-row" href="{html.escape(c.url, quote=True)}">'
-                    f'<span class="type-row-name">{html.escape(c.title)}</span>'
-                    f"{sigil_html}"
-                    f"{desc}</a></li>"
-                )
-            body_blocks.append(
-                f'  <section id="types" class="spec-section">\n'
-                f'    <div class="section-head">\n'
-                f'      <span class="section-num" aria-hidden="true">{sec_num:02d}</span>\n'
-                f"      <h2>{html.escape(types_group.title)}</h2>\n"
-                f"    </div>\n"
-                f'    <ul class="type-directory">{"".join(type_rows)}</ul>\n'
-                f"  </section>"
-            )
-            sec_num += 1
-
-        if other_groups:
-            split_blocks: list[str] = []
-            for grp in other_groups:
-                grp_pages = ordered_section_pages(grp)
-                split_blocks.append(
-                    f'<section class="spec-section">'
-                    f'<div class="section-head">'
-                    f'<span class="section-num" aria-hidden="true">{sec_num:02d}</span>'
-                    f"<h2>{html.escape(grp.title)}</h2>"
-                    f"</div>"
-                    f'<ul class="spec-list">{render_spec_rows(grp_pages)}</ul>'
-                    f"</section>"
-                )
-                sec_num += 1
-            body_blocks.append(
-                f'  <div class="home-split-grid">\n    {"".join(split_blocks)}\n  </div>'
-            )
-
-    for extra in extra_sections:
-        extra_pages = ordered_section_pages(extra)
-        if not extra_pages:
-            continue
-        list_cls = "spec-list spec-list-two" if len(extra_pages) >= 4 else "spec-list"
-        body_blocks.append(
-            f'  <section id="{html.escape(extra.slug, quote=True)}" class="spec-section">\n'
-            f'    <div class="section-head">\n'
-            f'      <span class="section-num" aria-hidden="true">{sec_num:02d}</span>\n'
-            f"      <h2>{html.escape(extra.title)}</h2>\n"
-            f"    </div>\n"
-            f'    <ul class="{list_cls}">{render_spec_rows(extra_pages)}</ul>\n'
-            f"  </section>"
-        )
-        sec_num += 1
 
     cta_href = (
         section_entry_url(syntax_section)
         if syntax_section
         else (section_entry_url(top_sections[0]) if top_sections else "/")
     ) or "/"
-    escaped_example = html.escape(HERO_CODE_EXAMPLE)
-    sections_rendered = "\n\n".join(body_blocks)
+
+    extra_links: list[str] = []
+    for extra in extra_sections:
+        href = section_entry_url(extra)
+        if href:
+            extra_links.append(
+                f'<a class="landing-cta-secondary" href="{html.escape(href, quote=True)}">'
+                f"{html.escape(extra.title)}</a>"
+            )
 
     return f"""\
-<div class="home">
-  <section class="home-masthead">
-    <div class="masthead-copy">
-      <div class="masthead-brand">
-        <span class="nc-logo nc-logo-hero" aria-hidden="true"><img class="logo-for-light" src="/logo-light.svg" alt="" width="40" height="45"><img class="logo-for-dark" src="/logo-dark.svg" alt="" width="40" height="45"></span>
-        <div>
-          <h1>NC</h1>
-          <p class="masthead-sub">Language design specification</p>
-        </div>
+<div class="landing-scene" aria-hidden="true">
+  <canvas class="landing-canvas" id="landing-canvas"></canvas>
+</div>
+<div class="landing">
+  <header class="landing-top">
+    <a class="landing-brand" href="/">
+      <img src="/logo-white.svg" alt="" width="24" height="27">
+      <span>NC</span>
+    </a>
+
+    <div class="landing-top-right">
+      <nav class="landing-community" aria-label="Community">
+{COMMUNITY_LINKS_HTML}
+      </nav>
+      <div class="header-tools landing-tools">
+        <button type="button" class="search-trigger" id="search-trigger" aria-label="Search specification" title="Search (/)">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.75"></circle>
+            <line x1="10.6" y1="10.6" x2="14" y2="14"></line>
+          </svg>
+        </button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="3"></circle>
+            <line x1="8" y1="1.5" x2="8" y2="3"></line>
+            <line x1="8" y1="13" x2="8" y2="14.5"></line>
+            <line x1="1.5" y1="8" x2="3" y2="8"></line>
+            <line x1="13" y1="8" x2="14.5" y2="8"></line>
+            <line x1="3.4" y1="3.4" x2="4.45" y2="4.45"></line>
+            <line x1="11.55" y1="11.55" x2="12.6" y2="12.6"></line>
+            <line x1="12.6" y1="3.4" x2="11.55" y2="4.45"></line>
+            <line x1="4.45" y1="11.55" x2="3.4" y2="12.6"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.5 5.5 0 1 0 7.4 7.4Z"></path>
+          </svg>
+        </button>
       </div>
-      <div class="home-desc">
+    </div>
+  </header>
+
+  <section class="landing-base">
+    <div class="landing-hero">
+      <h1><span>The NC</span><span>language.</span></h1>
+      <div class="landing-desc">
         {root.body_html}
       </div>
-      <div class="masthead-cta">
-        <a class="cta-link" href="{html.escape(cta_href, quote=True)}">Read the specification <span class="cta-arrow" aria-hidden="true">&rarr;</span></a>
-      </div>
     </div>
 
-    <div class="masthead-specimen">
-      <div class="code-block" data-lang="nc"><pre><code class="language-nc">{escaped_example}</code></pre></div>
+    <div class="landing-cta-wrap">
+      {"".join(extra_links)}
+      <a class="landing-cta" href="{html.escape(cta_href, quote=True)}"><span class="landing-cta-label">Read the specification</span> <span class="cta-arrow" aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
-
-{sections_rendered}
 </div>"""
 
 
@@ -739,13 +694,13 @@ def render_doc(
                 "</nav>"
             )
 
-    # Prev / Next pagination cards
+    # Prev / Next pagination links
     pager_parts: list[str] = []
     if prev_page and prev_page.url:
         prev_sec = html.escape(page_section_name(prev_page))
         pager_parts.append(
             f'<a class="pager-card pager-prev" href="{html.escape(prev_page.url, quote=True)}">'
-            f'<span class="pager-dir">&larr; Previous &middot; {prev_sec}</span>'
+            f'<span class="pager-dir"><span class="pager-arrow" aria-hidden="true">&larr;</span> {prev_sec}</span>'
             f'<span class="pager-title">{html.escape(prev_page.title)}</span>'
             f"</a>"
         )
@@ -753,7 +708,7 @@ def render_doc(
         next_sec = html.escape(page_section_name(next_page))
         pager_parts.append(
             f'<a class="pager-card pager-next" href="{html.escape(next_page.url, quote=True)}">'
-            f'<span class="pager-dir">{next_sec} &middot; Next &rarr;</span>'
+            f'<span class="pager-dir">{next_sec} <span class="pager-arrow" aria-hidden="true">&rarr;</span></span>'
             f'<span class="pager-title">{html.escape(next_page.title)}</span>'
             f"</a>"
         )
@@ -816,8 +771,39 @@ def render_header_nav(root: DocNode, current: DocNode | None) -> str:
     return "".join(parts)
 
 
+def render_site_header(root: DocNode, current: DocNode | None) -> str:
+    header_nav = render_header_nav(root, current)
+    return f"""\
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="site-brand" href="/">
+          <span class="nc-logo" aria-hidden="true">
+            <img class="logo-for-light" src="/logo-light.svg" alt="" width="24" height="27">
+            <img class="logo-for-dark" src="/logo-dark.svg" alt="" width="24" height="27">
+          </span>
+          <span class="brand-name">NC</span>
+        </a>
+
+        <nav class="doc-nav" aria-label="Specification">
+          {header_nav}
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Community">
+{COMMUNITY_LINKS_HTML}
+        </nav>
+
+{TOOLS_HTML}
+      </div>
+    </div>
+  </header>
+"""
+
+
 def generate_logo_variants() -> None:
-    """Emit explicit light/dark logo SVGs from favicon.svg so manual theme toggle matches."""
+    """Emit explicit light, dark, and monochrome-white logo SVGs from favicon.svg."""
     src = STATIC_DIR / "favicon.svg"
     if not src.exists():
         return
@@ -829,8 +815,14 @@ def generate_logo_variants() -> None:
     dark_svg = style_pattern.sub(
         "<style>.nc-lettering { fill: #eef4f5; }</style>", svg, count=1
     )
+    white_svg = style_pattern.sub(
+        "<style>.nc-lettering { fill: #ffffff; }</style>", svg, count=1
+    )
+    white_svg = white_svg.replace('fill="#24a29f"', 'fill="#ffffff"')
+    white_svg = white_svg.replace('stroke="#2b7071"', 'stroke="#ffffff"')
     (OUTPUT_DIR / "logo-light.svg").write_text(light_svg, encoding="utf-8")
     (OUTPUT_DIR / "logo-dark.svg").write_text(dark_svg, encoding="utf-8")
+    (OUTPUT_DIR / "logo-white.svg").write_text(white_svg, encoding="utf-8")
 
 
 def write_search_index(doc_pages: list[DocNode]) -> None:
@@ -900,7 +892,8 @@ def main() -> None:
             main_html = render_home(root)
             body_class = "page-home"
             out_rel = "index.html"
-            header_nav = render_header_nav(root, None)
+            header_html = ""
+            footer_html = ""
         else:
             idx = doc_pages.index(page)
             prev_p = doc_pages[idx - 1] if idx > 0 else None
@@ -910,7 +903,8 @@ def main() -> None:
             main_html = render_doc(root, page, prev_p, next_p)
             body_class = "page-doc"
             out_rel = page.url.strip("/") + "/index.html"
-            header_nav = render_header_nav(root, page)
+            header_html = render_site_header(root, page)
+            footer_html = SITE_FOOTER_HTML
 
         rendered = render_template(
             template,
@@ -919,7 +913,8 @@ def main() -> None:
                 "description": html.escape(description, quote=True),
                 "canonical_url": html.escape(BASE_URL + page.url, quote=True),
                 "body_class": body_class,
-                "header_nav": header_nav,
+                "header_html": header_html,
+                "footer_html": footer_html,
                 "main_html": main_html,
             },
         )
@@ -932,13 +927,14 @@ def main() -> None:
             "description": "Page not found.",
             "canonical_url": f"{BASE_URL}/404.html",
             "body_class": "page-404",
-            "header_nav": render_header_nav(root, None),
+            "header_html": render_site_header(root, None),
+            "footer_html": SITE_FOOTER_HTML,
             "main_html": (
                 '<div class="not-found">'
                 '<p class="not-found-code">404</p>'
-                "<h1>Page not found</h1>"
+                "<h1>Page not found.</h1>"
                 '<p>The specification page you requested does not exist.</p>'
-                '<p><a href="/">Return to the specification index &rarr;</a></p>'
+                '<p><a class="landing-cta" href="/"><span class="landing-cta-label">Return home</span> <span class="cta-arrow" aria-hidden="true">&rarr;</span></a></p>'
                 "</div>"
             ),
         },
