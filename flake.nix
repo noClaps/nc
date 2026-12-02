@@ -29,9 +29,7 @@
       }: {
         default = pkgs.mkShell {
           packages = with pkgs; [
-            hugo
-            go
-            perl
+            python3
             cargo
             rustc
             rustfmt

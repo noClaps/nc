@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="{{ body_class }}">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">
+        <img src="/favicon.svg" alt="" width="24" height="27">
+        <span class="brand-name">NC</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub">Design</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="https://arbor.klado.dev/nclang" target="_blank" rel="noopener noreferrer">Arbor</a>
+        <a href="https://discord.gg/RPC6awuu6N" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="ircs://glen.klado.dev:6697">IRC</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+    {{ main_html }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>NC language design specification</span>
+      <a href="https://arbor.klado.dev/nclang/design" target="_blank" rel="noopener noreferrer">Source on Arbor</a>
+    </div>
+  </footer>
+</body>
+</html>

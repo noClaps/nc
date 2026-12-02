@@ -1,13 +1,16 @@
+.PHONY: all build serve treelight clean
+
 all: build
 
 build: treelight
-	@hugo --gc --minify --cleanDestinationDir
-	@for file in $$(find public -name '*.html'); do \
-		(./treelight/target/release/treelight "$$file" &); \
-	done; \
-	wait
+	@python3 build.py
+	@./treelight/target/release/treelight $$(find public -name '*.html')
 
-.PHONY: treelight
+serve: build
+	@serve public
+
 treelight:
 	@cd treelight && cargo build --release
 
+clean:
+	@rm -rf public

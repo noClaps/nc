@@ -1,7 +1,5 @@
 .direnv
 
 /public
-/resources
-.hugo_build.lock
 
 treelight/target
