@@ -9,16 +9,12 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="{{ canonical_url }}">
   <script>
-    (function () {
-      var root = document.documentElement;
-      root.classList.add("js");
-      try {
-        var saved = localStorage.getItem("nc-theme");
-        if (saved === "light" || saved === "dark") {
-          root.dataset.theme = saved;
-        }
-      } catch (_) {}
-    })();
+    const root = document.documentElement;
+    root.classList.add("js");
+    const saved = localStorage.getItem("nc-theme");
+    if (saved === "light" || saved === "dark") {
+      root.dataset.theme = saved;
+    }
   </script>
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -48,6 +44,6 @@
     </div>
   </dialog>
 
-  <script src="/app.js" defer></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
