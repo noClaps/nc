@@ -53,6 +53,18 @@ You can also use the concatenation operator between maps, provided that they are
 months_to_num <> different_type // error: cannot concatenate maps of different types
 ```
 
+When concatenating two maps that have the same key, the value from the map on the right side wins:
+
+```nc
+test "concatenating maps with the same key" {
+  [str:int] map1 = ["a": 1, "b": 2, "c": 3]
+  [str:int] map2 = ["a": 3]
+  [str:int] joined = map1 <> map2
+
+  assert joined["a"] == 3
+}
+```
+
 ## Arithmetic
 
 ```nc
