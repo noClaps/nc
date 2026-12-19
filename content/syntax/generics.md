@@ -102,7 +102,7 @@ test "getting length of first element in array" {
   uint len = get_len_of_first<int[]>([[1, 2, 3], [4, 5]])
   assert len == 3
 
-  uint len == get_len_of_first<[char]int>([['a': 1, 'b': 2], ['c': 3, 'd': 4, 'e': 5]])
+  uint len == get_len_of_first<[char:int]>([['a': 1, 'b': 2], ['c': 3, 'd': 4, 'e': 5]])
   assert len == 2
 }
 ```

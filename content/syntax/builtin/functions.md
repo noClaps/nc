@@ -90,7 +90,7 @@ enum Node {
 }
 @println(Node.Comment("hello")) // output: Node.Comment("hello")
 
-[str]int map = ["first": 1, "second": 2, "third": 3]
+[str:int] map = ["first": 1, "second": 2, "third": 3]
 @println(map) // output: [second: 2, first: 1, third: 3]
 // maps are unordered so their string output is also non-deterministic
 

@@ -41,15 +41,15 @@ Because strings are arrays of characters, the concatenation operator is the same
 You can also use the concatenation operator between maps, provided that they are of the same type:
 
 ```nc
-[str]int months_to_num_1 = ["jan": 1, "feb": 2, "mar": 3]
-[str]int months_to_num_2 = ["apr": 4, "may": 5, "jun": 6]
-[str]int months_to_num_3 = ["jul": 7, "aug": 8, "sep": 9]
-[str]int months_to_num_4 = ["oct": 10, "nov": 11, "dec": 12]
+[str:int] months_to_num_1 = ["jan": 1, "feb": 2, "mar": 3]
+[str:int] months_to_num_2 = ["apr": 4, "may": 5, "jun": 6]
+[str:int] months_to_num_3 = ["jul": 7, "aug": 8, "sep": 9]
+[str:int] months_to_num_4 = ["oct": 10, "nov": 11, "dec": 12]
 
-[str]int months_to_num = months_to_num_1 <> months_to_num_2 <> months_to_num_3 <> months_to_num_4
+[str:int] months_to_num = months_to_num_1 <> months_to_num_2 <> months_to_num_3 <> months_to_num_4
 // ["jan": 1, "feb": 2, "mar": 3, "apr": 4, ... , "dec": 12]
 
-[str]float different_type = ["new": 13.0]
+[str:float] different_type = ["new": 13.0]
 months_to_num <> different_type // error: cannot concatenate maps of different types
 ```
 
@@ -172,11 +172,11 @@ The `in` keyword acts as the inclusion operator, used for checking if a value is
   }
   ```
 
-- `Key` in map `[Key]Value`:
+- `Key` in map `[Key:Value]`:
 
   ```nc
-  test "key in map [key]value" {
-    [char]int map = ['a': 1, 'b': 2, 'c': 3]
+  test "key in map [key:value]" {
+    [char:int] map = ['a': 1, 'b': 2, 'c': 3]
     assert 'a' in map
   }
   ```

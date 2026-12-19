@@ -8,7 +8,7 @@ For loops always loop over `(index, value)` pairs:
 
 - The index type is [`uint`](../types/numeric#uint) and the value type is `T` for an [array](../types/array) `T[]`.
 - The index type is [`uint`](../types/numeric#uint) and the value type is [`char`](../types/character) for [strings](../types/string)
-- The index type is the key `K` and the value type is `V` for a [map](../types/map) `[K]V`.
+- The index type is the key `K` and the value type is `V` for a [map](../types/map) `[K:V]`.
 
 ```nc
 int[] vals = [1, 2, 3, 4, ..., 20]
@@ -21,7 +21,7 @@ for _, c in hello {
   @print(c) // Prints h, e, l, l, o
 }
 
-[str]int months = ["jan": 1, "feb": 2, ..., "dec": 12]
+[str:int] months = ["jan": 1, "feb": 2, ..., "dec": 12]
 for month, idx in months {
   @print(month) // Prints jan, feb, ..., dec
   @print(idx) // Prints 1, 2, ..., 12

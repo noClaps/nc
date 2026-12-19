@@ -92,7 +92,7 @@ Enum members can also contain values inside them. You can declare what the value
 ```nc
 struct Element {
   str tag_name
-  [str]str attributes
+  [str:str] attributes
   Node[] children
 }
 
