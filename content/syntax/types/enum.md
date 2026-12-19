@@ -48,21 +48,21 @@ You would then use this in your code:
 ```nc
 mut CellState[][] board = [[...]]
 
-for row in board {
-  for col in board[row] {
-    CellState north = if row {
-      0 -> { board[$][col] }
-      _ -> { board[row-1][col] }
+for r, row in board {
+  for c, col in row {
+    CellState north = if r {
+      0 -> { board[$][c] }
+      _ -> { board[r-1][c] }
     }
-    CellState northeast = if (row, col) {
-      (0, board[row].len) -> { board[$][0] }
-      (0, _) -> { board[$][col+1] }
-      (_, board[row].len) -> { board[row-1][0] }
-      _ -> { board[row-1][col+1] }
+    CellState northeast = if (r, c) {
+      (0, row.len) -> { board[$][0] }
+      (0, _) -> { board[$][c+1] }
+      (_, row.len) -> { board[r-1][0] }
+      _ -> { board[r-1][c+1] }
     }
-    CellState east = if col {
-      board[row].len -> { board[row][0] }
-      _ -> { board[row][col+1] }
+    CellState east = if c {
+      row.len -> { row[0] }
+      _ -> { row[c+1] }
     }
     // ...
 
@@ -112,7 +112,7 @@ fn render(Node node) str {
   return if node {
     Node.Root(nodes) -> {
       mut str out = ""
-      for node in nodes {
+      for _, node in nodes {
         out = out <> render(node)
       }
       out

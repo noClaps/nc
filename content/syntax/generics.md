@@ -42,8 +42,8 @@ Adding type parameters to function definitions allows you to use them in the inp
 ```nc
 fn map<type T, type U>(T[] arr, (fn(T) U) apply) U[] {
   mut U[] new_arr = []
-  for i in arr {
-    new_arr = new_arr <> [apply(arr[i])]
+  for _, val in arr {
+    new_arr = new_arr <> [apply(val)]
   }
   return new_arr
 }

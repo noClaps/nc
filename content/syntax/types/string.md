@@ -13,8 +13,8 @@ Of course, this is all internal, and they will be represented to you as `"string
 ```nc
 str my_string = "cookie 🍪"
 
-for i in my_string {
-  @print(my_string[i])
+for _, c in my_string {
+  @print(c)
 }
 // c
 // o
