@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Static site generator for the NC language design specification.
 
 Uses `blackrock` to parse YAML frontmatter and render Markdown to HTML
@@ -117,7 +116,6 @@ class DocNode:
     title: str
     url: str | None
     source: Path | None
-    weight: int | None = None
     body_html: str = ""
     plain_text: str = ""
     description: str = ""
@@ -129,16 +127,15 @@ class DocNode:
     def is_page(self) -> bool:
         return self.url is not None
 
-    def sort_key(self) -> tuple[int, str]:
-        return (self.weight if self.weight is not None else 9999, self.title.lower())
-
 
 def run_blackrock(path: Path, metadata: bool = False) -> str:
     cmd = ["blackrock"]
     if metadata:
         cmd.append("--metadata")
     cmd.append(str(path.relative_to(CONTENT_DIR)))
-    result = subprocess.run(cmd, cwd=CONTENT_DIR, capture_output=True, text=True)
+    result = subprocess.run(
+        cmd, cwd=CONTENT_DIR, capture_output=True, text=True, check=False
+    )
     if result.returncode != 0:
         sys.stderr.write(f"blackrock failed on {path}:\n{result.stderr}\n")
         sys.exit(result.returncode)
@@ -158,7 +155,11 @@ def parse_metadata(path: Path) -> dict:
 
 def strip_tags(fragment: str) -> str:
     # Insert space only for block-level boundaries so inline <code> stays tight with punctuation.
-    text = re.sub(r"</?(?:p|div|li|ul|ol|h[1-6]|tr|td|th|br|pre|blockquote)\b[^>]*>", " ", fragment)
+    text = re.sub(
+        r"</?(?:p|div|li|ul|ol|h[1-6]|tr|td|th|br|pre|blockquote)\b[^>]*>",
+        " ",
+        fragment,
+    )
     text = re.sub(r"<[^>]+>", "", text)
     text = html.unescape(text)
     return re.sub(r"\s+", " ", text).strip()
@@ -195,8 +196,9 @@ def extract_summary(
             sentences = split_sentences(raw)
             # Drop trailing lead-in sentences like "For example:" or "It begins with...:"
             clean_sentences = [
-                s for s in sentences
-                if not re.match(r"^(For example|Example)[:.]?$", s, flags=re.I)
+                s
+                for s in sentences
+                if not re.match(r"^(For example|Example)[:.]?$", s, flags=re.IGNORECASE)
             ]
             if not clean_sentences:
                 clean_sentences = sentences
@@ -319,11 +321,12 @@ def process_content(fragment: str) -> tuple[str, list[tuple[int, str, str]]]:
     return fragment, headings
 
 
-def build_tree(directory: Path, url_prefix: str = "", parent: DocNode | None = None) -> DocNode:
+def build_tree(
+    directory: Path, url_prefix: str = "", parent: DocNode | None = None
+) -> DocNode:
     index_md = directory / "_index.md"
     meta = parse_metadata(index_md) if index_md.exists() else {}
     title = meta.get("title") or directory.name.replace("-", " ").title()
-    weight = meta.get("weight")
     slug = "" if directory == CONTENT_DIR else directory.name
 
     rendered = run_blackrock(index_md).strip() if index_md.exists() else ""
@@ -344,7 +347,6 @@ def build_tree(directory: Path, url_prefix: str = "", parent: DocNode | None = N
         title=title,
         url=node_url,
         source=index_md if index_md.exists() else None,
-        weight=weight if isinstance(weight, int) else None,
         body_html=body_html,
         plain_text=plain_text,
         description=description,
@@ -363,7 +365,6 @@ def build_tree(directory: Path, url_prefix: str = "", parent: DocNode | None = N
         elif entry.suffix == ".md":
             p_meta = parse_metadata(entry)
             p_title = p_meta.get("title") or entry.stem.replace("-", " ").title()
-            p_weight = p_meta.get("weight")
             p_raw = run_blackrock(entry).strip()
             p_html, p_headings = process_content(p_raw)
             p_plain = strip_tags(p_raw)
@@ -375,7 +376,6 @@ def build_tree(directory: Path, url_prefix: str = "", parent: DocNode | None = N
                     title=p_title,
                     url=p_url,
                     source=entry,
-                    weight=p_weight if isinstance(p_weight, int) else None,
                     body_html=p_html,
                     plain_text=p_plain,
                     description=p_desc,
@@ -384,7 +384,6 @@ def build_tree(directory: Path, url_prefix: str = "", parent: DocNode | None = N
                 )
             )
 
-    node.children.sort(key=lambda n: n.sort_key())
     if not node.is_page and index_md.exists() and not node.children:
         node.url = url_prefix + "/"
     return node
@@ -394,9 +393,6 @@ def partition_children(node: DocNode) -> tuple[list[DocNode], list[DocNode]]:
     """Return (leaf_pages, grouped_subsections) under a section node in reading order."""
     singles = [c for c in node.children if not c.children and c.is_page]
     grouped = [c for c in node.children if c.children]
-    if node.slug == "syntax":
-        preferred = {"types": 0, "functions": 1, "builtin": 2}
-        grouped.sort(key=lambda g: (preferred.get(g.slug, 50), g.sort_key()))
     return singles, grouped
 
 
@@ -418,7 +414,6 @@ def ordered_top_sections(root: DocNode) -> list[DocNode]:
     return sorted(
         root.children,
         key=lambda n: (
-            n.weight if n.weight is not None else 9999,
             preferred.get(n.slug, 50),
             n.title.lower(),
         ),
@@ -657,7 +652,9 @@ def render_doc(
         if idx > 0:
             crumbs.append('<span class="crumb-sep" aria-hidden="true">/</span>')
         if crumb is page:
-            crumbs.append(f'<span class="crumb-current">{html.escape(crumb.title)}</span>')
+            crumbs.append(
+                f'<span class="crumb-current">{html.escape(crumb.title)}</span>'
+            )
         elif crumb.url:
             crumbs.append(
                 f'<a href="{html.escape(crumb.url, quote=True)}">{html.escape(crumb.title)}</a>'
@@ -888,7 +885,10 @@ def main() -> None:
 
         if is_home:
             page_title = "NC — Language Design Specification"
-            description = page.description or "Design specification for the NC programming language."
+            description = (
+                page.description
+                or "Design specification for the NC programming language."
+            )
             main_html = render_home(root)
             body_class = "page-home"
             out_rel = "index.html"
@@ -933,7 +933,7 @@ def main() -> None:
                 '<div class="not-found">'
                 '<p class="not-found-code">404</p>'
                 "<h1>Page not found.</h1>"
-                '<p>The specification page you requested does not exist.</p>'
+                "<p>The specification page you requested does not exist.</p>"
                 '<p><a class="landing-cta" href="/"><span class="landing-cta-label">Return home</span> <span class="cta-arrow" aria-hidden="true">&rarr;</span></a></p>'
                 "</div>"
             ),

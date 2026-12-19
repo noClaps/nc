@@ -1,6 +1,5 @@
 ---
 title: Functions
-weight: 2
 ---
 
 Functions are defined with the `fn` keyword. The return type of the function must be declared if a function returns any value.
