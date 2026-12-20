@@ -13,6 +13,13 @@ fn @print(...)
 fn @println(...)
 ```
 
+When several arguments are provided to these functions, they are joined without any spaces between them.
+
+```nc
+@println("a", "b", "c") // abc
+@println("a", " ", "b" , " ", "c") // a b c
+```
+
 ## `@eprint` and `@eprintln`
 
 These functions output to `stderr`. The difference between `@eprint()` and `@eprintln()` is that `@eprintln()` appends a newline at the end of the output.
@@ -20,6 +27,13 @@ These functions output to `stderr`. The difference between `@eprint()` and `@epr
 ```nc
 fn @eprint(...)
 fn @eprintln(...)
+```
+
+Similar to the [`@print`](#print-and-println) functions, when several arguments are provided to these functions, they are joined without any spaces between them.
+
+```nc
+@eprintln("a", "b", "c") // abc
+@eprintln("a", " ", "b" , " ", "c") // a b c
 ```
 
 ## `@as`
