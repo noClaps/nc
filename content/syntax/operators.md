@@ -101,16 +101,6 @@ test "concatenating maps with the same key" {
 ## Comparisons
 
 ```nc
-// equality
-1 == 1
-```
-
-```nc
-// inequality
-1 != 2
-```
-
-```nc
 // less than
 1 < 2
 ```
@@ -130,6 +120,26 @@ test "concatenating maps with the same key" {
 // greater than or equal to
 7 >= 4
 7 >= 7
+```
+
+### Equality
+
+```nc
+// equality
+1 == 1
+```
+
+```nc
+// inequality
+1 != 2
+```
+
+Both the equality and inequality operators can act on any type except functions and futures. They compare the values structurally.
+
+```nc
+[1, 2, 3] == [1, 2, 3]
+Person{.name = "John"} != Person{.name = "Jane"}
+none == none // optionals
 ```
 
 ## Bit arithmetic
