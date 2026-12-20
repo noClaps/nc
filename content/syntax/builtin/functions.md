@@ -123,3 +123,13 @@ This function returns the program arguments as a `str[]`, with the first value b
 ```nc
 fn @args() str[]
 ```
+
+## `@target`
+
+This function returns the OS and CPU architecture that the program was compiled for.
+
+```nc
+fn @target() (str, str)
+```
+
+The first value in the tuple is the OS name and the second value is the architecture name.
