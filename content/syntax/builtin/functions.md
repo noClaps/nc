@@ -133,3 +133,13 @@ fn @target() (str, str)
 ```
 
 The first value in the tuple is the OS name and the second value is the architecture name.
+
+## `@embed`
+
+This function is used to embed a file into the program at compile time. It is returned as a `byte[]`, which you can parse into whatever format you'd like.
+
+```nc
+fn @embed(str path) byte[]
+```
+
+If the path starts with `./` or `../`, it is resolved from the current file. If it starts with `.../`, it is resolved from the project root.
