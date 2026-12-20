@@ -109,18 +109,18 @@ You can get these values out by pattern matching on the type:
 
 ```nc
 fn render(Node node) str {
-  return if node {
+  if node {
     Node.Root(nodes) -> {
       mut str out = ""
       for _, node in nodes {
         out = out <> render(node)
       }
-      out
+      return out
     }
-    Node.Doctype -> { "<!doctype html>" }
-    Node.Element(el) -> { render_el(el) } // fn render_el(Element el) str
-    Node.Comment(comment) -> { "<!--" <> comment <> "-->" }
-    Node.Text(text) -> { text }
+    Node.Doctype -> { return "<!doctype html>" }
+    Node.Element(el) -> { return render_el(el) } // fn render_el(Element el) str
+    Node.Comment(comment) -> { return "<!--" <> comment <> "-->" }
+    Node.Text(text) -> { return text }
   }
 }
 ```
