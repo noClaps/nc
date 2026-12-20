@@ -4,7 +4,7 @@ title: Functions
 
 Builtin functions are prefixed with `@`.
 
-## `@print()` and `@println()`
+## `@print` and `@println`
 
 These functions output to `stdout`. The difference between `@print()` and `@println()` is that `@println()` appends a newline at the end of the output.
 
@@ -13,7 +13,7 @@ fn @print(...)
 fn @println(...)
 ```
 
-## `@eprint()` and `@eprintln()`
+## `@eprint` and `@eprintln`
 
 These functions output to `stderr`. The difference between `@eprint()` and `@eprintln()` is that `@eprintln()` appends a newline at the end of the output.
 
@@ -114,4 +114,12 @@ struct Data {
 
 (str, int) data = ("Nathan", 24)
 @println(data) // output: (Nathan, 24)
+```
+
+## `@args`
+
+This function returns the program arguments as a `str[]`, with the first value being the program path.
+
+```nc
+fn @args() str[]
 ```
