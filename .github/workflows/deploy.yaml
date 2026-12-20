@@ -1,0 +1,21 @@
+on: [push, workflow_dispatch]
+
+jobs:
+  deploy:
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: noClaps/blackrock@master
+      - run: make
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public/
+      - uses: actions/deploy-pages@v5
+        id: deployment

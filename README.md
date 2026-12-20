@@ -9,7 +9,7 @@ You'll need [Python 3](https://www.python.org), [blackrock](https://github.com/n
 Clone the repo:
 
 ```sh
-git clone https://arbor.klado.dev/nclang/design.git
+git clone https://github.com/noClaps/nc.git
 cd design
 ```
 
@@ -20,9 +20,3 @@ make
 ```
 
 This will build the site and place the output files in `public/`.
-
-To preview the site locally on `http://localhost:8000`:
-
-```sh
-make serve
-```

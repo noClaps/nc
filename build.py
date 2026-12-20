@@ -1,10 +1,3 @@
-"""Static site generator for the NC language design specification.
-
-Uses `blackrock` to parse YAML frontmatter and render Markdown to HTML
-fragments, then outputs static HTML, CSS, minimal progressive-enhancement JS,
-and a local search index with zero external resources.
-"""
-
 from __future__ import annotations
 
 import html
@@ -52,7 +45,7 @@ CHEVRON_ICON = (
 )
 
 COMMUNITY_LINKS_HTML = """\
-          <a href="https://arbor.klado.dev/nclang" target="_blank" rel="noopener noreferrer" aria-label="Arbor" title="Arbor">
+          <a href="https://github.com/noClaps/nc" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
             <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="5.2 4.5 1.8 8 5.2 11.5"></polyline>
               <polyline points="10.8 4.5 14.2 8 10.8 11.5"></polyline>
@@ -103,8 +96,8 @@ TOOLS_HTML = """\
 SITE_FOOTER_HTML = """\
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>&copy; 2026 NC Language Authors</span>
-      <a href="https://arbor.klado.dev/nclang/design" target="_blank" rel="noopener noreferrer">Source</a>
+      <span>&copy; 2026 noClaps</span>
+      <a href="https://github.com/noClaps/nc" target="_blank" rel="noopener noreferrer">Source</a>
     </div>
   </footer>
 """
